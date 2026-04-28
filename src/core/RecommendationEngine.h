@@ -13,6 +13,18 @@ public:
         int product_id,
         const map<int, set<int>>& user_products
     ) override;
+
+     /**
+     * Calculates similarity scores based on common products.
+     * @param target_id User to compare.
+     * @param user_products Map of users and their purchased product sets.
+     * @return Map of user Ids to their common product counts.
+     */
+    map<int, int> calculateSimilarityScores(
+        int target_id, 
+        const map<int, set<int>>& user_products
+    );
+
 };
 
 #endif
