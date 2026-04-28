@@ -10,7 +10,11 @@ using namespace std;
 class ProductRepository {
 private:
     IStorage& storage;
+    // Maps User ID -> Set of watched products
     map<int, set<int>> user_products;
+    // Reverse Index: Maps Product ID -> Set of users who watched it
+    // Used to optimize recommendation similarity calculations
+    map<int, set<int>> product_to_users;
 
 public:
     // Creates a repository that uses the given storage object.
@@ -21,6 +25,9 @@ public:
 
     // Adds watched products to a specific user and saves the updated data.
     void add_products(int user_id, const set<int>& product_ids);
+
+    // Returns all users who watched a specific product (using the reverse index).
+    const set<int>& get_users_by_product(int product_id) const;
 
     // Returns all users and their watched products.
     const map<int, set<int>>& get_all_data() const;
