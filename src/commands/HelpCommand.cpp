@@ -7,7 +7,8 @@
 HelpCommand::HelpCommand(IOutputWriter& writer) : output_writer(writer) {}
 
 void HelpCommand::execute() {
-    // empty for now (RED stage)
+    output_writer.write_line("add [userid] [productid1] [productid2] …");
+    output_writer.write_line("recommend [userid] [productid]");
+    output_writer.write_line("help");
 }
-
 #endif
