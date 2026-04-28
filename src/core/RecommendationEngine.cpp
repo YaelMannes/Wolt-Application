@@ -12,12 +12,13 @@ std::vector<int> RecommendationEngine::recommend(int user_id, int product_id,
     return {};
 }
 
+
 // Calculates similarity scores based on common products.
 std::map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id, 
                                                                    const std::map<int,
                                                                    std::set<int>>& user_products) {
     std::map<int, int> scores;
-
+  
     // Check if the target user exists in the data
     if (user_products.find(target_id) == user_products.end()) 
         return scores;
@@ -44,6 +45,6 @@ std::map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id
             scores[user_id] = common_count;
         }
     }
-    
+  
     return scores;
 }

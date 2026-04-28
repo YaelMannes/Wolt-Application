@@ -13,7 +13,6 @@ private:
 public:
     // Creates a help command that writes to the given output writer.
     explicit HelpCommand(IOutputWriter& output_writer);
-
     // Prints the list of supported commands exactly as required.
     void execute() override;
 };
