@@ -17,7 +17,6 @@ TEST(ProductRepositoryTest, AddUserAndProduct) {
     MockStorage storage;
     ProductRepository repo(storage);
 
-
     // 1. Basic: user gets their products stored
     repo.add_products(1, {5, 6, 7});
     auto all_data = repo.get_all_data();
@@ -36,4 +35,19 @@ TEST(ProductRepositoryTest, AddUserAndProduct) {
     EXPECT_EQ(all_data.at(3).size(), 2);
     EXPECT_EQ(all_data.at(4).size(), 2);
 
+}
+
+TEST(ProductRepositoryTest, AddToExistingAndNewUsers) {
+    MockStorage storage;
+    ProductRepository repo(storage);
+
+    // 1. New User: Adding products to a user that doesn't exist yet
+    repo.add_products(10, {101, 102});
+    EXPECT_EQ(repo.get_all_data().at(10).size(), 2);
+
+    // 2. Existing User: Adding more products to user 10
+    repo.add_products(10, {103});
+    auto user_products = repo.get_all_data().at(10);
+    EXPECT_EQ(user_products.size(), 3); // Should now have 101, 102, 103
+    EXPECT_TRUE(user_products.count(103));
 }
