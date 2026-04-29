@@ -1,6 +1,5 @@
 #include "ProductRepository.h"
 
-// Constructor - מקבל את ה-Storage ומאתחל את ה-Reference
 ProductRepository::ProductRepository(IStorage& s) : storage(s) {}
 
 // Receive a set of product IDs and store them under the correct user.
