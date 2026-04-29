@@ -1,4 +1,5 @@
 #include "RecommendationEngine.h"
+#include <algorithm>
 #include <vector>
 #include <map>
 #include <set>
@@ -89,4 +90,34 @@ map<int, int> RecommendationEngine::calculateTotalRelevance(int target_id,
     }
 
     return total_relevance;
+}
+
+// Get the top N recommendations.
+vector<int> RecommendationEngine::getTopRecommendations(const map<int, int>& total_relevance, int top_n) {
+
+    // Convert to vector to enable sorting by value
+    vector<pair<int, int>> sorted_product(total_relevance.begin(), total_relevance.end());
+
+    // Sort products by theit total relevance.
+    sort(sorted_product.begin(), sorted_product.end(), compareProducts);
+
+    vector<int> top_recommendations;
+
+    // Extract only the top N products
+    for (int i = 0; i < sorted_product.size() && i < top_n; i++) {
+        top_recommendations.push_back(sorted_product[i].first);
+    }
+
+    return top_recommendations;
+}
+
+// Helper for top recommendations sorting. Score DESC then Id ASC
+bool RecommendationEngine::compareProducts(const pair<int, int>& a, const pair<int, int>& b) {
+    // Primary sort by score descending
+    if (a.second != b.second) {
+        return a.second > b.second;
+    }
+    
+    // Secondary sort by Id ascending
+    return a.first < b.first;
 }

@@ -7,6 +7,7 @@ using namespace std;
 
 class RecommendationEngine : public IRecommender {
 public:
+
     // Calculates recommendations using the similarity algorithm.
     vector<int> recommend(
         int user_id,
@@ -41,11 +42,23 @@ public:
      /* Sorts products by total relevance and returns the top N recommendations.
      * @param total_relevance Map of productId and their relevance scores.
      * @param top_n Number of recommendations to return, default by 10.
-     * @return Vector of the most recommended product.
+     * @return Vector of the most recommended products.
      */
     std::vector<int> getTopRecommendations(
         const std::map<int, int>& total_relevance,
         int top_n = 10
+    );
+
+    private:
+
+    /* Helper for top recommendations sorting. Score DESC then Id ASC
+    * @param a A pair consisting of <productId, total_relevance>.
+    * @param b B pair consisting of <productId, total_relevance>.
+    * @return TRUE if 'a' should come before 'b'.
+    */
+    static bool compareProducts(
+        const std::pair<int, int>& a,
+        const std::pair<int, int>& b
     );
 };
 
