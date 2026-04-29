@@ -3,8 +3,6 @@
 #include "../src/interfaces/IOutputWriter.h"
 #include "../src/commands/HelpCommand.cpp"
 
-
-
 using namespace std;
 
 // A fake implementation of IOutputWriter used only for testing.
