@@ -51,3 +51,24 @@ TEST(ProductRepositoryTest, AddToExistingAndNewUsers) {
     EXPECT_EQ(user_products.size(), 3); // Should now have 101, 102, 103
     EXPECT_TRUE(user_products.count(103));
 }
+
+TEST(ProductRepositoryTest, DataRetrievalTest) {
+    MockStorage storage;
+    ProductRepository repo(storage);
+
+    repo.add_products(1, {10, 20, 30});
+
+    // 1. Test: Retrieve products for an existing user
+    const auto& watched = repo.get_products_by_user(1);
+    EXPECT_EQ(watched.size(), 3);
+    EXPECT_TRUE(watched.count(20));
+
+    // 2. Test: Specific product check (product_watched_by_user)
+    EXPECT_TRUE(repo.product_watched_by_user(1, 10));  // Found
+    EXPECT_FALSE(repo.product_watched_by_user(1, 99)); // Not in user history
+    EXPECT_FALSE(repo.product_watched_by_user(555, 10));    // User doesn't exist
+
+    // 3. Edge Case: Non-existent user should return an empty set safely
+    const auto& empty_result = repo.get_products_by_user(999);
+    EXPECT_TRUE(empty_result.empty());
+}

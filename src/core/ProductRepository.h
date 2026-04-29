@@ -27,8 +27,11 @@ public:
     // Adds watched products to a specific user and saves the updated data.
     void add_products(int user_id, const set<int>& product_ids) override;
 
-    // Returns all users who watched a specific product (using the reverse index).
+    // Returns all users who watched a specific product
     const set<int>& get_users_by_product(int product_id) const;
+
+    // Returns all products that belongs to a user
+    const set<int>& get_products_by_user(int product_id) const;
 
     // Returns all users and their watched products.
     const map<int, set<int>>& get_all_data() const;
