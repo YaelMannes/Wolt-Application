@@ -1,39 +1,32 @@
 #include <gtest/gtest.h>
 #include "../src/commands/AddCommand.h"
-#include "../src/core/ProductRepository.h"
-#include "../src/interfaces/IStorage.h"
+#include "../src/interfaces/IProductRepository.h"
 
 using namespace std;
 
-// Fake storage that does nothing (used for testing only)
-class FakeStorage : public IStorage {
+// Fake repository for testing
+class FakeProductRepository : public IProductRepository {
 public:
-    map<int, set<int>> data;
+    bool add_called = false;
+    int received_user_id = 0;
+    set<int> received_products;
 
-    map<int, set<int>> load_data() override {
-        return data;
-    }
-
-    void save_data(const map<int, set<int>>& user_products) override {
-        data = user_products;
+    void add_products(int user_id, const set<int>& product_ids) override {
+        add_called = true;
+        received_user_id = user_id;
+        received_products = product_ids;
     }
 };
 
-// Test that verifies AddCommand adds products correctly
-TEST(AddCommandTest, ExecuteAddsProductsToUser) {
-    FakeStorage storage;
-    ProductRepository repo(storage);
-
-    repo.load();
-
+TEST(AddCommandTest, ExecuteCallsAddProducts) {
+    FakeProductRepository repository;
     set<int> products = {100, 101};
 
-    AddCommand command(repo, 1, products);
+    AddCommand command(repository, 1, products);
 
     command.execute();
 
-    const auto& data = repo.get_all_data();
-
-    EXPECT_TRUE(data.at(1).count(100));
-    EXPECT_TRUE(data.at(1).count(101));
+    EXPECT_TRUE(repository.add_called);
+    EXPECT_EQ(1, repository.received_user_id);
+    EXPECT_EQ(products, repository.received_products);
 }

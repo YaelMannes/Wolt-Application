@@ -4,10 +4,11 @@
 #include <map>
 #include <set>
 #include "../interfaces/IStorage.h"
+#include "../interfaces/IProductRepository.h"
 
 using namespace std;
 
-class ProductRepository {
+class ProductRepository : public IProductRepository {
 private:
     IStorage& storage;
     map<int, set<int>> user_products;
@@ -20,7 +21,7 @@ public:
     void load();
 
     // Adds watched products to a specific user and saves the updated data.
-    void add_products(int user_id, const set<int>& product_ids);
+    void add_products(int user_id, const set<int>& product_ids) override;
 
     // Returns all users and their watched products.
     const map<int, set<int>>& get_all_data() const;
