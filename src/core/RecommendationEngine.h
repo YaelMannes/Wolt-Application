@@ -23,6 +23,18 @@ public:
         int target_id, 
         const map<int, set<int>>& user_products
     );
+
+
+    /* Calculate total relevance of each product.
+     * @param target_id User to compare.
+     * @param user_products Map of users and their product watched.
+     * @return Map of user and their calculated relevance scores.
+     */
+    map<int, int> calculateTotalRelevance(
+        int target_id, 
+        const map<int, int>& similar_scores, 
+        const map<int, set<int>>& user_products
+    );
 };
 
 #endif
