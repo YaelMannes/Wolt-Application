@@ -3,9 +3,11 @@
 #include <map>
 #include <set>
 
-std::vector<int> RecommendationEngine::recommend(int user_id, int product_id,
-                                                  const std::map<int, 
-                                                  std::set<int>>& user_products) {
+using namespace std;
+
+vector<int> RecommendationEngine::recommend(int user_id, int product_id,
+                                                  const map<int, 
+                                                  set<int>>& user_products) {
     
     // TO DO
     
@@ -14,10 +16,11 @@ std::vector<int> RecommendationEngine::recommend(int user_id, int product_id,
 
 
 // Calculates similarity scores based on common products.
-std::map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id, 
-                                                                   const std::map<int,
-                                                                   std::set<int>>& user_products) {
-    std::map<int, int> scores;
+map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id, 
+                                                                   const map<int,
+                                                                   set<int>>& user_products) {
+    // Create a data structure scores.
+    map<int, int> scores;
   
     // Check if the target user exists in the data
     if (user_products.find(target_id) == user_products.end()) 
