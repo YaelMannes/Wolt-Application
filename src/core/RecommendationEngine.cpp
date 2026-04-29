@@ -6,8 +6,8 @@
 using namespace std;
 
 vector<int> RecommendationEngine::recommend(int user_id, int product_id,
-                                                  const map<int, 
-                                                  set<int>>& user_products) {
+                                            const map<int, 
+                                            set<int>>& user_products) {
     
     // TO DO
     
@@ -17,8 +17,7 @@ vector<int> RecommendationEngine::recommend(int user_id, int product_id,
 
 // Calculates similarity scores based on common products.
 map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id, 
-                                                                   const map<int,
-                                                                   set<int>>& user_products) {
+                                                              const map<int,set<int>>& user_products) {
     // Create a data structure scores.
     map<int, int> scores;
   
@@ -51,3 +50,12 @@ map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id,
   
     return scores;
 }
+
+map<int, int> calculateTotalRelevance(int target_id, 
+                                           const map<int, int>& similar_scores, 
+                                           const map<int, set<int>>& user_products) {
+
+    // TO DO
+
+
+                                           }
