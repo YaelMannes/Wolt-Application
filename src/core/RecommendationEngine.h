@@ -8,7 +8,12 @@ using namespace std;
 class RecommendationEngine : public IRecommender {
 public:
 
-    // Calculates recommendations using the similarity algorithm.
+    /* Calculates recommendations products using the similarity algorithm.
+     * @param user_id The Id of the user receiving the recommendations.
+     * @param product_id The Id of the product currently being watched.
+     * @param user_products A map representing the products that they watched of all users.
+     * @return A vector of recommended productIds, sorted by total relevance.
+     */
     vector<int> recommend(
         int user_id,
         int product_id,

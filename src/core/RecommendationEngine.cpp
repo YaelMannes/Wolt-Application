@@ -6,14 +6,30 @@
 
 using namespace std;
 
+// Calculates recommendations products using the similarity algorithm.
 vector<int> RecommendationEngine::recommend(int user_id, int product_id,
     const map<int, 
     set<int>>& user_products) {
 
-    
-    // TO DO
-    
-    return {};
+    // Get similar scores for all users
+    map<int, int> all_scores = calculateSimilarityScores(user_id, user_products);
+
+    // Find only users who watched the specific product_id
+    map<int, int> similar_user;
+    for (const auto& [other_id, score] : all_scores) {
+        auto user_iterator = user_products.find(other_id);
+        if (user_iterator != user_products.end()) {
+            if (user_iterator->second.count(product_id)) {
+                similar_user[other_id] = score;
+            }
+        }
+    }
+
+    // Calculate total relevance
+    map<int, int> total_relevance = calculateTotalRelevance(user_id, similar_user, user_products);
+
+    // Return top 10 recommendations
+    return getTopRecommendations(total_relevance, 10);
 }
 
 
