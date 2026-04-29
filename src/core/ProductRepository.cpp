@@ -13,4 +13,3 @@ void ProductRepository::add_products(int user_id, const set<int>& product_ids) {
 const map<int, set<int>>& ProductRepository::get_all_data() const {
     return user_products;
 }
-
