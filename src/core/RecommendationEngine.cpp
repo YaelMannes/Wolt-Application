@@ -6,8 +6,9 @@
 using namespace std;
 
 vector<int> RecommendationEngine::recommend(int user_id, int product_id,
-                                            const map<int, 
-                                            set<int>>& user_products) {
+    const map<int, 
+    set<int>>& user_products) {
+
     
     // TO DO
     
@@ -17,7 +18,8 @@ vector<int> RecommendationEngine::recommend(int user_id, int product_id,
 
 // Calculates similarity scores based on common products.
 map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id, 
-                                                              const map<int,set<int>>& user_products) {
+    const map<int,set<int>>& user_products) {
+
     // Create a data structure scores.
     map<int, int> scores;
   
@@ -51,11 +53,40 @@ map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id,
     return scores;
 }
 
-map<int, int> calculateTotalRelevance(int target_id, 
-                                           const map<int, int>& similar_scores, 
-                                           const map<int, set<int>>& user_products) {
+// Calculate total relevance of each product.
+map<int, int> RecommendationEngine::calculateTotalRelevance(int target_id, 
+    const map<int, int>& similar_scores, 
+    const map<int, set<int>>& user_products) {
 
-    // TO DO
+    // Initialize a map total relevance
+    map<int, int> total_relevance;
 
+    // Find the product watched of target user 
+    auto target_product = user_products.find(target_id);
 
-                                           }
+    // Check if the target products exists in the data
+    if (target_product == user_products.end()) {
+        return total_relevance;
+    }
+        
+    // Create a reference to the the value of target products watched set
+    const auto& target_products_watched = target_product->second;
+    
+    for (const auto& [user_id, product_weight] : similar_scores) {
+        auto user_iterator = user_products.find(user_id);
+        
+        // Skip if similiar user has no products
+        if (user_iterator == user_products.end()) {
+            continue;
+        }
+
+        // Calculate for each product his total relevance
+        for (int product_id : user_iterator->second) {
+            if (target_products_watched.find(product_id) == target_products_watched.end()) {
+                total_relevance[product_id] += product_weight;
+            }
+        }
+    }
+
+    return total_relevance;
+}
