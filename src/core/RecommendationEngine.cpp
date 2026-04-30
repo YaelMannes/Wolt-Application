@@ -8,8 +8,7 @@ using namespace std;
 
 // Calculates recommendations products using the similarity algorithm.
 vector<int> RecommendationEngine::recommend(int user_id, int product_id,
-    const map<int, 
-    set<int>>& user_products) {
+    const map<int, set<int>>& user_products) {
 
     // Get similar scores for all users
     map<int, int> all_scores = calculateSimilarityScores(user_id, user_products);
