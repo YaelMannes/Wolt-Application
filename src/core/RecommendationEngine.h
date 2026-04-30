@@ -8,7 +8,7 @@ using namespace std;
 class RecommendationEngine : public IRecommender {
 public:
 
-    /* Calculates recommendations products using the similarity algorithm.
+     /** Calculates recommendations products using the similarity algorithm.
      * @param user_id The Id of the user receiving the recommendations.
      * @param product_id The Id of the product currently being watched.
      * @param user_products A map representing the products that they watched of all users.
@@ -21,7 +21,7 @@ public:
     ) override;
   
 
-     /* Calculates similarity scores based on common products.
+     /** Calculates similarity scores based on common products.
      * @param target_id User to compare.
      * @param user_products Map of users and their purchased product sets.
      * @return Map of user Ids to their common product counts.
@@ -32,7 +32,7 @@ public:
     );
 
 
-     /* Calculate total relevance of each product.
+     /** Calculate total relevance of each product.
      * @param target_id User to compare.
      * @param user_products Map of users and their product watched.
      * @return Map of user and their calculated relevance scores.
@@ -44,7 +44,7 @@ public:
     );
 
 
-     /* Sorts products by total relevance and returns the top N recommendations.
+     /** Sorts products by total relevance and returns the top N recommendations.
      * @param total_relevance Map of productId and their relevance scores.
      * @param top_n Number of recommendations to return, default by 10.
      * @return Vector of the most recommended products.
@@ -56,7 +56,7 @@ public:
 
     private:
 
-    /* Helper for top recommendations sorting. Score DESC then Id ASC
+    /** Helper for top recommendations sorting. Score DESC then Id ASC
     * @param a A pair consisting of <productId, total_relevance>.
     * @param b B pair consisting of <productId, total_relevance>.
     * @return TRUE if 'a' should come before 'b'.
