@@ -201,3 +201,47 @@ TEST(RecommendationEngineTest, NoSimilarUser) {
     // Verify data
     EXPECT_TRUE(total_relevance.empty());
 }
+
+// 3. Top recommendation
+
+// 3.1 Sort products by relevance score and then by Id
+TEST(RecommendationEngineTest, SortTopRecommendation) {
+    RecommendationEngine engine;
+    
+    // Initialize total relevance
+    std::map<int, int> total_relevance;
+    total_relevance[100] = 5; 
+    total_relevance[101] = 10;
+    total_relevance[102] = 5;
+    total_relevance[103] = 2;
+
+    // Get the top 3 recommendations
+    std::vector<int> top_recommendations =  engine.getTopRecommendations(total_relevance, 3);
+
+    // Verify size top recommendation
+    ASSERT_EQ(top_recommendations.size(), 3);
+
+    // Verify order of top recommendations
+    EXPECT_EQ(top_recommendations[0], 101);
+    EXPECT_EQ(top_recommendations[1], 100);
+    EXPECT_EQ(top_recommendations[2], 102);
+}
+
+// 3.2 Requesting more products than available
+TEST(RecommendationEngineTest, RequestMoreThanAvailable) {
+    RecommendationEngine engine;
+    
+    // Initialize total relevance
+    std::map<int, int> total_relevance;
+    total_relevance[100] = 5;
+    total_relevance[101] = 10;
+
+    // Get the top 10 recommendations
+    std::vector<int> top_recommendations =  engine.getTopRecommendations(total_relevance, 10);
+
+    // Verify size top recommendation
+    ASSERT_EQ(top_recommendations.size(), 2);
+
+    // Verify order of top recommendations
+    EXPECT_EQ(top_recommendations[0], 101);
+}

@@ -1,18 +1,35 @@
 #include "RecommendationEngine.h"
+#include <algorithm>
 #include <vector>
 #include <map>
 #include <set>
 
 using namespace std;
 
+// Calculates recommendations products using the similarity algorithm.
 vector<int> RecommendationEngine::recommend(int user_id, int product_id,
     const map<int, 
     set<int>>& user_products) {
 
-    
-    // TO DO
-    
-    return {};
+    // Get similar scores for all users
+    map<int, int> all_scores = calculateSimilarityScores(user_id, user_products);
+
+    // Find only users who watched the specific product_id
+    map<int, int> similar_user;
+    for (const auto& [other_id, score] : all_scores) {
+        auto user_iterator = user_products.find(other_id);
+        if (user_iterator != user_products.end()) {
+            if (user_iterator->second.count(product_id)) {
+                similar_user[other_id] = score;
+            }
+        }
+    }
+
+    // Calculate total relevance
+    map<int, int> total_relevance = calculateTotalRelevance(user_id, similar_user, user_products);
+
+    // Return top 10 recommendations
+    return getTopRecommendations(total_relevance, 10);
 }
 
 
@@ -89,4 +106,34 @@ map<int, int> RecommendationEngine::calculateTotalRelevance(int target_id,
     }
 
     return total_relevance;
+}
+
+// Get the top N recommendations.
+vector<int> RecommendationEngine::getTopRecommendations(const map<int, int>& total_relevance, int top_n) {
+
+    // Convert to vector to enable sorting by value
+    vector<pair<int, int>> sorted_product(total_relevance.begin(), total_relevance.end());
+
+    // Sort products by theit total relevance.
+    sort(sorted_product.begin(), sorted_product.end(), compareProducts);
+
+    vector<int> top_recommendations;
+
+    // Extract only the top N products
+    for (int i = 0; i < sorted_product.size() && i < top_n; i++) {
+        top_recommendations.push_back(sorted_product[i].first);
+    }
+
+    return top_recommendations;
+}
+
+// Helper for top recommendations sorting. Score DESC then Id ASC
+bool RecommendationEngine::compareProducts(const pair<int, int>& a, const pair<int, int>& b) {
+    // Primary sort by score descending
+    if (a.second != b.second) {
+        return a.second > b.second;
+    }
+    
+    // Secondary sort by Id ascending
+    return a.first < b.first;
 }

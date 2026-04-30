@@ -11,7 +11,7 @@ class IRecommender {
 public:
     virtual ~IRecommender() = default;
 
-    // Returns up to 10 recommended product IDs for a user and product.
+    // Returns up to N recommended products for a user and product.
     virtual vector<int> recommend(
         int user_id,
         int product_id,

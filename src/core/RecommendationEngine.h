@@ -7,13 +7,20 @@ using namespace std;
 
 class RecommendationEngine : public IRecommender {
 public:
-    // Calculates recommendations using the similarity algorithm.
+
+    /* Calculates recommendations products using the similarity algorithm.
+     * @param user_id The Id of the user receiving the recommendations.
+     * @param product_id The Id of the product currently being watched.
+     * @param user_products A map representing the products that they watched of all users.
+     * @return A vector of recommended productIds, sorted by total relevance.
+     */
     vector<int> recommend(
         int user_id,
         int product_id,
         const map<int, set<int>>& user_products
     ) override;
   
+
      /* Calculates similarity scores based on common products.
      * @param target_id User to compare.
      * @param user_products Map of users and their purchased product sets.
@@ -25,7 +32,7 @@ public:
     );
 
 
-    /* Calculate total relevance of each product.
+     /* Calculate total relevance of each product.
      * @param target_id User to compare.
      * @param user_products Map of users and their product watched.
      * @return Map of user and their calculated relevance scores.
@@ -34,6 +41,29 @@ public:
         int target_id, 
         const map<int, int>& similar_scores, 
         const map<int, set<int>>& user_products
+    );
+
+
+     /* Sorts products by total relevance and returns the top N recommendations.
+     * @param total_relevance Map of productId and their relevance scores.
+     * @param top_n Number of recommendations to return, default by 10.
+     * @return Vector of the most recommended products.
+     */
+    std::vector<int> getTopRecommendations(
+        const std::map<int, int>& total_relevance,
+        int top_n = 10
+    );
+
+    private:
+
+    /* Helper for top recommendations sorting. Score DESC then Id ASC
+    * @param a A pair consisting of <productId, total_relevance>.
+    * @param b B pair consisting of <productId, total_relevance>.
+    * @return TRUE if 'a' should come before 'b'.
+    */
+    static bool compareProducts(
+        const std::pair<int, int>& a,
+        const std::pair<int, int>& b
     );
 };
 
