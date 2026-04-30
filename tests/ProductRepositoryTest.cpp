@@ -50,6 +50,13 @@ TEST(ProductRepositoryTest, AddToExistingAndNewUsers) {
     auto user_products = repo.get_all_data().at(10);
     EXPECT_EQ(user_products.size(), 3); // Should now have 101, 102, 103
     EXPECT_TRUE(user_products.count(103));
+
+    // Consistency Check: Adding a product that the user already has
+    size_t initial_reverse_size = repo.get_users_by_product(101).size();
+    repo.add_products(10, {101}); // 101 already exists for user 10
+
+    EXPECT_EQ(repo.get_all_data().at(10).size(), 3); // Still 3 products
+    EXPECT_EQ(repo.get_users_by_product(101).size(), initial_reverse_size);
 }
 
 TEST(ProductRepositoryTest, DataRetrievalTest) {
