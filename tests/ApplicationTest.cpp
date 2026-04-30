@@ -81,8 +81,8 @@ public:
 };
 
 
-// Test that Application loads data, reads input, parses it, and executes command.
-TEST(ApplicationTest, RunLoadsReadsParsesAndExecutesCommand) {
+// Test that Application reads input, parses it, and executes command.
+TEST(ApplicationTest, RunReadsParsesAndExecutesCommand) {
     FakeStorage storage;
     ProductRepository repository(storage);
 
@@ -95,7 +95,6 @@ TEST(ApplicationTest, RunLoadsReadsParsesAndExecutesCommand) {
 
     EXPECT_THROW(app.run(), StopApplicationException);
 
-    EXPECT_TRUE(storage.load_called);
     EXPECT_TRUE(command_parser.parse_called);
     EXPECT_TRUE(execute_called);
 }
