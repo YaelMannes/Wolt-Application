@@ -2,26 +2,36 @@
 
 ProductRepository::ProductRepository(IStorage& s) : storage(s) {}
 
-// Receive a set of product IDs and store them under the correct user.
-void ProductRepository::add_products(int user_id, const set<int>& product_ids) {
-    for (int p_id : product_ids) {
-        user_products[user_id].insert(p_id);
+// Helper function to perform a safe lookup in a map of sets.
+static const set<int>& lookup(const map<int, set<int>>& index, int id) {
+    // We define a static empty set to return as a safe reference.
+    static const set<int> empty_set;
+    auto it = index.find(id);
+    // Check if the key exists in the map
+    if (it != index.end()) {
+        return it->second;
     }
+    return empty_set;
+}
+
+// Retrieves all users who have interacted with a specific product.
+const set<int>& ProductRepository::get_users_by_product(int product_id) const {
+    return lookup(product_to_users, product_id);
 }
 
 // Returns a reference to the set of product IDs for a given user.
 const set<int>& ProductRepository::get_products_by_user(int user_id) const {
-    // We define a static empty set to return as a safe reference.
-    // This prevents returning a reference to a temporary object, which would cause a crash.
-    static const set<int> empty_set;
+    return lookup(user_products, user_id);
+}
 
-    auto it = user_products.find(user_id);
-     // User found, return their specific set
-    if (it != user_products.end()) {
-        return it->second;
+// Receive a set of product IDs and store them under the correct user.
+void ProductRepository::add_products(int user_id, const set<int>& product_ids) {
+    for (int p_id : product_ids) {
+        // Update the Forward Index (User -> Products)
+        user_products[user_id].insert(p_id);
+        // Update the Reverse Index (Product -> Users)
+        product_to_users[p_id].insert(user_id);
     }
-     // User not found, return the safe empty set
-    return empty_set;
 }
 
 // Allows access to the stored data
@@ -32,6 +42,7 @@ const map<int, set<int>>& ProductRepository::get_all_data() const {
 // Checks if a specific user has watched a specific product.
 bool ProductRepository::product_watched_by_user(int user_id, int product_id) const {
     auto it = user_products.find(user_id);
+    // If user exists, check their specific set of products
     if (it != user_products.end()) {
         // Search for product_id within the user's set
         return it->second.count(product_id) > 0;

@@ -17,18 +17,18 @@ TEST(ProductRepositoryTest, AddUserAndProduct) {
     MockStorage storage;
     ProductRepository repo(storage);
 
-    // 1. Basic: user gets their products stored
+    // Basic: user gets their products stored
     repo.add_products(1, {5, 6, 7});
     auto all_data = repo.get_all_data();
     EXPECT_EQ(all_data.at(1).size(), 3);
     EXPECT_TRUE(all_data.at(1).count(5));
 
-    // 2. Duplicates: same product added multiple times → only stored once
+    // Duplicates: same product added multiple times → only stored once
     repo.add_products(2, {10, 10, 10});
     all_data = repo.get_all_data();
     EXPECT_EQ(all_data.at(2).size(), 1);
 
-    // 3. Multiple users don't interfere with each other
+    // Multiple users don't interfere with each other
     repo.add_products(3, {1, 2});
     repo.add_products(4, {3, 4});
     all_data = repo.get_all_data();
@@ -41,11 +41,11 @@ TEST(ProductRepositoryTest, AddToExistingAndNewUsers) {
     MockStorage storage;
     ProductRepository repo(storage);
 
-    // 1. New User: Adding products to a user that doesn't exist yet
+    // New User: Adding products to a user that doesn't exist yet
     repo.add_products(10, {101, 102});
     EXPECT_EQ(repo.get_all_data().at(10).size(), 2);
 
-    // 2. Existing User: Adding more products to user 10
+    // Existing User: Adding more products to user 10
     repo.add_products(10, {103});
     auto user_products = repo.get_all_data().at(10);
     EXPECT_EQ(user_products.size(), 3); // Should now have 101, 102, 103
@@ -58,17 +58,40 @@ TEST(ProductRepositoryTest, DataRetrievalTest) {
 
     repo.add_products(1, {10, 20, 30});
 
-    // 1. Test: Retrieve products for an existing user
+    // Test: Retrieve products for an existing user
     const auto& watched = repo.get_products_by_user(1);
     EXPECT_EQ(watched.size(), 3);
     EXPECT_TRUE(watched.count(20));
 
-    // 2. Test: Specific product check (product_watched_by_user)
+    // Test: Specific product check (product_watched_by_user)
     EXPECT_TRUE(repo.product_watched_by_user(1, 10));  // Found
     EXPECT_FALSE(repo.product_watched_by_user(1, 99)); // Not in user history
     EXPECT_FALSE(repo.product_watched_by_user(555, 10));    // User doesn't exist
 
-    // 3. Edge Case: Non-existent user should return an empty set safely
+    // Edge Case: Non-existent user should return an empty set safely
     const auto& empty_result = repo.get_products_by_user(999);
     EXPECT_TRUE(empty_result.empty());
+}
+
+TEST(ProductRepositoryTest, GetUsersByProductTest) {
+    MockStorage storage;
+    ProductRepository repo(storage);
+
+    // Add data: User 1 and User 2 both watched product 100
+    repo.add_products(1, {100, 200});
+    repo.add_products(2, {100, 300});
+
+    // Multiple Users: Retrieve all users who watched the same product
+    const auto& users = repo.get_users_by_product(100);
+    EXPECT_EQ(users.size(), 2); // Should contain User 1 and User 2
+    EXPECT_TRUE(users.count(1));
+    EXPECT_TRUE(users.count(2));
+
+    // Single User: Retrieve users for a product watched by only one person
+    const auto& users_200 = repo.get_users_by_product(200);
+    EXPECT_EQ(users_200.size(), 1);
+    EXPECT_TRUE(users_200.count(1));
+
+    // Edge Case: Non-existent product should return an empty set safely
+    EXPECT_TRUE(repo.get_users_by_product(999).empty());
 }
