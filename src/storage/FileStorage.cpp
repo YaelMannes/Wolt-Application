@@ -47,7 +47,7 @@ map<int, set<int>> FileStorage::load_data() {
 void FileStorage::save_data(const map<int, set<int>>& user_products) {
 
     // Open ouyput stream for writing
-    ofstream file(file_path);
+    ofstream file(file_path, ios::app);
 
     // Check if file exist
     if (!file.is_open()) {
