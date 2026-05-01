@@ -48,10 +48,10 @@ public:
      */
     const set<int>& get_products_by_user(int user_id) const;
 
-    /**
-     * @return A constant reference to the map containing all user-product relations.
+    /** Get all users and their products.
+     * @return A reference to map that contains all data.
      */
-    const map<int, set<int>>& get_all_data() const;
+    const map<int, set<int>>& get_all_data() const override;
 
     /**
      * Checks whether a user exists in the system.
