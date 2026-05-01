@@ -14,6 +14,11 @@ static const set<int>& lookup(const map<int, set<int>>& index, int id) {
     return empty_set;
 }
 
+// Checks if a specific user exists in the system
+bool ProductRepository::user_exists(int user_id) const {
+    return user_products.find(user_id) != user_products.end();
+}
+
 // Retrieves all users who have interacted with a specific product.
 const set<int>& ProductRepository::get_users_by_product(int product_id) const {
     return lookup(product_to_users, product_id);
@@ -24,10 +29,11 @@ const set<int>& ProductRepository::get_products_by_user(int user_id) const {
     return lookup(user_products, user_id);
 }
 
+// Loads data from storage and synchronizes both indexes.
 void ProductRepository::load() {
     user_products = storage.load_data();
     product_to_users.clear();
-    
+    // Rebuild the Reverse Index (Product -> Users) for the entire dataset
     for (const auto& [u_id, products] : user_products) {
         for (int p_id : products) {
             product_to_users[p_id].insert(u_id);
@@ -43,6 +49,8 @@ void ProductRepository::add_products(int user_id, const set<int>& product_ids) {
         // Update the Reverse Index (Product -> Users)
         product_to_users[p_id].insert(user_id);
     }
+    // Save the storage on the disk to prevent lose of information
+    storage.save_data(user_products);
 }
 
 // Allows access to the stored data

@@ -46,7 +46,7 @@ public:
      * @param user_id: The unique identifier of the user.
      * @return A constant reference to the set of product IDs.
      */
-    const set<int>& get_products_by_user(int product_id) const;
+    const set<int>& get_products_by_user(int user_id) const;
 
     /**
      * @return A constant reference to the map containing all user-product relations.

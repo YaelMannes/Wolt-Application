@@ -57,6 +57,10 @@ TEST(ProductRepositoryTest, AddToExistingAndNewUsers) {
 
     EXPECT_EQ(repo.get_all_data().at(10).size(), 3); // Still 3 products
     EXPECT_EQ(repo.get_users_by_product(101).size(), initial_reverse_size);
+
+    // Edge Case: Adding empty product set should not crash and should not add products
+    repo.add_products(20, {});
+    EXPECT_TRUE(repo.get_products_by_user(20).empty());
 }
 
 TEST(ProductRepositoryTest, DataRetrievalTest) {
@@ -101,25 +105,81 @@ TEST(ProductRepositoryTest, GetUsersByProductTest) {
 
     // Edge Case: Non-existent product should return an empty set safely
     EXPECT_TRUE(repo.get_users_by_product(999).empty());
+
+    // Add same relation again and ensure no duplication in reverse index
+    size_t before = repo.get_users_by_product(100).size();
+    repo.add_products(1, {100});
+    EXPECT_EQ(repo.get_users_by_product(100).size(), before);
 }
 
 TEST(ProductRepositoryTest, DoubleLoadConsistency) {
     MockStorage storage;
-    
-    // טעינה ראשונה עם משתמש 1 מוצר 100
+    // Initial Load: User 1 watched product 100.
     storage.save_data({{1, {100}}});
     ProductRepository repo(storage);
     repo.load();
 
-    // שינוי הנתונים ב-Storage - המשתמש עכשיו עם מוצר אחר לגמרי
+    // Update storage with different data
     storage.save_data({{1, {200}}});
     repo.load();
 
-    // בדיקת עקביות: מוצר 100 לא אמור להופיע יותר באינדקס האחורי!
+    // Verify Consistency: Old data (Product 100) must be purged from the Reverse Index.
     EXPECT_TRUE(repo.get_users_by_product(100).empty());
     EXPECT_EQ(repo.get_users_by_product(200).size(), 1);
 
-    EXPECT_FALSE(repo.product_watched_by_user(1, 100)); // old product gone from forward index too
-    EXPECT_TRUE(repo.product_watched_by_user(1, 200));  // new product exists
+    // Verify Consistency: Old data must be purged from the Forward Index as well.
+    EXPECT_FALSE(repo.product_watched_by_user(1, 100));
+    EXPECT_TRUE(repo.product_watched_by_user(1, 200));
+}
+
+TEST(ProductRepositoryTest, LoadEmptyStorage) {
+    MockStorage storage;
+    ProductRepository repo(storage);
+    // Testing initialization behavior when no data exists in storage.
+    repo.load();
+
+    EXPECT_TRUE(repo.get_all_data().empty());
+    EXPECT_TRUE(repo.get_users_by_product(1).empty());
+}
+
+TEST(ProductRepositoryTest, UserExistsTest) {
+    MockStorage storage;
+    ProductRepository repo(storage);
+
+    // Verify the user existence helper correctly tracks current repository state.
+    EXPECT_FALSE(repo.user_exists(1));
+    repo.add_products(1, {10});
+    EXPECT_TRUE(repo.user_exists(1));
+    EXPECT_FALSE(repo.user_exists(999));
+}
+
+TEST(ProductRepositoryTest, ReverseIndexAfterLoad) {
+    MockStorage storage;
+    storage.save_data({
+        {1, {100}},
+        {2, {100}}
+    });
+
+    ProductRepository repo(storage);
+    repo.load();
+    // Verification: After a load, the reverse index (product -> users) must be correctly rebuilt.
+    const auto& users = repo.get_users_by_product(100);
+    EXPECT_EQ(users.size(), 2);
+    EXPECT_TRUE(users.count(1));
+    EXPECT_TRUE(users.count(2));
+}
+
+TEST(ProductRepositoryTest, PersistenceTest) {
+    MockStorage storage;
+    ProductRepository repo(storage);
+    // Save initial data to storage through the repo.
+    repo.add_products(1, {10, 20});
+
+    // Persistence Check: Create a new instance and verify it can load the previous state.
+    ProductRepository repo2(storage);
+    repo2.load();
+
+    EXPECT_TRUE(repo2.product_watched_by_user(1, 10));
+    EXPECT_TRUE(repo2.product_watched_by_user(1, 20));
 }
 
