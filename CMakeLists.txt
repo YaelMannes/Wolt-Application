@@ -12,6 +12,8 @@ file(GLOB_RECURSE SRC_FILES
      src/core/*.cpp
      src/commands/*.cpp
      src/storage/*.cpp
+     src/io/*.cpp
+
     )
 
 # Build as library so both main and tests can link it
