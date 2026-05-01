@@ -2,7 +2,7 @@
 
 using namespace std;
 
-// Constructor - stores references to system components.
+// Constructor.
 Application::Application(
     IInputReader& input_reader,
     ICommandParser& command_parser,
@@ -12,14 +12,19 @@ Application::Application(
     repository(repository) {
 }
 
-// Runs the main application flow.
+// Runs the main application.
 void Application::run() {
+    string input;
     while (true) {
-        string input = input_reader.read_line();
 
-        unique_ptr<ICommand> command = command_parser.parse(input);
+        // Read Input
+        input = input_reader.read_line();
 
-        if (command != nullptr) {
+        // Parse command
+        auto command = command_parser.parse(input);
+
+        // Execute the command
+        if (command) {
             command->execute();
         }
     }
