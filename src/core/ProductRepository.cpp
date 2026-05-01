@@ -24,6 +24,17 @@ const set<int>& ProductRepository::get_products_by_user(int user_id) const {
     return lookup(user_products, user_id);
 }
 
+void ProductRepository::load() {
+    user_products = storage.load_data();
+    product_to_users.clear();
+    
+    for (const auto& [u_id, products] : user_products) {
+        for (int p_id : products) {
+            product_to_users[p_id].insert(u_id);
+        }
+    }
+}
+
 // Receive a set of product IDs and store them under the correct user.
 void ProductRepository::add_products(int user_id, const set<int>& product_ids) {
     for (int p_id : product_ids) {

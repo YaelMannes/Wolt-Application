@@ -102,3 +102,24 @@ TEST(ProductRepositoryTest, GetUsersByProductTest) {
     // Edge Case: Non-existent product should return an empty set safely
     EXPECT_TRUE(repo.get_users_by_product(999).empty());
 }
+
+TEST(ProductRepositoryTest, DoubleLoadConsistency) {
+    MockStorage storage;
+    
+    // טעינה ראשונה עם משתמש 1 מוצר 100
+    storage.save_data({{1, {100}}});
+    ProductRepository repo(storage);
+    repo.load();
+
+    // שינוי הנתונים ב-Storage - המשתמש עכשיו עם מוצר אחר לגמרי
+    storage.save_data({{1, {200}}});
+    repo.load();
+
+    // בדיקת עקביות: מוצר 100 לא אמור להופיע יותר באינדקס האחורי!
+    EXPECT_TRUE(repo.get_users_by_product(100).empty());
+    EXPECT_EQ(repo.get_users_by_product(200).size(), 1);
+
+    EXPECT_FALSE(repo.product_watched_by_user(1, 100)); // old product gone from forward index too
+    EXPECT_TRUE(repo.product_watched_by_user(1, 200));  // new product exists
+}
+
