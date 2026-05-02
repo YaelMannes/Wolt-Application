@@ -15,6 +15,10 @@ Application::Application(
 // Runs the main application.
 void Application::run() {
     string input;
+
+    // Load existing data from file into memory
+    repository.load();
+    
     while (true) {
 
         // Read Input

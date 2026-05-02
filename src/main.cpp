@@ -21,9 +21,6 @@ int main() {
     ConsoleInputReader input_reader;
     ConsoleOutputWriter output_writer;
 
-    // Load existing data from file into memory
-    repository.load();
-
     // Initialize a command parser
     CommandParser command_parser(repository, recommender, output_writer, storage);
 
