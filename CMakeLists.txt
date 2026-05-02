@@ -39,6 +39,8 @@ file(GLOB_RECURSE TEST_FILES tests/*.cpp)
 add_executable(runTests ${TEST_FILES})
 target_link_libraries(runTests gtest_main recommendation_lib)
 
+file(COPY ${CMAKE_SOURCE_DIR}/data DESTINATION ${CMAKE_BINARY_DIR})
+
 # Enable testing
 enable_testing()
 include(GoogleTest)

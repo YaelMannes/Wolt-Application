@@ -56,7 +56,7 @@ TEST(CommandParserTest, ParseHelpReturnsCommand) {
     FakeRecommender recommender;
     FakeOutputWriter output_writer;
 
-    CommandParser parser(repository, recommender, output_writer);
+    CommandParser parser(repository, recommender, output_writer, storage);
 
     auto command = parser.parse("help");
 
@@ -72,7 +72,7 @@ TEST(CommandParserTest, ParseHelpWithExtraArgumentsReturnsNullptr) {
     FakeRecommender recommender;
     FakeOutputWriter output_writer;
 
-    CommandParser parser(repository, recommender, output_writer);
+    CommandParser parser(repository, recommender, output_writer, storage);
 
     auto command = parser.parse("help 1");
 
@@ -88,7 +88,7 @@ TEST(CommandParserTest, ParseValidAddReturnsCommand) {
     FakeRecommender recommender;
     FakeOutputWriter output_writer;
 
-    CommandParser parser(repository, recommender, output_writer);
+    CommandParser parser(repository, recommender, output_writer, storage);
 
     auto command = parser.parse("add 1 100 101 102");
 
@@ -104,7 +104,7 @@ TEST(CommandParserTest, ParseAddWithoutProductsReturnsNullptr) {
     FakeRecommender recommender;
     FakeOutputWriter output_writer;
 
-    CommandParser parser(repository, recommender, output_writer);
+    CommandParser parser(repository, recommender, output_writer, storage);
 
     auto command = parser.parse("add 1");
 
@@ -120,7 +120,7 @@ TEST(CommandParserTest, ParseValidRecommendReturnsCommand) {
     FakeRecommender recommender;
     FakeOutputWriter output_writer;
 
-    CommandParser parser(repository, recommender, output_writer);
+    CommandParser parser(repository, recommender, output_writer, storage);
 
     auto command = parser.parse("recommend 1 104");
 
@@ -136,7 +136,7 @@ TEST(CommandParserTest, ParseRecommendWithExtraArgumentReturnsNullptr) {
     FakeRecommender recommender;
     FakeOutputWriter output_writer;
 
-    CommandParser parser(repository, recommender, output_writer);
+    CommandParser parser(repository, recommender, output_writer, storage);
 
     auto command = parser.parse("recommend 1 104 105");
 
@@ -152,7 +152,7 @@ TEST(CommandParserTest, ParseUnknownCommandReturnsNullptr) {
     FakeRecommender recommender;
     FakeOutputWriter output_writer;
 
-    CommandParser parser(repository, recommender, output_writer);
+    CommandParser parser(repository, recommender, output_writer, storage);
 
     auto command = parser.parse("foo");
 
@@ -168,7 +168,7 @@ TEST(CommandParserTest, ParseCommandWithTabReturnsNullptr) {
     FakeRecommender recommender;
     FakeOutputWriter output_writer;
 
-    CommandParser parser(repository, recommender, output_writer);
+    CommandParser parser(repository, recommender, output_writer, storage);
 
     auto command = parser.parse("add\t1 100");
 

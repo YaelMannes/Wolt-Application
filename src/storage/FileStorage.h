@@ -11,13 +11,19 @@ private:
     string file_path;
 
 public:
-    // Creates file storage that reads and writes to the given file path.
+    /** Constructor - Creates file storage that reads and writes to the given file path.
+     * @param file_path The path to the storage file.
+     */
     explicit FileStorage(const string& file_path);
 
-    // Loads user-product data from a file.
+    /** Loads userProduct data from a file.
+    * @return A map that the key is userId and the value is a set of productIds.
+    */
     map<int, set<int>> load_data() override;
 
-    // Saves user-product data to a file.
+     /** Save userProduct data to a file.
+     * @param user_products The map of users to be persisted.
+     */ 
     void save_data(const map<int, set<int>>& user_products) override;
 };
 

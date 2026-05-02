@@ -13,10 +13,12 @@ using namespace std;
 CommandParser::CommandParser(
     ProductRepository& repository,
     IRecommender& recommender,
-    IOutputWriter& output_writer
+    IOutputWriter& output_writer,
+    IStorage& storage
 ) : repository(repository),
     recommender(recommender),
-    output_writer(output_writer) {
+    output_writer(output_writer),
+    storage(storage) {
 }
 
 // Parses user input and creates the correct command object
@@ -66,7 +68,7 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
             product_ids.insert(stoi(parts[i]));
         }
 
-        return make_unique<AddCommand>(repository, user_id, product_ids);
+        return make_unique<AddCommand>(repository, user_id, product_ids, storage);
     }
 
     // Handle "recommend" command
