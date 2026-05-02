@@ -11,7 +11,7 @@ private:
     string file_path;
 
 public:
-    /** Creates file storage that reads and writes to the given file path.
+    /** Constructor - Creates file storage that reads and writes to the given file path.
      * @param file_path The path to the storage file.
      */
     explicit FileStorage(const string& file_path);
