@@ -25,7 +25,7 @@ vector<int> RecommendationEngine::recommend(int user_id, int product_id,
     }
 
     // Calculate total relevance
-    map<int, int> total_relevance = calculateTotalRelevance(user_id, similar_user, user_products);
+    map<int, int> total_relevance = calculateTotalRelevance(user_id, product_id, similar_user, user_products);
 
     // Return top 10 recommendations
     return getTopRecommendations(total_relevance, 10);
@@ -70,7 +70,8 @@ map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id,
 }
 
 // Calculate total relevance of each product.
-map<int, int> RecommendationEngine::calculateTotalRelevance(int target_id, 
+map<int, int> RecommendationEngine::calculateTotalRelevance(int target_user_id, 
+    int target_product_id, 
     const map<int, int>& similar_scores, 
     const map<int, set<int>>& user_products) {
 
@@ -78,7 +79,7 @@ map<int, int> RecommendationEngine::calculateTotalRelevance(int target_id,
     map<int, int> total_relevance;
 
     // Find the product watched of target user 
-    auto target_product = user_products.find(target_id);
+    auto target_product = user_products.find(target_user_id);
 
     // Check if the target products exists in the data
     if (target_product == user_products.end()) {
@@ -98,7 +99,7 @@ map<int, int> RecommendationEngine::calculateTotalRelevance(int target_id,
 
         // Calculate for each product his total relevance
         for (int product_id : user_iterator->second) {
-            if (target_products_watched.find(product_id) == target_products_watched.end()) {
+            if (product_id != target_product_id && target_products_watched.find(product_id) == target_products_watched.end()) {
                 total_relevance[product_id] += product_weight;
             }
         }
