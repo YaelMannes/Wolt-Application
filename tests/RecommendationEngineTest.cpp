@@ -121,7 +121,8 @@ TEST(RecommendationEngineTest, NotCompareUserWithSelf) {
 // 2.1 Calculate total relevance based on user weights
 TEST(RecommendationEngineTest, CalculateScoresBasedOnWeights) {
     RecommendationEngine engine;
-    int target_id = 1;
+    int target_user_id = 1;
+    int target_product_id = 0;
 
     // Initialize users weight
     std::map<int, int> similar_score = {{2,5}, {3,2}};
@@ -133,7 +134,7 @@ TEST(RecommendationEngineTest, CalculateScoresBasedOnWeights) {
     products_watched[3] = {102, 104};
 
     // Calculate the total relevance
-    auto total_relevance = engine.calculateTotalRelevance(target_id, similar_score, products_watched);
+    auto total_relevance = engine.calculateTotalRelevance(target_user_id,target_product_id, similar_score, products_watched);
 
     // Verify data
     EXPECT_EQ(total_relevance[102], 7);
@@ -144,7 +145,8 @@ TEST(RecommendationEngineTest, CalculateScoresBasedOnWeights) {
 // 2.2 Check the high weight contribute more than low weight
 TEST(RecommendationEngineTest, HighWeight) {
     RecommendationEngine engine;
-    int target_id = 1;
+    int target_user_id = 1;
+    int target_product_id = 0;
 
     // Initialize users weight
     std::map<int, int> similar_score = {{2,6}, {3,2}};
@@ -156,7 +158,7 @@ TEST(RecommendationEngineTest, HighWeight) {
     products_watched[3] = {102};
 
     // Calculate the total relevance
-    auto total_relevance = engine.calculateTotalRelevance(target_id, similar_score, products_watched);
+    auto total_relevance = engine.calculateTotalRelevance(target_user_id,target_product_id, similar_score, products_watched);
 
     // Verify data
     EXPECT_GT(total_relevance[101], total_relevance[102]);
@@ -165,7 +167,8 @@ TEST(RecommendationEngineTest, HighWeight) {
 // 2.4 No product to recommend
 TEST(RecommendationEngineTest, NoProductToRecomend) {
     RecommendationEngine engine;
-    int target_id = 1;
+    int target_user_id = 1;
+    int target_product_id = 0;
 
     // Initialize users weight
     std::map<int, int> similar_score = {{2,5}};
@@ -176,7 +179,7 @@ TEST(RecommendationEngineTest, NoProductToRecomend) {
     products_watched[2] = {101};
 
     // Calculate the total relevance
-    auto total_relevance = engine.calculateTotalRelevance(target_id, similar_score, products_watched);
+    auto total_relevance = engine.calculateTotalRelevance(target_user_id,target_product_id, similar_score, products_watched);
 
     // Verify data
     EXPECT_TRUE(total_relevance.empty());
@@ -185,7 +188,8 @@ TEST(RecommendationEngineTest, NoProductToRecomend) {
 // 2.5 No similar users
 TEST(RecommendationEngineTest, NoSimilarUser) {
     RecommendationEngine engine;
-    int target_id = 1;
+    int target_user_id = 1;
+    int target_product_id = 0;
 
     // Initialize users weight
     std::map<int, int> similar_score = {};
@@ -196,7 +200,7 @@ TEST(RecommendationEngineTest, NoSimilarUser) {
     products_watched[2] = {102};
 
     // Calculate the total relevance
-    auto total_relevance = engine.calculateTotalRelevance(target_id, similar_score, products_watched);
+    auto total_relevance = engine.calculateTotalRelevance(target_user_id,target_product_id, similar_score, products_watched);
 
     // Verify data
     EXPECT_TRUE(total_relevance.empty());
