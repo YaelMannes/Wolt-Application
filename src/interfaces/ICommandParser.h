@@ -11,8 +11,10 @@ class ICommandParser {
 public:
     virtual ~ICommandParser() = default;
 
-    // Converts an input line into a command object.
-    // Returns nullptr if the command is invalid.
+    /**
+     * Turns the input string into a command.
+     * @return a command, or nullptr if the input is not valid
+     */
     virtual unique_ptr<ICommand> parse(const string& input) = 0;
 };
 

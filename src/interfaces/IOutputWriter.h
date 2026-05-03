@@ -9,7 +9,9 @@ class IOutputWriter {
 public:
     virtual ~IOutputWriter() = default;
 
-    // Writes one line to the output destination.
+    /**
+     * Writes one line to the output.
+     */
     virtual void write_line(const string& line) = 0;
 };
 

@@ -5,7 +5,9 @@ class ICommand {
 public:
     virtual ~ICommand() = default;
 
-    // Executes the command logic.
+    /**
+     * Runs the command.
+     */
     virtual void execute() = 0;
 };
 

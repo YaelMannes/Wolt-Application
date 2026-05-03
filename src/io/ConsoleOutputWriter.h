@@ -9,6 +9,9 @@ using namespace std;
 // Writes output to the console (cout)
 class ConsoleOutputWriter : public IOutputWriter {
 public:
+    /**
+     * Writes one line to the console.
+     */
     void write_line(const string& line) override;
 };
 

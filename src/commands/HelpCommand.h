@@ -6,14 +6,29 @@
 
 using namespace std;
 
+/**
+ * Command responsible for displaying the list of supported commands.
+ * 
+ * This command prints usage instructions to the user via the provided
+ * output writer, typically as part of the CLI interface.
+ */
 class HelpCommand : public ICommand {
 private:
     IOutputWriter& output_writer;
 
 public:
-    // Creates a help command that writes to the given output writer.
+    /**
+     * Constructs a HelpCommand.
+     * 
+     * @param output_writer Reference to the output writer used to print messages.
+     */
     explicit HelpCommand(IOutputWriter& output_writer);
-    // Prints the list of supported commands exactly as required.
+
+    /**
+     * Executes the help command.
+     * 
+     * Prints the list of supported commands in the exact required format.
+     */
     void execute() override;
 };
 

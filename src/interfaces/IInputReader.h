@@ -9,7 +9,10 @@ class IInputReader {
 public:
     virtual ~IInputReader() = default;
 
-    // Reads one full command line from the input source.
+    /**
+     * Reads one line from the input.
+     * @return the line that was read
+     */
     virtual string read_line() = 0;
 };
 
