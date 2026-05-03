@@ -11,7 +11,12 @@ class IRecommender {
 public:
     virtual ~IRecommender() = default;
 
-    // Returns up to N recommended products for a user and product.
+    /** Calculates N recommended products for a user and product.
+     * @param user_id The Id of the user receiving the recommendations.
+     * @param product_id The Id of the product currently being watched.
+     * @param user_products A map representing the products that they watched of all users.
+     * @return A vector of recommended productIds, sorted by total relevance.
+     */
     virtual vector<int> recommend(
         int user_id,
         int product_id,
