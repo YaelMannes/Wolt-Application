@@ -27,12 +27,12 @@ Run our tests:
 2. docker run project ./runTests
 
 ## Notes:
--The system uses interfaces to keep the code modular
--Commands are created dynamically by CommandParser
--ProductRepository manages all the data
--FileStorage is used for saving/loading data
--RecommendationEngine contains the recommendation logic
--Each recommendation request returns up to 10 best matching products
+- The system uses interfaces to keep the code modular  
+- Commands are created dynamically by CommandParser  
+- ProductRepository manages all the data  
+- FileStorage is used for saving/loading data  
+- RecommendationEngine contains the recommendation logic  
+- Each recommendation request returns up to 10 best matching products  
 
 ## Screenshots
 ![Recommend Example](images/example_run.png)
