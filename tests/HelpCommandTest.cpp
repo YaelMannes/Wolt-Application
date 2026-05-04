@@ -1,7 +1,7 @@
 #include <gtest/gtest.h>
 #include "../src/commands/HelpCommand.h"
 #include "../src/interfaces/IOutputWriter.h"
-#include "../src/commands/HelpCommand.cpp"
+// #include "../src/commands/HelpCommand.cpp"
 
 using namespace std;
 
