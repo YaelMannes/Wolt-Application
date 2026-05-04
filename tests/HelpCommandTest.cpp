@@ -1,15 +1,16 @@
 #include <gtest/gtest.h>
 #include "../src/commands/HelpCommand.h"
 #include "../src/interfaces/IOutputWriter.h"
-// #include "../src/commands/HelpCommand.cpp"
 
 using namespace std;
 
 // A fake implementation of IOutputWriter used only for testing.
 // Instead of printing to the console, it stores the output in a string.
-class FakeOutputWriter : public IOutputWriter {
+class HelpFakeOutputWriter : public IOutputWriter {
 public:
     string output;
+
+    HelpFakeOutputWriter() : output("") {}
 
     //This method simulates writing a line by appending it to 'output'.
     void write_line(const string& line) override {
@@ -19,7 +20,7 @@ public:
 
 // Test that verifies HelpCommand prints exactly the required output.
 TEST(HelpCommandTest, ExecutePrintsAllCommands) {
-    FakeOutputWriter writer;
+    HelpFakeOutputWriter writer;
 
     //Create the command with the fake writer
     HelpCommand command(writer);
@@ -29,7 +30,7 @@ TEST(HelpCommandTest, ExecutePrintsAllCommands) {
 
     //Expected output must match the assignment requirements exactly
     string expected =
-        "add [userid] [productid1] [productid2] …\n"
+        "add [userid] [productid1] [productid2] ...\n"
         "recommend [userid] [productid]\n"
         "help\n";
 
