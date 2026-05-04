@@ -1,5 +1,5 @@
-#ifndef HELP_COMMAND_CPP
-#define HELP_COMMAND_CPP
+// #ifndef HELP_COMMAND_CPP
+// #define HELP_COMMAND_CPP
 
 #include "HelpCommand.h"
 #include <iostream>
@@ -11,4 +11,4 @@ void HelpCommand::execute() {
     output_writer.write_line("recommend [userid] [productid]");
     output_writer.write_line("help");
 }
-#endif
+// #endif
