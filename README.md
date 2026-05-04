@@ -36,5 +36,5 @@ Run our tests:
 -Each recommendation request returns up to 10 best matching products
 
 ## Screenshots
-![Recommend Example](images/recommend_example.png)
+![Recommend Example](images/example_run.png)
 
