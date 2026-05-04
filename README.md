@@ -11,14 +11,13 @@ The system allows:
 The project is built using object-oriented design with interfaces and separation between components.
 
 ## Main Components:
--Application- runs the program loop
--CommandParser- converts user input into commands
--AddCommand- adds products to a user
--RecommendCommand- generates recommendations
--HelpCommand- prints available commands
--ProductRepository- stores user-product data
--RecommendationEngine- handles recommendation logic
-
+- Application - runs the program loop  
+- CommandParser - converts user input into commands  
+- AddCommand - adds products to a user  
+- RecommendCommand - generates recommendations  
+- HelpCommand - prints available commands  
+- ProductRepository - stores user-product data  
+- RecommendationEngine - handles recommendation logic  
 ## How to run the project:
 1. docker build -t project .
 2. docker run -it -v "${PWD}/data:/usr/src/recommendation_system/build/data" project
