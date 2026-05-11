@@ -34,6 +34,10 @@ public:
     */ 
     void add_products(int user_id, const set<int>& product_ids) override;
 
+    bool update_products(int user_id, const set<int>& product_ids) override;
+
+    bool delete_products(int user_id, const set<int>& product_ids) override;
+
     /**
      * Returns all users who watched a specific product
      * @param product_id: The unique identifier of the product.
@@ -58,7 +62,7 @@ public:
      * @param user_id: The unique identifier of the user.
      * @return true if the user exists, false otherwise.
      */
-    bool user_exists(int user_id) const;
+    bool user_exists(int user_id) const override;
 
     /**
      * Checks whether a specific user watched a specific product.
@@ -66,7 +70,7 @@ public:
      * @param product_id: The unique identifier of the product.
      * @return true if the interaction exists, false otherwise.
      */
-    bool product_watched_by_user(int user_id, int product_id) const;
+    bool product_watched_by_user(int user_id, int product_id) const override;
 };
 
 #endif
