@@ -1,11 +1,15 @@
 #include "CommandParser.h"
 #include "../commands/HelpCommand.h"
-#include "../commands/AddCommand.h"
-#include "../commands/RecommendCommand.h"
+#include "../commands/PostCommand.h"
+#include "../commands/PatchCommand.h"
+#include "../commands/GetCommand.h"
+#include "../commands/DeleteCommand.h"
+#include "../commands/BadRequestCommand.h"
 
 #include <sstream>
 #include <vector>
 #include <set>
+#include <algorithm>
 
 using namespace std;
 
@@ -21,12 +25,18 @@ CommandParser::CommandParser(
     storage(storage) {
 }
 
+// Replace the letters of the word to uppercase letters
+string toUpperCase(string s) {
+    transform(s.begin(), s.end(), s.begin(), ::toupper);
+    return s;
+}
+
 // Parses user input and creates the correct command object
 unique_ptr<ICommand> CommandParser::parse(const string& input) {
 
     // Reject input containing tabs (only spaces are allowed)
     if (input.find('\t') != string::npos) {
-        return nullptr;
+        return make_unique<BadRequestCommand>(output_writer);
     }
 
     // Split input into tokens
@@ -40,56 +50,138 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
 
     // Reject empty input
     if (parts.empty()) {
-        return nullptr;
+        return make_unique<BadRequestCommand>(output_writer);
     }
 
+    // Make the first word uppercase
+    word = toUpperCase(parts[0]);
+
     // Handle "help" command
-    if (parts[0] == "help") {
+    if (word == "HELP") {
+
         // "help" must not have arguments
         if (parts.size() != 1) {
-            return nullptr;
+            return make_unique<BadRequestCommand>(output_writer);
         }
 
         return make_unique<HelpCommand>(output_writer);
     }
 
-    // Handle "add" command
-    if (parts[0] == "add") {
-        // Must have at least: add <user_id> <product_id>
-        if (parts.size() < 3) {
-            return nullptr;
-        }
-
-        int user_id = stoi(parts[1]);
-        set<int> product_ids;
-
-        // Convert all remaining arguments to product IDs
-        for (size_t i = 2; i < parts.size(); i++) {
-            product_ids.insert(stoi(parts[i]));
-        }
-
-        return make_unique<AddCommand>(repository, user_id, product_ids, storage);
+    // Check if in the end of the first word have ','
+    if (word.back() != ',') {
+        return make_unique<BadRequestCommand>(output_writer);
     }
 
-    // Handle "recommend" command
-    if (parts[0] == "recommend") {
-        // Must have exactly: recommend <user_id> <product_id>
-        if (parts.size() != 3) {
-            return nullptr;
-        }
+    // Remove ',' from the end of the first word
+    word = toUpperCase(word.substr(0, word.size() - 1));
 
-        int user_id = stoi(parts[1]);
-        int product_id = stoi(parts[2]);
-
-        return make_unique<RecommendCommand>(
-            repository,
-            recommender,
-            output_writer,
-            user_id,
-            product_id
-        );
+    // Check if the second word is "ARGUMENTS:"
+    if (parts.size() < 2 || toUpperCase(parts[1]) != "ARGUMENTS:") {
+        return make_unique<BadRequestCommand>(output_writer);
     }
 
-    // Unknown command- invalid
-    return nullptr;
+    // Handle "POST" command
+    if (word == "POST") {
+
+        // Must have at least: 'POST, arguments: <user_id> <product_id> ...'
+        if (parts.size() < 4) {
+            return make_unique<BadRequestCommand>(output_writer);
+        }
+
+        try {
+            int user_id = stoi(parts[2]);
+            set<int> product_ids;
+
+            // Convert all remaining arguments to productIds
+            for (size_t i = 3; i < parts.size(); i++) {
+                product_ids.insert(stoi(parts[i]));
+            }
+
+        return make_unique<PostCommand>(repository, user_id, product_ids, storage);
+        } catch(...) {
+
+            // If did not get an int
+            return make_unique<BadRequestCommand>(output_writer);
+        }
+    }
+
+    // Handle "PATCH" command
+    if (word == "PATCH") {
+
+        // Must have at least: 'PATCH, arguments: <user_id> <product_id> ...'
+        if (parts.size() < 4) {
+            return make_unique<BadRequestCommand>(output_writer);
+        }
+
+        try {
+            int user_id = stoi(parts[2]);
+            set<int> product_ids;
+
+            // Convert all remaining arguments to productIds
+            for (size_t i = 3; i < parts.size(); i++) {
+                product_ids.insert(stoi(parts[i]));
+            }
+
+            return make_unique<PatchCommand>(repository, user_id, product_ids, storage);
+        } catch(...) {
+
+            // If did not get an int
+            return make_unique<BadRequestCommand>(output_writer);
+        }
+    }
+
+    // Handle "GET" command
+    if (word == "GET") {
+
+        // Must have exactly: 'GET, arguments: <user_id> <product_id>'
+        if (parts.size() != 4) {
+            return make_unique<BadRequestCommand>(output_writer);
+        }
+
+        try {
+            int user_id = stoi(parts[2]);
+            int product_id = stoi(parts[3]);
+
+            return make_unique<GetCommand>(
+                repository,
+                recommender,
+                output_writer,
+                user_id,
+                product_id
+            );
+        } catch(...) {
+
+            // If did not get an int
+            return make_unique<BadRequestCommand>(output_writer);
+        }
+        
+    }
+
+    // Handle "DELETE" command
+    if (word == "DELETE") {
+
+        // Must have at least: 'DELETE, arguments: <user_id> <product_id> ...'
+        if (parts.size() < 4) {
+            return make_unique<BadRequestCommand>(output_writer);
+        }
+
+        try {
+            int user_id = stoi(parts[2]);
+            set<int> product_ids;
+
+            // Convert all remaining arguments to productIds
+            for (size_t i = 3; i < parts.size(); i++) {
+                product_ids.insert(stoi(parts[i]));
+            }
+
+            return make_unique<DeleteCommand>(repository, user_id, product_ids, storage);
+        } catch(...) {
+ 
+            // If did not get an int
+            return make_unique<BadRequestCommand>(output_writer);
+        }
+    }
+
+    // Unknown command - invalid
+    return make_unique<BadRequestCommand>(output_writer);
 }
