@@ -34,9 +34,12 @@ public:
     */ 
     void add_products(int user_id, const set<int>& product_ids) override;
 
-    bool update_products(int user_id, const set<int>& product_ids) override;
-
-    bool delete_products(int user_id, const set<int>& product_ids) override;
+    /**
+    * Delete watched products to a specific user and saves the updated data.
+    * @param user_id: The unique identifier of the user.
+    * @param product_ids: A set of product IDs to be deleted from the user's history.
+    */ 
+    void delete_products(int user_id, const set<int>& product_ids) override;
 
     /**
      * Returns all users who watched a specific product

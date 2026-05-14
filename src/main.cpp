@@ -16,6 +16,9 @@ int main() {
     // Inject storage into the repository to handle data presistence
     ProductRepository repository(storage);
 
+    // Load existing data from file into memory
+    repository.load();
+
     // Initialize core system components
     RecommendationEngine recommender;
     ConsoleInputReader input_reader;

@@ -13,9 +13,7 @@ public:
     // Add products to a user
     virtual void add_products(int user_id, const set<int>& product_ids) = 0;
 
-    virtual bool update_products(int user_id, const set<int>& product_ids) = 0;
-
-    virtual bool delete_products(int user_id, const set<int>& product_ids) = 0;
+    virtual void delete_products(int user_id, const set<int>& product_ids) = 0;
 
     virtual bool user_exists(int user_id) const = 0;
 

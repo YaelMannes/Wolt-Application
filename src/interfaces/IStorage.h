@@ -19,6 +19,4 @@ public:
     virtual void save_data(const std::map<int, std::set<int>>& user_products) = 0;
 };
 
-
-
 #endif

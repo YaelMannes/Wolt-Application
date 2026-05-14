@@ -23,17 +23,6 @@ void PostCommand::execute() {
         output_writer.write_line("404 Not Found");
         return;
     }
-
-    // Get all user product data from the repository
-    const auto& user_products = repository.get_all_data();
-
-    // Check if the given products belong to the given user
-    for (int product : product_ids) {
-        if (user_products.find(product) == user_products.end()) {
-            output_writer.write_line("404 Not Found");
-            return;
-        }
-    }
     
     // Call repository add
     repository.add_products(user_id, product_ids);
