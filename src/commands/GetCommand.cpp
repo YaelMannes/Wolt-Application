@@ -46,9 +46,9 @@ void GetCommand::execute() {
         line.pop_back();
     }
 
+    // Get command is valid, print the top N recommended products
+    output_writer.write_line("200 Ok\n");
+
     // Output the final result as a single line
     output_writer.write_line(line);
-
-    // Get command is valid, print the top N recommended products
-    output_writer.write_line("200 Ok");
 }
