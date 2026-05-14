@@ -20,7 +20,7 @@ void PatchCommand::execute() {
 
     // Check if the userId is not exists
     if (!repository.user_exists(user_id)) {
-        output_writer.write_line("404 Not Found\n");
+        output_writer.write_line("404 Not Found");
         return;
     }
     
@@ -31,5 +31,5 @@ void PatchCommand::execute() {
     storage.save_data(repository.get_all_data());
 
     // Patch command is valid, products added to userId
-    output_writer.write_line("204 No Content\n");
+    output_writer.write_line("204 No Content");
 }

@@ -1,7 +1,7 @@
-#include "RecommendCommand.h"
+#include "GetCommand.h"
 
-// Initializes the recommend command dependencies and arguments.
-RecommendCommand::RecommendCommand(
+// Initialize the Get command dependencies and arguments.
+GetCommand::GetCommand(
     ProductRepository& repository,
     IRecommender& recommender,
     IOutputWriter& output_writer,
@@ -14,12 +14,19 @@ RecommendCommand::RecommendCommand(
     product_id(product_id) {
 }
 
-// Executes the recommend command.
-void RecommendCommand::execute() {
-    // Get all user-product data from the repository (no copy, just reference)
+// Executes the Get command.
+void GetCommand::execute() {
+
+    // Get all user product data from the repository
     const auto& user_products = repository.get_all_data();
 
-    // Call the recommender to get a list of recommended product IDs
+    // Check if the userId is not exists or user does not have the given product
+    if (!repository.user_exists(user_id) || user_products.find(product_id) == user_products.end()) {
+        output_writer.write_line("404 Not Found");
+        return;
+    }
+
+    // Call the recommender to get a list of recommended products
     vector<int> recommendations = recommender.recommend(
         user_id,
         product_id,
@@ -29,7 +36,7 @@ void RecommendCommand::execute() {
     // Build a single output line containing all recommendations
     string line;
 
-    // Append each product ID to the line with a space separator
+    // Append each product to the line with a space separator
     for (int product : recommendations) {
         line += to_string(product) + " ";
     }
@@ -41,4 +48,7 @@ void RecommendCommand::execute() {
 
     // Output the final result as a single line
     output_writer.write_line(line);
+
+    // Get command is valid, print the top N recommended products
+    output_writer.write_line("200 Ok");
 }

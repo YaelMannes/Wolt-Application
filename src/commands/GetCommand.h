@@ -1,5 +1,5 @@
-#ifndef RECOMMEND_COMMAND_H
-#define RECOMMEND_COMMAND_H
+#ifndef GET_COMMAND_H
+#define GET_COMMAND_H
 
 #include "../interfaces/ICommand.h"
 #include "../interfaces/IRecommender.h"
@@ -14,7 +14,7 @@ using namespace std;
  * This command retrieves user data from the repository, uses the recommender
  * to calculate relevant products, and prints the results using the output writer.
  */
-class RecommendCommand : public ICommand {
+class GetCommand : public ICommand {
 private:
     ProductRepository& repository;
     IRecommender& recommender;
@@ -24,7 +24,7 @@ private:
 
 public:
     /**
-     * Constructs a RecommendCommand.
+     * Constructs a GetCommand.
      * 
      * @param repository Reference to the product repository containing user data.
      * @param recommender Reference to the recommendation algorithm implementation.
@@ -32,7 +32,7 @@ public:
      * @param user_id The ID of the user receiving recommendations.
      * @param product_id The ID of the product currently being viewed.
      */
-    RecommendCommand(
+    GetCommand(
         ProductRepository& repository,
         IRecommender& recommender,
         IOutputWriter& output_writer,
@@ -41,7 +41,7 @@ public:
     );
 
     /**
-     * Executes the recommend command.
+     * Executes the Get command.
      * 
      * Retrieves the relevant user data, calculates recommended products
      * using the recommender, and prints them in the required format.
