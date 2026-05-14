@@ -20,7 +20,7 @@ void PostCommand::execute() {
 
     // Check if the userId is already exists
     if (repository.user_exists(user_id)) {
-        output_writer.write_line("400 Bad Request\n");
+        output_writer.write_line("404 Not Found\n");
         return;
     }
     

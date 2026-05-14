@@ -20,7 +20,7 @@ void PatchCommand::execute() {
 
     // Check if the userId is not exists
     if (!repository.user_exists(user_id)) {
-        output_writer.write_line("400 Bad Request\n");
+        output_writer.write_line("404 Not Found\n");
         return;
     }
     
