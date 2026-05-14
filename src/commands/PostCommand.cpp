@@ -30,6 +30,6 @@ void PostCommand::execute() {
     // Save the new data to storage
     storage.save_data(repository.get_all_data());
 
-    // UserId created
-    output_writer.write_line("201 Created");
+    // Post command is valid, userId created
+    output_writer.write_line("201 Created\n");
 }

@@ -10,7 +10,7 @@
 using namespace std;
 
 /** 
- * Command responsible for Posting products to a specific user.
+ * Command responsible for Posting products to a specific user if the given userId is not exist.
  * 
  * This command updates the repository with new products for the given user,
  * and may trigger persistence through the storage mechanism.
