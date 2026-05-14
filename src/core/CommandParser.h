@@ -41,7 +41,7 @@ public:
      * Converts the input string into a command.
      * 
      * @param input The user input.
-     * @return A command object, or nullptr if the input is invalid.
+     * @return A command object.
      */
     unique_ptr<ICommand> parse(const string& input) override;
 };
