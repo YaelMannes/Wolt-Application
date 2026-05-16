@@ -16,7 +16,7 @@ using namespace std;
  */
 class GetCommand : public ICommand {
 private:
-    ProductRepository& repository;
+    IProductRepository& repository;
     IRecommender& recommender;
     IOutputWriter& output_writer;
     int user_id;
@@ -33,7 +33,7 @@ public:
      * @param product_id The ID of the product currently being viewed.
      */
     GetCommand(
-        ProductRepository& repository,
+        IProductRepository& repository,
         IRecommender& recommender,
         IOutputWriter& output_writer,
         int user_id,

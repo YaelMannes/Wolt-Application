@@ -2,7 +2,7 @@
 
 // Initialize the Get command dependencies and arguments.
 GetCommand::GetCommand(
-    ProductRepository& repository,
+    IProductRepository& repository,
     IRecommender& recommender,
     IOutputWriter& output_writer,
     int user_id,
@@ -20,8 +20,14 @@ void GetCommand::execute() {
     // Get all user product data from the repository
     const auto& user_products = repository.get_all_data();
 
+    // Find user iterator in 'user_products'
+    auto user_iterator = user_products.find(user_id);
+
     // Check if the userId is not exists or user does not have the given product
-    if (!repository.user_exists(user_id) || user_products.find(product_id) == user_products.end()) {
+    if (!repository.user_exists(user_id) || 
+        user_iterator == user_products.end() || 
+        user_iterator->second.find(product_id) == user_iterator->second.end()) {
+
         output_writer.write_line("404 Not Found");
         return;
     }
