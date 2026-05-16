@@ -4,6 +4,7 @@
 #include "../src/interfaces/IRecommender.h"
 #include "../src/core/ProductRepository.h"
 #include "../src/interfaces/IStorage.h"
+#include "../src/commands/BadRequestCommand.h"
 #include <map>
 #include <set>
 
@@ -58,7 +59,7 @@ TEST(CommandParserTest, ParseHelpReturnsCommand) {
 
     CommandParser parser(repository, recommender, output_writer, storage);
 
-    auto command = parser.parse("help");
+    auto command = parser.parse("HELP");
 
     // Expect a valid command (not nullptr)
     ASSERT_NE(command, nullptr);
@@ -66,7 +67,7 @@ TEST(CommandParserTest, ParseHelpReturnsCommand) {
 
 
 // Test that "help" with extra arguments is invalid
-TEST(CommandParserTest, ParseHelpWithExtraArgumentsReturnsNullptr) {
+TEST(CommandParserTest, ParseHelpWithExtraArgumentsReturnBadRequest) {
     FakeStorage storage;
     ProductRepository repository(storage);
     FakeRecommender recommender;
@@ -76,8 +77,9 @@ TEST(CommandParserTest, ParseHelpWithExtraArgumentsReturnsNullptr) {
 
     auto command = parser.parse("help 1");
 
-    // Expect nullptr because help should not have arguments
-    ASSERT_EQ(command, nullptr);
+    // Expect badRequest because help should not have arguments
+    ASSERT_NE(command, nullptr);
+    EXPECT_NE(dynamic_cast<BadRequestCommand*>(command.get()), nullptr);
 }
 
 
@@ -90,7 +92,7 @@ TEST(CommandParserTest, ParseValidAddReturnsCommand) {
 
     CommandParser parser(repository, recommender, output_writer, storage);
 
-    auto command = parser.parse("add 1 100 101 102");
+    auto command = parser.parse("POST, ARGUMENTS: 1 100 101 102");
 
     // Expect a valid AddCommand
     ASSERT_NE(command, nullptr);
@@ -106,10 +108,11 @@ TEST(CommandParserTest, ParseAddWithoutProductsReturnsNullptr) {
 
     CommandParser parser(repository, recommender, output_writer, storage);
 
-    auto command = parser.parse("add 1");
+    auto command = parser.parse("POST, ARGUMENTS: 1");
 
-    // Expect nullptr because at least one product is required
-    ASSERT_EQ(command, nullptr);
+    // Expect badRequest because at least one product is required
+    ASSERT_NE(command, nullptr);
+    EXPECT_NE(dynamic_cast<BadRequestCommand*>(command.get()), nullptr);
 }
 
 
@@ -122,7 +125,7 @@ TEST(CommandParserTest, ParseValidRecommendReturnsCommand) {
 
     CommandParser parser(repository, recommender, output_writer, storage);
 
-    auto command = parser.parse("recommend 1 104");
+    auto command = parser.parse("GET, ARGUMENTS: 1 104");
 
     // Expect a valid RecommendCommand
     ASSERT_NE(command, nullptr);
@@ -138,10 +141,11 @@ TEST(CommandParserTest, ParseRecommendWithExtraArgumentReturnsNullptr) {
 
     CommandParser parser(repository, recommender, output_writer, storage);
 
-    auto command = parser.parse("recommend 1 104 105");
+    auto command = parser.parse("GET, ARGUMENTS: 1 104 105");
 
-    // Expect nullptr because recommend takes exactly 2 arguments
-    ASSERT_EQ(command, nullptr);
+    // Expect badRequest because recommend takes exactly 2 arguments
+    ASSERT_NE(command, nullptr);
+    EXPECT_NE(dynamic_cast<BadRequestCommand*>(command.get()), nullptr);
 }
 
 
@@ -154,10 +158,11 @@ TEST(CommandParserTest, ParseUnknownCommandReturnsNullptr) {
 
     CommandParser parser(repository, recommender, output_writer, storage);
 
-    auto command = parser.parse("foo");
+    auto command = parser.parse("FOO, ARGUMENTS: 1 2");
 
-    // Expect nullptr for unknown command
-    ASSERT_EQ(command, nullptr);
+    // Expect badRequest for unknown command
+    ASSERT_NE(command, nullptr);
+    EXPECT_NE(dynamic_cast<BadRequestCommand*>(command.get()), nullptr);
 }
 
 
@@ -172,6 +177,7 @@ TEST(CommandParserTest, ParseCommandWithTabReturnsNullptr) {
 
     auto command = parser.parse("add\t1 100");
 
-    // Expect nullptr because tabs are not allowed (only spaces)
-    ASSERT_EQ(command, nullptr);
+    // Expect badRequest because tabs are not allowed (only spaces)
+    ASSERT_NE(command, nullptr);
+    EXPECT_NE(dynamic_cast<BadRequestCommand*>(command.get()), nullptr);
 }

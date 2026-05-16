@@ -30,9 +30,11 @@ TEST(HelpCommandTest, ExecutePrintsAllCommands) {
 
     //Expected output must match the assignment requirements exactly
     string expected =
-        "add [userid] [productid1] [productid2] ...\n"
-        "recommend [userid] [productid]\n"
-        "help\n";
+        "DELETE, arguments: [userid] [productid1] [productid2] ...\n"
+        "GET, arguments: [userid] [productid]\n"
+        "PATCH, arguments: [userid] [productid1] [productid2] ...\n"
+        "POST, arguments: [userid] [productid1] [productid2] ...\n"
+        "HELP\n";
 
     // Compare actual output with expected output
     EXPECT_EQ(expected, writer.output);
