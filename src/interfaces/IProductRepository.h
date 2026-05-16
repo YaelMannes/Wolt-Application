@@ -10,15 +10,33 @@ class IProductRepository {
 public:
     virtual ~IProductRepository() = default;
 
-    // Add products to a user
+    /**
+    * Adds watched products to a specific user and saves the updated data.
+    * @param user_id: The unique identifier of the user.
+    * @param product_ids: A set of product IDs to be added to the user's history.
+    */
     virtual void add_products(int user_id, const set<int>& product_ids) = 0;
 
-    virtual bool update_products(int user_id, const set<int>& product_ids) = 0;
+    /**
+    * Delete watched products to a specific user and saves the updated data.
+    * @param user_id: The unique identifier of the user.
+    * @param product_ids: A set of product IDs to be deleted from the user's history.
+    */ 
+    virtual void delete_products(int user_id, const set<int>& product_ids) = 0;
 
-    virtual bool delete_products(int user_id, const set<int>& product_ids) = 0;
-
+    /**
+     * Checks whether a user exists in the system.
+     * @param user_id: The unique identifier of the user.
+     * @return true if the user exists, false otherwise.
+     */
     virtual bool user_exists(int user_id) const = 0;
 
+    /**
+     * Checks whether a specific user watched a specific product.
+     * @param user_id: The unique identifier of the user.
+     * @param product_id: The unique identifier of the product.
+     * @return true if the interaction exists, false otherwise.
+     */
     virtual bool product_watched_by_user(int user_id, int product_id) const = 0;
 
     /** Get all users and their products.

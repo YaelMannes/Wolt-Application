@@ -97,7 +97,7 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
                 product_ids.insert(stoi(parts[i]));
             }
 
-        return make_unique<PostCommand>(repository, user_id, product_ids, storage);
+        return make_unique<PostCommand>(repository, user_id, product_ids, storage, output_writer);
         } catch(...) {
 
             // If did not get an int
@@ -122,7 +122,7 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
                 product_ids.insert(stoi(parts[i]));
             }
 
-            return make_unique<PatchCommand>(repository, user_id, product_ids, storage);
+            return make_unique<PatchCommand>(repository, user_id, product_ids, storage, output_writer);
         } catch(...) {
 
             // If did not get an int
@@ -174,7 +174,7 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
                 product_ids.insert(stoi(parts[i]));
             }
 
-            return make_unique<DeleteCommand>(repository, user_id, product_ids, storage);
+            return make_unique<DeleteCommand>(repository, output_writer, storage, user_id, product_ids);
         } catch(...) {
  
             // If did not get an int
