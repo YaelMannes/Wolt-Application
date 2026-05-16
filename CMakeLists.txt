@@ -13,6 +13,7 @@ file(GLOB_RECURSE SRC_FILES
      src/commands/*.cpp
      src/storage/*.cpp
      src/io/*.cpp
+     src/network/*.cpp
 
     )
 
