@@ -167,11 +167,19 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
 
         try {
             int user_id = stoi(parts[2]);
+            int current_product;
             set<int> product_ids;
 
             // Convert all remaining arguments to productIds
             for (size_t i = 3; i < parts.size(); i++) {
-                product_ids.insert(stoi(parts[i]));
+                current_product = stoi(parts[i]);
+                auto product_exist = product_ids.insert(current_product);
+
+                // Check if product already exist in productIds
+                if (!product_exist.second) {
+                    output_writer.write_line("404 Not Found");
+                    return nullptr;
+                }
             }
 
             return make_unique<DeleteCommand>(repository, output_writer, storage, user_id, product_ids);

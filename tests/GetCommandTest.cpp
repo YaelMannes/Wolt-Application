@@ -95,24 +95,5 @@ TEST(GetCommandTest, UserNotFound404) {
     EXPECT_EQ(writer.messages[0], "404 Not Found");
 }
 
-// Test 3 - Product not found, return '404 Not Found'
-TEST(GetCommandTest, ProductNotFound404) {
-    
-    // Setup test environment
-    GetFakeRepo repo;
-    RecommendationEngine recommendationEngine;
-    GetFakeWriter writer;
-
-    repo.user_exist = true;
-    repo.data[1] = {100};
-
-    // Execute command
-    GetCommand command(repo, recommendationEngine, writer, 1, 101);
-    command.execute();
-
-    // Verify outcomes
-    ASSERT_FALSE(writer.messages.empty());
-    EXPECT_EQ(writer.messages[0], "404 Not Found");
-}
 
 

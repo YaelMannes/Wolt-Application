@@ -9,10 +9,10 @@ using namespace std;
 
 int main() {
 
-    // Initialize storage with file path.
+    // Initialize storage with file path
     FileStorage storage("data/data.txt");
 
-    // Inject storage into the repository.
+    // Inject storage into the repository
     ProductRepository repository(storage);
 
     // Load existing data from file into memory
