@@ -14,19 +14,42 @@ Application::Application(
 
 // Runs the main application.
 void Application::run() {
-    string input;
+
+    repository.load();
+
+    //string input;
     
-    while (true) {
+    //while (true) {
 
         // Read Input
-        input = input_reader.read_line();
+        //input = input_reader.read_line();
 
         // Parse command
-        auto command = command_parser.parse(input);
+        //auto command = command_parser.parse(input);
 
         // Execute the command
-        if (command) {
-            command->execute();
-        }
+        //if (command) {
+            //command->execute();
+        //}
+    //}
+}
+
+std::string Application::execute_single_command(const std::string& command_str) {
+    if (command_str.empty()) {
+        return "";
     }
+    
+    try {
+
+        auto command = command_parser.parse(command_str);
+        if (command) {
+
+            command->execute();
+
+            return "Command executed successfully\n";
+        }
+    } catch (const std::exception& e) {
+        return "Error: " + std::string(e.what()) + "\n";
+    }
+    return "Unknown error\n";
 }

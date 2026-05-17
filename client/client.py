@@ -52,8 +52,23 @@ def main():
     client_sock = None
     
     try:
-        # Initialize the network connection
+
         client_sock = connect_to_server(ip_address, port_no)
+
+        print("\nEnter commands (type 'exit' to quit):")
+        while True:
+
+            command = input("> ").strip()
+            if not command:
+                continue
+                
+            client_sock.sendall((command + "\n").encode('utf-8'))
+            
+            if command.lower() == 'exit':
+                break
+                
+            response = client_sock.recv(4096).decode('utf-8')
+            print(response, end="")
         
     finally:
         # Resource lifecycle management

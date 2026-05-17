@@ -32,6 +32,8 @@ public:
         ProductRepository& repository
     );
 
+    std::string execute_single_command(const std::string& command_str);
+
     /**
      * Runs the application.
      * 
