@@ -1,37 +1,33 @@
-#include "core/Application.h"
-#include "core/CommandParser.h"
 #include "core/ProductRepository.h"
 #include "core/RecommendationEngine.h"
-#include "io/ConsoleInputReader.h"
-#include "io/ConsoleOutputWriter.h"
 #include "storage/FileStorage.h"
+
+#include "network/TcpClientHandler.h"
+#include "network/TcpServer.h"
 
 using namespace std;
 
 int main() {
 
-    // Initialize storage with file path
+    // Initialize storage with file path.
     FileStorage storage("data/data.txt");
 
-    // Inject storage into the repository to handle data presistence
+    // Inject storage into the repository.
     ProductRepository repository(storage);
 
-    // Load existing data from file into memory
-    repository.load();
-
-    // Initialize core system components
+    // Initialize the recommendation engine.
     RecommendationEngine recommender;
-    ConsoleInputReader input_reader;
-    ConsoleOutputWriter output_writer;
 
-    // Initialize a command parser
-    CommandParser command_parser(repository, recommender, output_writer, storage);
+    // Create a handler for connected clients.
+    TcpClientHandler client_handler(
+        repository,
+        recommender,
+        storage
+    );
 
-    // Initialize the main application
-    Application app(input_reader, command_parser, repository);
-    
-    // Run the application main command loop
-    app.run();
+    // Create and start the TCP server.
+    TcpServer server(5555, client_handler);
+    server.start();
 
     return 0;
 }
