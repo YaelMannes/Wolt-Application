@@ -15,17 +15,20 @@ int main() {
     // Inject storage into the repository.
     ProductRepository repository(storage);
 
-    // Initialize the recommendation engine.
+    // Load existing data from file into memory
+    repository.load();
+
+    // Initialize the recommendation engine
     RecommendationEngine recommender;
 
-    // Create a handler for connected clients.
+    // Create a handler for connected clients
     TcpClientHandler client_handler(
         repository,
         recommender,
         storage
     );
 
-    // Create and start the TCP server.
+    // Create and start the TCP server
     TcpServer server(5555, client_handler);
     server.start();
 
