@@ -49,12 +49,18 @@ def main():
     # Handle and validate command-line parameters
     ip_address, port_no = validate_arguments()
     
-    # Initialize the network connection
-    client_sock = connect_to_server(ip_address, port_no)
+    client_sock = None
     
-    # Clean up and close the connection
-    client_sock.close()
-
+    try:
+        # Initialize the network connection
+        client_sock = connect_to_server(ip_address, port_no)
+        
+    finally:
+        # Resource lifecycle management
+        # Ensures the socket is closed and cleaned up under any circumstances
+        if client_sock:
+            client_sock.close()
+            print("Socket closed safely. Resource lifecycle ended.")
 
 if __name__ == "__main__":
     main()
