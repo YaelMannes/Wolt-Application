@@ -5,7 +5,9 @@ class IServer {
 public:
     virtual ~IServer() = default;
 
-    // Starts the server.
+    /**
+     * Starts the server.
+     */
     virtual void start() = 0;
 };
 

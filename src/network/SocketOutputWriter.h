@@ -11,10 +11,18 @@ private:
     int client_socket;
 
 public:
-    // Creates an output writer for a connected client socket.
+    /**
+     * Creates an output writer for a connected client socket.
+     *
+     * @param client_socket the socket descriptor of the connected client
+     */
     SocketOutputWriter(int client_socket);
 
-    // Sends one line through the socket.
+    /**
+     * Sends one line through the socket.
+     *
+     * @param line the line to send through the socket
+     */
     void write_line(const string& line) override;
 };
 
