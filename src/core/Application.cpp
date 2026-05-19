@@ -15,30 +15,17 @@ Application::Application(
 // Runs the main application.
 void Application::run() {
 
-    // Load existing persistent data into the repository system upon startup
+    // Load existing persistent data into the repository system upon startup.
     repository.load();
 
-}
+    // Keep reading and executing commands until the input ends.
+    while (true) {
+        string input = input_reader.read_line();
 
-// Executes a single isolated command string.
-std::string Application::execute_single_command(const std::string& command_str) {
-    // Return an empty response if the received command is empty
-    if (command_str.empty()) {
-        return "";
-    }
-    
-    try {
-        // Parse the raw text string into a dynamic Command object using the factory parser
-        auto command = command_parser.parse(command_str);
+        auto command = command_parser.parse(input);
 
-        // If a valid command object was built, execute its behavior
         if (command) {
             command->execute();
-            return "Command executed successfully\n";
         }
-        // catch runtime domain errors and safely forward them as network/text responses
-    } catch (const std::exception& e) {
-        return "Error: " + std::string(e.what()) + "\n";
     }
-    return "Unknown error\n";
 }
