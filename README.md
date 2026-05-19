@@ -82,12 +82,9 @@ GET 12 101
 The following screenshots demonstrate the system execution and data updates.
 ### Data Before Example Run
 ![Data Before Example Run](images/data_before_run.png)
-
-### Server and Client
-![Server and Client](images/server_client.png)
-
 ### Example Run
 ![Example Run](images/run_example.png)
-
+### Server and Client
+![Server and Client](images/server_client.png)
 ### Data After Example Run
 ![Data After Example Run](images/data_after_run.png)
