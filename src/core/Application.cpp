@@ -15,41 +15,18 @@ Application::Application(
 // Runs the main application.
 void Application::run() {
 
+    // Load existing persistent data into the repository system upon startup.
     repository.load();
 
-    //string input;
-    
-    //while (true) {
+    // Keep reading and executing commands until the input ends.
+    while (true) {
+        string input = input_reader.read_line();
 
-        // Read Input
-        //input = input_reader.read_line();
+        auto command = command_parser.parse(input);
 
-        // Parse command
-        //auto command = command_parser.parse(input);
-
-        // Execute the command
-        //if (command) {
-            //command->execute();
-        //}
-    //}
-}
-
-std::string Application::execute_single_command(const std::string& command_str) {
-    if (command_str.empty()) {
-        return "";
-    }
-    
-    try {
-
-        auto command = command_parser.parse(command_str);
         if (command) {
 
             command->execute();
-
-            return "Command executed successfully\n";
         }
-    } catch (const std::exception& e) {
-        return "Error: " + std::string(e.what()) + "\n";
     }
-    return "Unknown error\n";
 }
