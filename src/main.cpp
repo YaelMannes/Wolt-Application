@@ -18,7 +18,6 @@ int main() {
         // Inject storage into the repository.
         ProductRepository repository(storage);
 
-        repository.load();
 
         // Initialize the recommendation engine.
         RecommendationEngine recommender;
@@ -31,11 +30,11 @@ int main() {
         );
 
         // Create and start the TCP server.
-        TcpServer server(5555, client_handler);
+        TcpServer server(6666, client_handler);
         server.start();
 
     } catch (const std::exception& e) {
-        std::cerr << "Fatal error in main: " << e.what() << std::endl;
+        std::cerr << "error in main: " << e.what() << std::endl;
         return 1;
     }
 

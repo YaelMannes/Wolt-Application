@@ -5,7 +5,6 @@ def validate_arguments():
 
     # Check if the correct number of command line arguments is provided
     if len(sys.argv) != 3:
-        print("Usage: python client.py <server_ip> <server_port>")
         sys.exit(1)
         
     ip_address = sys.argv[1]
@@ -25,7 +24,7 @@ def validate_arguments():
 
 
 def connect_to_server(ip_address, port_no):
-    print(f"Connecting to server at {ip_address}:{port_no}...")
+
     
     try:
         # Create an AF_INET (IPv4), SOCK_STREAM (TCP) socket
@@ -41,7 +40,6 @@ def connect_to_server(ip_address, port_no):
         print("error connecting to server")
         sys.exit(1)
         
-    print("Connection established successfully!")
     return client_sock
 
 
@@ -56,7 +54,6 @@ def main():
         # Attempt to establish network initialization with the server
         client_sock = connect_to_server(ip_address, port_no)
 
-        print("\nEnter commands (type 'exit' to quit):")
 
         # Interactive communication loop for parameter and command handling
         while True:
