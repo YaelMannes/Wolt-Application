@@ -82,7 +82,7 @@ This makes it easier to extend the project in the future to support multiple cli
 ![Server and Client](images/server_client.png)
 
 ### Example Run
-![Example Run](images/example_run.png)
+![Example Run](images/example_run1.png)
 
 ### Data After Example Run
 ![Data After Example Run](images/data_after_run.png)
