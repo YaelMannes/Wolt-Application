@@ -70,14 +70,6 @@ This makes it easier to extend the project in the future to support multiple cli
 ## Example Run
 The following example demonstrates a client-server interaction using a pre-existing data file ('data.txt') that already contains users and products.
 
-```text
-HELP
-POST 12 101 102 103
-PATCH 12 104 105
-GET 12 101
-DELETE 12 102
-GET 12 101
-```
 ## Screenshots
 The following screenshots demonstrate the system execution and data updates.
 ### Data Before Example Run
