@@ -55,26 +55,31 @@ Open another WSL terminal and run:
 docker stop project-server
 
 
-## Testing:
-The project was tested throughout development using unit tests and manual client-server execution.
-
 ## Extensibility and Design Choices
 Already in Exercise 1, the project was designed using interfaces and separation between components.  
 Because of this design, the system could be extended in Exercise 2 without major changes to the existing implementation.
 For example, when new commands (`POST`, `GET`, `PATCH`, `DELETE`) were added, the existing architecture allowed us to extend the system by implementing new command classes and updating the `CommandParser`, without changing the main logic of the project.
 In addition, when command names were changed during development, only the relevant command names needed to be updated, while the overall system structure and logic remained unchanged.
-One of the main implementation ideas in Exercise 1 was separating responsibilities and using interfaces between components.  
-This allowed us to build the system in a modular way, where the core logic is independent from specific implementations.
 Because of this design, changes in command output format did not require changes to the core system logic. Most updates were local to the relevant command implementations, while the main architecture remained unchanged.
+
 Similarly, moving from console-based input/output to socket-based communication did not require major changes to the recommendation or data-management logic. Since input and output responsibilities were separated from the business logic using interfaces, we were able to replace console communication with socket communication while keeping most of the existing code unchanged.
-This approach helped us extend the project in Exercise 2 without rewriting the implementation from Exercise 1, keeping the system open for extension while minimizing modifications to existing code.
 ### Future Support for Multiple Clients
 The current implementation supports one client connection at a time, but the server and client-handling logic were separated into dedicated components.  
 This makes it easier to extend the project in the future to support multiple clients.
 
+## Example Run
+The following example demonstrates a client-server interaction using a pre-existing data file ('data.txt') that already contains users and products.
 
+```text
+HELP
+POST 12 101 102 103
+PATCH 12 104 105
+GET 12 101
+DELETE 12 102
+GET 12 101
+```
 ## Screenshots
-
+The following screenshots demonstrate the system execution and data updates.
 ### Data Before Example Run
 ![Data Before Example Run](images/data_before_run.png)
 
