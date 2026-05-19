@@ -4,4 +4,4 @@ WORKDIR /app
 
 COPY client.py .
 
-CMD ["python", "client.py"]
+ENTRYPOINT  ["python", "client.py"]
