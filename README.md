@@ -1,5 +1,5 @@
 # Recommendation System (Wolt Project)
-# About the Project:
+## About the Project:
 This project is a client-server recommendation system that manages users and their products, and provides product recommendations.
 The server is written in C++ and communicates with a Python client using TCP sockets.  
 The project is built using object-oriented design, interfaces, and separation between components.
@@ -47,28 +47,22 @@ The project should be run using two terminals: one for the server and one for th
 2. docker build -t project-client ./client
 3. docker run -it --rm project-client host.docker.internal 5050
 
-```text
+### To stop the server:
 The server runs with the --rm flag, which automatically removes the container after it stops.
 This allows reusing the same port without changing the port number each time.
 
-To stop the server:
-docker stop project-server
-```
-### To stop the server:
 Open another WSL terminal and run:
 docker stop project-server
 
 
 ## Testing:
-The project was tested during development using unit tests and manual client-server runs.
+The project was tested throughout development using unit tests and manual client-server execution.
 
-### Extending the System
-
+## Extensibility and Design Choices
 Already in Exercise 1, the project was designed using interfaces and separation between components.  
 Because of this design, the system could be extended in Exercise 2 without major changes to the existing implementation.
 For example, when new commands (`POST`, `GET`, `PATCH`, `DELETE`) were added, the existing architecture allowed us to extend the system by implementing new command classes and updating the `CommandParser`, without changing the main logic of the project.
 In addition, when command names were changed during development, only the relevant command names needed to be updated, while the overall system structure and logic remained unchanged.
-### Extensibility and Design Choices
 One of the main implementation ideas in Exercise 1 was separating responsibilities and using interfaces between components.  
 This allowed us to build the system in a modular way, where the core logic is independent from specific implementations.
 Because of this design, changes in command output format did not require changes to the core system logic. Most updates were local to the relevant command implementations, while the main architecture remained unchanged.
@@ -77,9 +71,18 @@ This approach helped us extend the project in Exercise 2 without rewriting the i
 ### Future Support for Multiple Clients
 The current implementation supports one client connection at a time, but the server and client-handling logic were separated into dedicated components.  
 This makes it easier to extend the project in the future to support multiple clients.
-This design follows the idea of keeping the system open for extension while minimizing changes to existing code.
 
 
 ## Screenshots
-![Recommend Example](images/example_run.png)
 
+### Data Before Example Run
+![Data Before Example Run](images/data_before_run.png)
+
+### Server and Client
+![Server and Client](images/server_client.png)
+
+### Example Run
+![Example Run](images/example_run.png)
+
+### Data After Example Run
+![Data After Example Run](images/data_after_run.png)
