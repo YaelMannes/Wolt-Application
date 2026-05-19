@@ -177,8 +177,7 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
 
                 // Check if product already exist in productIds
                 if (!product_exist.second) {
-                    output_writer.write_line("404 Not Found");
-                    return nullptr;
+                    return make_unique<BadRequestCommand>(output_writer);;
                 }
             }
 
