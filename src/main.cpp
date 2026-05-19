@@ -15,7 +15,6 @@ int main() {
     // Inject storage into the repository
     ProductRepository repository(storage);
 
-
     // Initialize the recommendation engine
     RecommendationEngine recommender;
 
@@ -26,14 +25,9 @@ int main() {
         storage
     );
 
-        // Create and start the TCP server.
-        TcpServer server(6666, client_handler);
-        server.start();
-
-    } catch (const std::exception& e) {
-        std::cerr << "error in main: " << e.what() << std::endl;
-        return 1;
-    }
+    // Create and start the TCP server.
+    TcpServer server(6666, client_handler);
+    server.start();
 
     return 0;
 }
