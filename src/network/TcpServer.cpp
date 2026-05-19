@@ -42,8 +42,6 @@ void TcpServer::start() {
         throw runtime_error("Failed to listen on server socket");
     }
 
-    cout << "Server is listening on port " << port << endl;
-
     // Keep the server running and handle one client at a time.
     while (true) {
         sockaddr_in client_address{};
