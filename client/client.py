@@ -3,7 +3,7 @@ import socket
 
 def validate_arguments():
 
-    # Check if the correct number of command-line arguments is provided
+    # Check if the correct number of command line arguments is provided
     if len(sys.argv) != 3:
         print("Usage: python client.py <server_ip> <server_port>")
         sys.exit(1)
@@ -49,24 +49,31 @@ def main():
     # Handle and validate command-line parameters
     ip_address, port_no = validate_arguments()
     
+    # Initialize the socket variable outside the try block for broad visibility in 'finally'
     client_sock = None
     
     try:
-
+        # Attempt to establish network initialization with the server
         client_sock = connect_to_server(ip_address, port_no)
 
         print("\nEnter commands (type 'exit' to quit):")
-        while True:
 
+        # Interactive communication loop for parameter and command handling
+        while True:
+            # Read user input from the terminal and strip surrounding whitespaces
             command = input("> ").strip()
             if not command:
                 continue
                 
+            # Send the command to the server. Append '\n' as a delimiter 
+            # and encode the string into bytes using UTF-8
             client_sock.sendall((command + "\n").encode('utf-8'))
             
+            # Check for the termination signal to break the loop
             if command.lower() == 'exit':
                 break
                 
+            # Await the server's response and decode it back to a standard string
             response = client_sock.recv(4096).decode('utf-8')
             print(response, end="")
         

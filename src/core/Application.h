@@ -32,6 +32,12 @@ public:
         ProductRepository& repository
     );
 
+    /**
+    * Executes a single standalone command string.
+    *
+    * @param command_str The raw input command string to be executed.
+    * @return std::string The execution result or response message from the system.
+    */
     std::string execute_single_command(const std::string& command_str);
 
     /**
