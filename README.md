@@ -49,7 +49,7 @@ The project should be run from a Linux terminal using two terminals: one for the
 The server runs with the --rm flag, which automatically removes the container after it stops.
 This allows reusing the same port without changing the port number each time.
 
-Open another Linux terminal and run:
+Open another Linux terminal and run: 
 docker stop project-server
 
 
