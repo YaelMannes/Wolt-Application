@@ -37,21 +37,19 @@ The system allows:
 
 
 ## How to run the project:
-The project should be run using two terminals: one for the server and one for the client.
+The project should be run from a Linux terminal using two terminals: one for the server and one for the client.
 ### Terminal 1: Server
-1. WSL
-2. docker build -t project .
-3. docker run -it --rm --name project-server -p 5050:5050 -v "$(pwd)/data:/usr/src/recommendation_system/build/data" project ./recommendation_system 5050
+1. docker build -t project .
+2. docker run -it --rm --name project-server -p 5050:5050 -v "$(pwd)/data:/usr/src/recommendation_system/build/data" project ./recommendation_system 5050
 ### Terminal 2: Client
-1. WSL
-2. docker build -t project-client ./client
-3. docker run -it --rm project-client host.docker.internal 5050
+1. docker build -t project-client ./client
+2. docker run -it --rm project-client host.docker.internal 5050
 
 ### To stop the server:
 The server runs with the --rm flag, which automatically removes the container after it stops.
 This allows reusing the same port without changing the port number each time.
 
-Open another WSL terminal and run:
+Open another Linux terminal and run:
 docker stop project-server
 
 
