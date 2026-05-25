@@ -1,14 +1,13 @@
-FROM gcc:latest
+FROM node:20
 
-RUN apt-get update && apt-get install -y cmake
+WORKDIR /app
 
-COPY . /usr/src/recommendation_system
+COPY package*.json ./
 
-WORKDIR /usr/src/recommendation_system
+RUN npm install
 
-RUN mkdir build
-WORKDIR /usr/src/recommendation_system/build
+COPY . .
 
-RUN cmake .. && make
+EXPOSE 5050
 
-CMD ["./recommendation_system"]
+CMD ["npm", "start"]
