@@ -1,0 +1,9 @@
+# Files and folders that should not be copied into the Docker image.
+# node_modules is ignored because dependencies are installed inside Docker.
+# .git and local environment files are not needed in the container.
+
+
+node_modules
+npm-debug.log
+.git
+.env
