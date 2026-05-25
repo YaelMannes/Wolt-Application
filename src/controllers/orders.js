@@ -1,12 +1,19 @@
-const express = require('express');
-const ordersController = require('../controllers/orders');
+const ordersService = require('../services/orders');
 
-const router = express.Router();
+const createOrder = (req, res) => {};
 
-router.post('/', ordersController.createOrder);
-router.get('/', ordersController.getUserOrders);
-router.get('/:id', ordersController.getOrderById);
-router.patch('/:id', ordersController.updateOrder);
-router.delete('/:id', ordersController.deleteOrder);
+const getUserOrders = (req, res) => {};
 
-module.exports = router;
+const getOrderById = (req, res) => {};
+
+const updateOrder = (req, res) => {};
+
+const deleteOrder = (req, res) => {};
+
+module.exports = {
+    createOrder,
+    getUserOrders,
+    getOrderById,
+    updateOrder,
+    deleteOrder
+};

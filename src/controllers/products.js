@@ -1,12 +1,19 @@
-const express = require('express');
-const productsController = require('../controllers/products');
+const productsService = require('../services/products');
 
-const router = express.Router();
+const getProducts = (req, res) => {};
 
-router.get('/:id/products', productsController.getProducts);
-router.post('/:id/products', productsController.addProduct);
-router.get('/:id/products/:pId', productsController.getProductById);
-router.patch('/:id/products/:pId', productsController.updateProduct);
-router.delete('/:id/products/:pId', productsController.deleteProduct);
+const addProduct = (req, res) => {};
 
-module.exports = router;
+const getProductById = (req, res) => {};
+
+const updateProduct = (req, res) => {};
+
+const deleteProduct = (req, res) => {};
+
+module.exports = {
+    getProducts,
+    addProduct,
+    getProductById,
+    updateProduct,
+    deleteProduct
+};

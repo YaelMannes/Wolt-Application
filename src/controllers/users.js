@@ -1,9 +1,10 @@
-const express = require('express');
-const usersController = require('../controllers/users');
+const usersService = require('../services/users');
 
-const router = express.Router();
+const createUser = (req, res) => {};
 
-router.post('/', usersController.createUser);
-router.get('/:id', usersController.getUserById);
+const getUserById = (req, res) => {};
 
-module.exports = router;
+module.exports = {
+    createUser,
+    getUserById
+};

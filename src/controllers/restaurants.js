@@ -1,12 +1,19 @@
-const express = require('express');
-const restaurantsController = require('../controllers/restaurants');
+const restaurantsService = require('../services/restaurants');
 
-const router = express.Router();
+const getAllRestaurants = (req, res) => {};
 
-router.get('/', restaurantsController.getAllRestaurants);
-router.post('/', restaurantsController.createRestaurant);
-router.get('/:id', restaurantsController.getRestaurantById);
-router.patch('/:id', restaurantsController.updateRestaurant);
-router.delete('/:id', restaurantsController.deleteRestaurant);
+const createRestaurant = (req, res) => {};
 
-module.exports = router;
+const getRestaurantById = (req, res) => {};
+
+const updateRestaurant = (req, res) => {};
+
+const deleteRestaurant = (req, res) => {};
+
+module.exports = {
+    getAllRestaurants,
+    createRestaurant,
+    getRestaurantById,
+    updateRestaurant,
+    deleteRestaurant
+};

@@ -1,8 +1,7 @@
-const express = require('express');
-const tokensController = require('../controllers/tokens');
+const tokensService = require('../services/tokens');
 
-const router = express.Router();
+const createToken = (req, res) => {};
 
-router.post('/', tokensController.createToken);
-
-module.exports = router;
+module.exports = {
+    createToken
+};
