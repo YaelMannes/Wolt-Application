@@ -12,7 +12,7 @@ const createRestaurant = async (req, res) => {
     
     // Validate required fields
     if (!name || !cuisine || !address || !openingHours) {
-        return res.status(400).json({ error: "Name  cuisine, address and openingHours are required" });
+        return res.status(400).json({ error: "Name, cuisine, address and openingHours are required" });
     }
 
     const newRestaurant = await Restaurant.createRestaurant(req.body);
