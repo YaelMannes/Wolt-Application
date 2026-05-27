@@ -1,12 +1,16 @@
 const express = require('express');
+const router = express.Router()
 const restaurantsController = require('../controllers/restaurants');
 
-const router = express.Router();
+// Routes for the root path: /api/restaurants
+router.route('/')
+    .get(restaurantsController.getAllRestaurants)
+    .post(restaurantsController.createRestaurant)
 
-router.get('/', restaurantsController.getAllRestaurants);
-router.post('/', restaurantsController.createRestaurant);
-router.get('/:id', restaurantsController.getRestaurantById);
-router.patch('/:id', restaurantsController.updateRestaurant);
-router.delete('/:id', restaurantsController.deleteRestaurant);
+// Routes for the root path: /api/restaurants/:id
+router.route('/:id')
+    .get(restaurantsController.getRestaurantById)
+    .patch(restaurantsController.updateRestaurant)
+    .delete(restaurantsController.deleteRestaurant)
 
 module.exports = router;

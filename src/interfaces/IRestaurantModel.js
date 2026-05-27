@@ -1,21 +1,27 @@
 class IRestaurantModel {
-    getAll() {
+
+    // Retrieve all restaurants
+    getAllRestaurants() {
         throw new Error('Not implemented');
     }
 
-    getById(id) {
+    // Retrieve a single restaurant by Id
+    getRestaurantById(id) {
         throw new Error('Not implemented');
     }
 
-    create(restaurant) {
+    // Add a new restaurant object
+    createRestaurant(restaurant) {
         throw new Error('Not implemented');
     }
 
-    update(id, data) {
+    // Update existing restaurant by Id and data object
+    updateRestaurant(id, data) {
         throw new Error('Not implemented');
     }
 
-    delete(id) {
+    // Remove a restaurant by Id
+    deleteRestaurant(id) {
         throw new Error('Not implemented');
     }
 }
