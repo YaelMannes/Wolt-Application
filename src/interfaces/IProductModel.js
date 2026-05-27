@@ -1,21 +1,27 @@
 class IProductModel {
-    getByRestaurantId(restaurantId) {
+
+    // Retrieve all products by restaurant Id
+    getAllProductsByRestaurantId(restaurantId) {
         throw new Error('Not implemented');
     }
 
-    getById(productId) {
+    // Retrieve a single product by Id
+    getProductById(restaurantId, productId) {
         throw new Error('Not implemented');
     }
 
-    create(product) {
+    // Add a new product object
+    createProduct(restaurantId, productData) {
         throw new Error('Not implemented');
     }
 
-    update(productId, data) {
+    // Update existing product by Id and data object
+    updateProduct(restaurantId, productId, productData) {
         throw new Error('Not implemented');
     }
 
-    delete(productId) {
+    // Remove a product by Id
+    deleteProduct(restaurantId, productId) {
         throw new Error('Not implemented');
     }
 }

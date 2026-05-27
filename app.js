@@ -15,7 +15,7 @@ app.use(express.json());
 app.use('/api/users', usersRoutes);
 app.use('/api/tokens', tokensRoutes);
 app.use('/api/restaurants', restaurantsRoutes);
-app.use('/api/restaurants', productsRoutes);
+app.use('/api/restaurants/:id/products', productsRoutes);
 app.use('/api/orders', ordersRoutes);
 app.use('/api/search', searchRoutes);
 

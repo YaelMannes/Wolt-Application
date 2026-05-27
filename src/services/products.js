@@ -1,21 +1,35 @@
-const restaurantsModel = require('../models/restaurants');
-const productsModel = require('../models/products');
+const productModel = require('../models/products');
 const recommendationClient = require('../network/recommendationClient');
 
-const getProductsByRestaurant = (restaurantId) => {};
+// Retrieve all products by restaurant Id
+const getAllProductsByRestaurantId = async (restaurantId) => {
+    return productModel.getAllProductsByRestaurantId(restaurantId);
+};
 
-const addProductToRestaurant = (restaurantId, productData) => {};
+// Retrieve a single product by Id
+const getProductById = async (restaurantId, productId) => {
+    return productModel.getProductById(restaurantId, productId);
+};
 
-const getProductById = (restaurantId, productId, userId) => {};
+// Add a new product object
+const createProduct = async (restaurantId, { name, description, price, calories, ingredients }) => {
+    return productModel.createProduct(restaurantId, { name, description, price, calories, ingredients });
+};
 
-const updateProduct = (restaurantId, productId, data) => {};
+// Update existing product by Id and data object
+const updateProduct = async (restaurantId, productId, { name, description, price, calories, ingredients }) => {
+    return productModel.updateProduct(restaurantId, productId, { name, description, price, calories, ingredients });
+};
 
-const deleteProduct = (restaurantId, productId) => {};
+// Remove a product by Id
+const deleteProduct = async (restaurantId, productId) => {
+    return productModel.deleteProduct(restaurantId, productId);
+};
 
 module.exports = {
-    getProductsByRestaurant,
-    addProductToRestaurant,
+    getAllProductsByRestaurantId,
     getProductById,
+    createProduct,
     updateProduct,
     deleteProduct
 };
