@@ -1,4 +1,4 @@
-const restaurantModel = require('../models/restaurantModel');
+const restaurantModel = require('../models/restaurants');
 
 // Retrieve all restaurants
 getAllRestaurants = async () => {
