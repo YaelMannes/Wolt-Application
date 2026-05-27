@@ -1,3 +1,4 @@
+// Temporary handlers until the user logic is implemented.
 const tokensService = require('../services/tokens');
 
 const createToken = (req, res) => {

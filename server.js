@@ -1,3 +1,4 @@
+// Starts the Express server and listens on the configured port.
 const app = require('./app');
 
 const PORT = 8080;

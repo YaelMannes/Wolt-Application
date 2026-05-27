@@ -1,3 +1,4 @@
+// Temporary handlers until the user logic is implemented.
 const usersService = require('../services/users');
 
 const createUser = (req, res) => {

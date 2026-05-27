@@ -1,3 +1,4 @@
+// Configures the Express application, middleware, routes, and error handling.
 const express = require('express');
 
 const usersRoutes = require('./src/routes/users');
