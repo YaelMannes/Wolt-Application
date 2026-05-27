@@ -1,26 +1,41 @@
 class IRestaurantModel {
 
-    // Retrieve all restaurants
+    /** Retrieves all exsiting restaurants
+     * @returns {Array} A list of all restaurants
+     */
     getAllRestaurants() {
         throw new Error('Not implemented');
     }
 
-    // Retrieve a single restaurant by Id
+    /** Retrieves details for a specific restaurant by its unique Id
+     * @param {string} id The unique identifier of the restaurant
+     * @returns {Object} The requested restaurant object
+     */
     getRestaurantById(id) {
         throw new Error('Not implemented');
     }
 
-    // Add a new restaurant object
+    /** Creates a new restaurant
+     * @param {Object} restaurant The data object for the new restaurant
+     * @returns {Object} The newly created restaurant
+     */
     createRestaurant(restaurant) {
         throw new Error('Not implemented');
     }
 
-    // Update existing restaurant by Id and data object
+    /** Updates specific details of an existing restaurant
+     * @param {string} id The unique identifier of the restaurant to update
+     * @param {Object} data The object containing updated information
+     * @returns {Object} The updated restaurant
+     */
     updateRestaurant(id, data) {
         throw new Error('Not implemented');
     }
 
-    // Remove a restaurant by Id
+    /** Removes a restaurant record from the system by its Id
+     * @param {string} id The unique identifier of the restaurant to delete
+     * @returns {boolean} True if the deletion was successful
+     */
     deleteRestaurant(id) {
         throw new Error('Not implemented');
     }
