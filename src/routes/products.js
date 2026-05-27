@@ -1,12 +1,16 @@
 const express = require('express');
+const router = express.Router({ mergeParams: true });
 const productsController = require('../controllers/products');
 
-const router = express.Router();
+// Routes for the root path: /api/restaurants/:id/products
+router.route('/')
+    .get(productsController.getAllProductsByRestaurantId)
+    .post(productsController.createProduct);
 
-router.get('/:id/products', productsController.getProducts);
-router.post('/:id/products', productsController.addProduct);
-router.get('/:id/products/:pId', productsController.getProductById);
-router.patch('/:id/products/:pId', productsController.updateProduct);
-router.delete('/:id/products/:pId', productsController.deleteProduct);
+// Routes for the root path: /api/restaurants/:id/products/:pId
+router.route('/:pId')
+    .get(productsController.getProductById)
+    .patch(productsController.updateProduct)
+    .delete(productsController.deleteProduct);
 
 module.exports = router;
