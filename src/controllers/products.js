@@ -30,6 +30,11 @@ const createProduct = async (req, res) => {
         return res.status(400).json({ error: "Name, price, calories and ingredients are required" });
     }
 
+    // Check if the price is negative
+    if (price < 0) {
+        return res.status(400).json({ error: "Price cannot be negative" });
+    }
+
     const newProduct = await productService.createProduct(restaurantId, { name, description, price, calories, ingredients });
     res.status(201).json(newProduct);
 };

@@ -8,11 +8,11 @@ const getAllRestaurants = async (req, res) => {
 
 // POST /api/restaurants
 const createRestaurant = async (req, res) => {
-    const { name,  cuisine, address } = req.body;
+    const { name,  cuisine, address, openingHours } = req.body;
     
     // Validate required fields
-    if (!name || !cuisine || !address) {
-        return res.status(400).json({ error: "Name  cuisine and address is required" });
+    if (!name || !cuisine || !address || !openingHours) {
+        return res.status(400).json({ error: "Name  cuisine, address and openingHours are required" });
     }
 
     const newRestaurant = await Restaurant.createRestaurant(req.body);
