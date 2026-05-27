@@ -1,12 +1,17 @@
 const express = require('express');
+const router = express.Router();
 const ordersController = require('../controllers/orders');
 
-const router = express.Router();
 
-router.post('/', ordersController.createOrder);
-router.get('/', ordersController.getUserOrders);
-router.get('/:id', ordersController.getOrderById);
-router.patch('/:id', ordersController.updateOrder);
-router.delete('/:id', ordersController.deleteOrder);
+// Routes for the root path: /api/orders
+router.route('/')
+    .post(ordersController.createOrder)
+    .get(ordersController.getUserOrders)
+
+// Routes for the root path: /api/orders/:id
+router.route('/:id')
+    .get(ordersController.getOrderById)
+    .patch(ordersController.updateOrder)
+    .delete(ordersController.deleteOrder)
 
 module.exports = router;

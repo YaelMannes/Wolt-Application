@@ -6,11 +6,12 @@ class UserModel extends IUserModel {
         this.users = [];
     }
 
-    create(user) {}
+    createUser(user) {}
 
-    getById(id) {}
+    getUserById(id) {}
 
-    findByUsername(username) {}
+    findUserByUsername(username) {}
 }
 
 module.exports = new UserModel();
+

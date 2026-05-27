@@ -1,8 +1,9 @@
 const express = require('express');
+const router = express.Router();
 const tokensController = require('../controllers/tokens');
 
-const router = express.Router();
-
-router.post('/', tokensController.createToken);
+// Routes for the root path: /api/tokens
+router.route('/')
+    .post(tokensController.createToken)
 
 module.exports = router;

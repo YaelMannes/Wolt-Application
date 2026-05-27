@@ -1,11 +1,12 @@
+// Configures the Express application, middleware, routes, and error handling.
 const express = require('express');
 
-const usersRoutes = require('./routes/users');
-const tokensRoutes = require('./routes/tokens');
-const restaurantsRoutes = require('./routes/restaurants');
-const productsRoutes = require('./routes/products');
-const ordersRoutes = require('./routes/orders');
-const searchRoutes = require('./routes/search');
+const usersRoutes = require('./src/routes/users');
+const tokensRoutes = require('./src/routes/tokens');
+const restaurantsRoutes = require('./src/routes/restaurants');
+const productsRoutes = require('./src/routes/products');
+const ordersRoutes = require('./src/routes/orders');
+const searchRoutes = require('./src/routes/search');
 
 const app = express();
 
