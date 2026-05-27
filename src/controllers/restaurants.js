@@ -1,4 +1,4 @@
-const Restaurant = require('../services/restaurantService');
+const Restaurant = require('../services/restaurants');
 
 // GET /api/restaurants
 const getAllRestaurants = async (req, res) => {
