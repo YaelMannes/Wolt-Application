@@ -7,7 +7,6 @@ class ProductModel extends IProductModel {
         this.idCounter = 0;
     }
 
-    
     // Returns the entire list of products that belong to restaurant Id
     getAllProductsByRestaurantId(restaurantId) {
         return this.products.filter(p => p.restaurantId === parseInt(restaurantId));
