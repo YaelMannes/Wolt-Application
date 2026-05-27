@@ -6,15 +6,15 @@ class OrderModel extends IOrderModel {
         this.orders = [];
     }
 
-    create(order) {}
+    createOrder(order) {}
 
-    getById(id) {}
+    getOrderById(id) {}
 
-    getByUserId(userId) {}
+    getOrderByUserId(userId) {}
 
-    update(id, data) {}
+    updateOrder(id, data) {}
 
-    delete(id) {}
+    deleteOrder(id) {}
 }
 
 module.exports = new OrderModel();

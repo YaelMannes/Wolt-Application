@@ -1,21 +1,21 @@
 class IOrderModel {
-    create(order) {
+    createOrder(order) {
         throw new Error('Not implemented');
     }
 
-    getById(id) {
+    getOrderById(id) {
         throw new Error('Not implemented');
     }
 
-    getByUserId(userId) {
+    getOrderByUserId(userId) {
         throw new Error('Not implemented');
     }
 
-    update(id, data) {
+    updateOrder(id, data) {
         throw new Error('Not implemented');
     }
 
-    delete(id) {
+    deleteOrder(id) {
         throw new Error('Not implemented');
     }
 }

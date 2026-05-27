@@ -1,13 +1,13 @@
 class IUserModel {
-    create(user) {
+    createUser(user) {
         throw new Error('Not implemented');
     }
 
-    getById(id) {
+    getUserById(id) {
         throw new Error('Not implemented');
     }
 
-    findByUsername(username) {
+    findUserByUsername(username) {
         throw new Error('Not implemented');
     }
 }
