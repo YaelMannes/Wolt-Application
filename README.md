@@ -1,72 +1,113 @@
-# Recommendation System (Wolt Project)
+# Wolt API Server
+
 ## About the Project:
-This project is a client-server recommendation system that manages users and their products, and provides product recommendations.
-The server is written in C++ and communicates with a Python client using TCP sockets.  
-The project is built using object-oriented design, interfaces, and separation between components.
+This project is a RESTful server inspired by Wolt.  
+The server is built using Node.js and Express and follows the MVC (Model-View-Controller) architecture.
 
-
+The system manages users, restaurants, products, orders, and search functionality through HTTP API endpoints.  
+The project is organized using MVC architecture and separation between system components.  
+This design improves readability, modularity, and future extensibility.
 
 The system allows:
-- Adding products to a user
-- Updating an existing user's product list
-- Deleting products from a user
-- Getting up to 10 best product recommendations for a user based on a product
-- Displaying the available commands
+- User registration and login
+- Managing restaurants
+- Managing restaurant products
+- Creating and managing orders
+- Searching restaurants and products
+- Receiving product recommendations through integration with Exercise 2 server
+- Communication through REST API endpoints
 
 
-## Main Components:
-### Server Components
-- TcpServer - manages incoming client connections and starts the server.
-- TcpClientHandler - handles communication with connected clients.
-- CommandParser - converts client input into matching commands.
-- ProductRepository - stores and manages user-product data.
-- RecommendationEngine - handles recommendation logic.
-- FileStorage - responsible for loading and saving data.
+## Main Components
 
-### Commands
-- DELETECommand - removes products from a user.
-- GETCommand - returns up to 10 product recommendations.
-- PATCHCommand - updates an existing user's product list.
-- POSTCommand - creates a new user and adds products to that user.
-- HELPCommand - prints available commands.
+### Web API Server
+- Express Server - handles incoming HTTP requests.
+- Routes - define the available API endpoints.
+- Controllers - handle incoming requests and responses.
+- Services - handle the main operations of the system.
+- Models - manage the application data.
 
-### Client Components
-- client.py - Python client that communicates with the server using TCP sockets.
-- SocketInputReader - reads client input from the socket.
-- SocketOutputWriter - sends responses back to the client.
+### Recommendation Server from Exercise 2
+- C++ TCP Server - manages recommendation-related requests.
+- RecommendationEngine - handles the recommendation logic.
+- ProductRepository - stores user-product data for recommendations.
+- FileStorage - loads and saves recommendation data.
+- Python Client - was used in Exercise 2 to communicate with the TCP server.
 
+### API Endpoints
+- '/api/users' - user registration and retrieval.
+- '/api/tokens' - user login.
+- '/api/restaurants' - restaurant management.
+- '/api/orders' - order management.
+- '/api/search' - restaurant and product search.
 
 ## How to run the project:
-The project should be run from a Linux terminal using two terminals: one for the server and one for the client.
-### Terminal 1: Server
-1. docker build -t project .
-2. docker run -it --rm --name project-server -p 5050:5050 -v "$(pwd)/data:/usr/src/recommendation_system/build/data" project ./recommendation_system 5050
-### Terminal 2: Client
-1. docker build -t project-client ./client
-2. docker run -it --rm project-client host.docker.internal 5050
+The project should be run from a Linux terminal using separate terminals for the recommendation server, the web server, and API testing.
 
-### To stop the server:
-The server runs with the --rm flag, which automatically removes the container after it stops.
-This allows reusing the same port without changing the port number each time.
+The system consists of:
+- A Node.js web server (Exercise 3)
+- A recommendation server from Exercise 2
 
-Open another Linux terminal and run: 
+### Install dependencies
+Run the following command from the project directory:
+npm install
+
+### Terminal 1: Recommendation Server- Run the recommendation server from Exercise 2:
+docker build -t project .
+docker run -it --rm --name project-server -p 5050:5050 -v "$(pwd)/data:/usr/src/recommendation_sy
+
+### Terminal 2: Web Server- Run the web server:
+npm start
+
+If the server starts successfully, the following message should appear:
+Server is running on port 8080
+
+או אפילו יותר ק
+### Terminal 3: API Testing
+Run curl commands to test the API endpoints.
+
+Example:
+curl -i http://localhost:8080/api/restaurants
+
+
+### To stop the recommendation server- Open another Linux terminal and run:
 docker stop project-server
 
 
 ## Extensibility and Design Choices
-Already in Exercise 1, the project was designed using interfaces and separation between components.  
-Because of this design, the system could be extended in Exercise 2 without major changes to the existing implementation.
-For example, when new commands (`POST`, `GET`, `PATCH`, `DELETE`) were added, the existing architecture allowed us to extend the system by implementing new command classes and updating the `CommandParser`, without changing the main logic of the project.
-In addition, when command names were changed during development, only the relevant command names needed to be updated, while the overall system structure and logic remained unchanged.
-Because of this design, changes in command output format did not require changes to the core system logic. Most updates were local to the relevant command implementations, while the main architecture remained unchanged.
 
-Similarly, moving from console-based input/output to socket-based communication did not require major changes to the recommendation or data-management logic. Since input and output responsibilities were separated from the business logic using interfaces, we were able to replace console communication with socket communication while keeping most of the existing code unchanged.
-### Future Support for Multiple Clients
-The current implementation supports one client connection at a time, but the server and client-handling logic were separated into dedicated components.  
-This makes it easier to extend the project in the future to support multiple clients.
+The project was designed with modularity and separation between components starting from Exercise 2.
+The recommendation system was implemented as a separate server using object-oriented design and clear separation between system responsibilities.
+In Exercise 3, the project was extended with a web server built using Node.js, Express, and MVC architecture.
+This structure allows adding new features with minimal changes to the existing code.
+For example, new API endpoints can be added by creating new routes, controllers, services, and models without affecting the overall system structure.
+In addition, the recommendation server from Exercise 2 remains independent and can communicate with the web server when recommendation-related functionality is required.
+This design improves code organization, readability, maintainability, and future extensibility.
+
 
 ## Example Run
-The following example demonstrates a client-server interaction using a pre-existing data file ('data.txt') that already contains users and products.
+The following example demonstrates API requests using curl after starting both the recommendation server (Exercise 2) and the web server.
+### Create a User
+
+```bash
+curl -i -X POST http://localhost:8080/api/users \
+-H "Content-Type: application/json" \
+-d '{"username":"meytav","password":"1234","name":"Meytav","phone":"050","address":"Haifa"}'
+```
+
+### Login
+
+```bash
+curl -i -X POST http://localhost:8080/api/tokens \
+-H "Content-Type: application/json" \
+-d '{"username":"meytav","password":"1234"}'
+```
+
+### Get User Information
+
+```bash
+curl -i http://localhost:8080/api/users/1
+```
 
 ## Screenshots
 The following screenshots demonstrate the system execution and data updates.
