@@ -1,21 +1,14 @@
 const usersModel = require('../models/users');
 
-// Validates login credentials and returns the user ID on success.
-const createToken = (credentials) => {
-    if (!credentials.username || !credentials.password) {
-        return { error: 'Username and password are required', status: 400 };
+// Validate user credentials and return matching user
+const createToken = async ({ username, password }) => {
+    const user = usersModel.findUserByUsername(username);
+
+    if (!user || user.password !== password) {
+        return null;
     }
 
-    const user = usersModel.findUserByUsername(credentials.username);
-
-    if (!user || user.password !== credentials.password) {
-        return { error: 'Invalid username or password', status: 404 };
-    }
-
-    return {
-        data: { id: user.id },
-        status: 200
-    };
+    return user;
 };
 
 module.exports = {
