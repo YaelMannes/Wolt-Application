@@ -89,7 +89,9 @@ class RecommendationClient extends IRecommendationClient {
     }
 
     async sendProductView(userId, productId) {
-        return this.getRecommendations(userId, productId);
+        const command = `GET, ARGUMENTS: ${userId} ${productId}`;
+        const rawResponse = await this.sendCommand(command);
+        return this.parseRecommendationResponse(rawResponse);
     }
 
     async getRecommendations(userId, productId) {
