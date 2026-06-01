@@ -2,7 +2,7 @@ const productService = require('../services/products');
 
 // GET /api/restaurants/:id/products
 const getAllProductsByRestaurantId = async (req, res) => {
-    const { restaurantId } = req.params;
+    const { id: restaurantId } = req.params;
     const products = await productService.getAllProductsByRestaurantId(restaurantId);
     res.status(200).json(products);
 };
