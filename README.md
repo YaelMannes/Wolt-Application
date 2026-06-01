@@ -57,9 +57,10 @@ docker run -it --rm --name project-ex2-server -p 5050:5050 --network project-net
 If the network already exists, the `docker network create project-network` command can be skipped.
 
 ### Terminal 2: Web Server- Run the web server:
+```bash
 docker build -t project-web .
 docker run -it --rm --name project-web-server -p 8080:8080 --network project-network -e RECOMMENDATION_HOST=project-ex2-server -e RECOMMENDATION_PORT=5050 project-web
-
+``` 
 If the server starts successfully, the following message should appear:
 Server is running on port 8080
 
@@ -67,12 +68,15 @@ Server is running on port 8080
 Run curl commands to test the API endpoints.
 
 Example:
+```bash
 curl -i http://localhost:8080/api/restaurants
+```
 
 ### To stop the recommendation server- Open another Linux terminal and run:
+```bash
 docker stop project-ex2-server
 docker stop project-web-server
-
+```
 
 ## Extensibility and Design Choices
 
