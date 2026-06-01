@@ -66,8 +66,8 @@ const updateOrder = (req, res) => {
     if (!result.success) {
         return res.status(result.status).json({ error: result.error });
     }
-    // Return 200 OK with the updated order object
-    return res.status(200).json(result.order);
+    // Return 204 No Content with the updated order object
+    return res.status(204).json(result.order);
 };
 
 // Deletes an existing order by its ID.
