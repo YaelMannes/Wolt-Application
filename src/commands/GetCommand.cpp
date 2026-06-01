@@ -5,11 +5,13 @@ GetCommand::GetCommand(
     IProductRepository& repository,
     IRecommender& recommender,
     IOutputWriter& output_writer,
+    IStorage& storage,
     int user_id,
     int product_id
 ) : repository(repository),
     recommender(recommender),
     output_writer(output_writer),
+    storage(storage),
     user_id(user_id),
     product_id(product_id) {
 }
@@ -28,6 +30,10 @@ void GetCommand::execute() {
         output_writer.write_line("404 Not Found");
         return;
     }
+
+    // Update data and saving to the storage
+    set<int> product_set = {product_id};
+    repository.add_products(user_id, product_set);
 
     // Call the recommender to get a list of recommended products
     vector<int> recommendations = recommender.recommend(

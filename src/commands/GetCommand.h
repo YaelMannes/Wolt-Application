@@ -5,6 +5,7 @@
 #include "../interfaces/IRecommender.h"
 #include "../interfaces/IOutputWriter.h"
 #include "../core/ProductRepository.h"
+#include "../interfaces/IStorage.h"
 
 using namespace std;
 
@@ -19,6 +20,7 @@ private:
     IProductRepository& repository;
     IRecommender& recommender;
     IOutputWriter& output_writer;
+    IStorage& storage;
     int user_id;
     int product_id;
 
@@ -29,6 +31,7 @@ public:
      * @param repository Reference to the product repository containing user data.
      * @param recommender Reference to the recommendation algorithm implementation.
      * @param output_writer Reference to the output writer used to print results.
+     * @param storage Reference to the storage mechanism for saving updates.
      * @param user_id The ID of the user receiving recommendations.
      * @param product_id The ID of the product currently being viewed.
      */
@@ -36,6 +39,7 @@ public:
         IProductRepository& repository,
         IRecommender& recommender,
         IOutputWriter& output_writer,
+        IStorage& storage,
         int user_id,
         int product_id
     );

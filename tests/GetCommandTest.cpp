@@ -46,6 +46,14 @@ public:
     }
 };
 
+// Fake storage
+class GetFakeStorage : public IStorage {
+public:
+    virtual ~GetFakeStorage() = default;
+    map<int, set<int>> load_data() override { return {}; }
+    void save_data(const map<int, set<int>>&) override {}
+};
+
 // Test 1 - Valid get returns recommendations
 TEST(GetCommandTest, ValidGetReturnsRecommendations) {
     
@@ -53,6 +61,7 @@ TEST(GetCommandTest, ValidGetReturnsRecommendations) {
     GetFakeRepo repo;
     RecommendationEngine recommendationEngine;
     GetFakeWriter writer;
+    GetFakeStorage storage;
 
     int target_user = 1;
     int other_user = 2;
@@ -67,7 +76,7 @@ TEST(GetCommandTest, ValidGetReturnsRecommendations) {
     repo.data[other_user] = {target_product, 102, 103, 104}; 
 
     // Execute command
-    GetCommand command(repo, recommendationEngine, writer, target_user, target_product);
+    GetCommand command(repo, recommendationEngine, writer, storage, target_user, target_product);
     command.execute();
 
     // Verify outcomes
@@ -83,17 +92,15 @@ TEST(GetCommandTest, UserNotFound404) {
     GetFakeRepo repo;
     RecommendationEngine recommendationEngine;
     GetFakeWriter writer;
+    GetFakeStorage storage;
 
     repo.user_exist = false;
 
     // Execute command
-    GetCommand command(repo, recommendationEngine, writer, 1, 101);
+    GetCommand command(repo, recommendationEngine, writer, storage, 1, 101);
     command.execute();
 
     // Verify outcomes
     ASSERT_FALSE(writer.messages.empty());
     EXPECT_EQ(writer.messages[0], "404 Not Found");
 }
-
-
-

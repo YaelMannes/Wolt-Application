@@ -146,6 +146,7 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
                 repository,
                 recommender,
                 output_writer,
+                storage,
                 user_id,
                 product_id
             );
