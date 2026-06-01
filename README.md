@@ -62,7 +62,6 @@ npm start
 If the server starts successfully, the following message should appear:
 Server is running on port 8080
 
-או אפילו יותר ק
 ### Terminal 3: API Testing
 Run curl commands to test the API endpoints.
 
