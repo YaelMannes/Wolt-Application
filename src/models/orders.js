@@ -40,7 +40,7 @@ class OrderModel extends IOrderModel {
             return null;
         }
         // Conditionally update existing fields or retain current values as fallback
-        order.items = data.items || order.items;
+        order.products = data.products || order.products;
         order.totalPrice = typeof data.totalPrice !== 'undefined' ? data.totalPrice : order.totalPrice;
         order.status = data.status || order.status;
         order.deliveryAddress = data.deliveryAddress || order.deliveryAddress;

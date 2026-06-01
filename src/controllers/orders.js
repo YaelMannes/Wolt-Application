@@ -12,8 +12,7 @@ const getAuthenticatedUserId = (req) => {
 const createOrder = (req, res) => {
     const userId = getAuthenticatedUserId(req);
     if (!userId) {
-        // Return 401 Unauthorized if the user ID is missing from headers
-        return res.status(401).json({ error: 'Authenticated user id is required in header' });
+        return res.status(400).json({ error: 'Bad Request' });
     }
     // Call service layer to process order creation
     const result = ordersService.createOrder(userId, req.body);
@@ -29,7 +28,7 @@ const createOrder = (req, res) => {
 const getUserOrders = (req, res) => {
     const userId = getAuthenticatedUserId(req);
     if (!userId) {
-        return res.status(401).json({ error: 'Authenticated user id is required in header' });
+        return res.status(400).json({ error: 'Bad Request' });
     }
     // Call service layer to fetch user orders
     const result = ordersService.getUserOrders(userId);
@@ -44,7 +43,7 @@ const getUserOrders = (req, res) => {
 const getOrderById = (req, res) => {
     const userId = getAuthenticatedUserId(req);
     if (!userId) {
-        return res.status(401).json({ error: 'Authenticated user id is required in header' });
+        return res.status(400).json({ error: 'Bad Request' });
     }
     // Fetch the order using the route parameter ID and verified userId
     const result = ordersService.getOrderById(req.params.id, userId);
@@ -59,7 +58,7 @@ const getOrderById = (req, res) => {
 const updateOrder = (req, res) => {
     const userId = getAuthenticatedUserId(req);
     if (!userId) {
-        return res.status(401).json({ error: 'Authenticated user id is required in header' });
+        return res.status(400).json({ error: 'Bad Request' });
     }
     // Call service layer to update the order with new data from request body
     const result = ordersService.updateOrder(req.params.id, userId, req.body);
@@ -74,7 +73,7 @@ const updateOrder = (req, res) => {
 const deleteOrder = (req, res) => {
     const userId = getAuthenticatedUserId(req);
     if (!userId) {
-        return res.status(401).json({ error: 'Authenticated user id is required in header' });
+        return res.status(400).json({ error: 'Bad Request' });
     }
     // Call service layer to handle order removal
     const result = ordersService.deleteOrder(req.params.id, userId);

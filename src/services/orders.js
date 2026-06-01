@@ -1,46 +1,63 @@
+const net = require('net');
 const ordersModel = require('../models/orders');
 const usersModel = require('../models/users');
 const restaurantsModel = require('../models/restaurants');
 const productsModel = require('../models/products');
 
+const reportToRecommendationServer = (message) => {
+    const client = net.createConnection({ port: 5050, host: 'localhost' }, () => {
+        console.log('Connected to C++ Recommendation Server');
+        client.write(message + '\n');
+    });
+
+    client.on('error', (err) => {
+        console.error('Recommendation Server Connection Error:', err.message);
+    });
+
+    client.on('data', (data) => {
+        console.log('Received from C++ server:', data.toString().trim());
+        client.end();
+    });
+};
+
 // Validates whether the provided user ID corresponds to an existing authenticated user.
 const validateAuthenticatedUser = (userId) => {
     const numericUserId = parseInt(userId);
-    // Return 401 if the ID format is not a valid number
+    // Return 400 if the ID format is not a valid number
     if (Number.isNaN(numericUserId)) {
-        return { success: false, status: 401, error: 'Invalid authenticated user id' };
+        return { success: false, status: 400, error: 'Bad Request' };
     }
     // Verify user presence in the data repository
     const user = usersModel.getUserById(numericUserId);
     if (!user) {
-        return { success: false, status: 401, error: 'Authenticated user not found' };
+        return { success: false, status: 404, error: 'Not Found' };
     }
 
     return { success: true, user };
 };
 
-// Validates order item payloads, verifies product availability, and computes pricing totals.
-const validateOrderItems = (restaurantId, items) => {
-    // Ensure the items block is a non empty array
-    if (!Array.isArray(items) || items.length === 0) {
+// Validates order products payloads, verifies product availability, and computes pricing totals.
+const validateOrderProducts = (restaurantId, products) => {
+    // Ensure the products block is a non empty array
+    if (!Array.isArray(products) || products.length === 0) {
         return { success: false, status: 400, error: 'Bad Request' };
     }
 
-    const normalizedItems = [];
+    const normalizedProducts = [];
     let totalPrice = 0;
-    // Iterate through each item payload for structure, product existence, and quantity checks
-    for (const item of items) {
-        if (!item || typeof item.productId === 'undefined' || typeof item.quantity === 'undefined') {
+    // Iterate through each product payload for structure, product existence, and quantity checks
+    for (const productEntry of products) {
+        if (!productEntry || typeof productEntry.productId === 'undefined' || typeof productEntry.quantity === 'undefined') {
             return { success: false, status: 400, error: 'Bad Request' };
         }
 
-        // Verify the product exists under the specified restaurant scop
-        const product = productsModel.getProductById(restaurantId, item.productId);
+        // Verify the product exists under the specified restaurant scope
+        const product = productsModel.getProductById(restaurantId, productEntry.productId);
         if (!product) {
             return { success: false, status: 404, error: `Not Found` };
         }
 
-        const quantity = parseInt(item.quantity);
+        const quantity = parseInt(productEntry.quantity);
         // Quantities must be numbers greater than zero
         if (Number.isNaN(quantity) || quantity <= 0) {
             return { success: false, status: 400, error: 'Bad Request' };
@@ -51,7 +68,7 @@ const validateOrderItems = (restaurantId, items) => {
         totalPrice += lineTotal;
 
         // Push parsed snapshot to prevent side effects from structural mutations downstream
-        normalizedItems.push({
+        normalizedProducts.push({
             productId: product.id,
             name: product.name,
             price: product.price,
@@ -60,7 +77,7 @@ const validateOrderItems = (restaurantId, items) => {
         });
     }
 
-    return { success: true, normalizedItems, totalPrice };
+    return { success: true, normalizedProducts, totalPrice };
 };
 
 // Handles business workflows for generating a new order record.
@@ -80,17 +97,17 @@ const createOrder = (userId, orderData) => {
         return { success: false, status: 404, error: 'Not Found' };
     }
 
-    // Sanitize and validate requested items menu catalog
-    const itemsValidation = validateOrderItems(orderData.restaurantId, orderData.items);
-    if (!itemsValidation.success) return itemsValidation;
+    // Sanitize and validate requested products menu catalog
+    const productsValidation = validateOrderProducts(orderData.restaurantId, orderData.products);
+    if (!productsValidation.success) return productsValidation;
 
     // Construct order entity schema blueprint
     const order = {
         userId: authResult.user.id,
         restaurantId: restaurant.id,
         restaurantName: restaurant.name,
-        items: itemsValidation.normalizedItems,
-        totalPrice: itemsValidation.totalPrice,
+        products: productsValidation.normalizedProducts,
+        totalPrice: productsValidation.totalPrice,
         status: 'pending',
         deliveryAddress: orderData.deliveryAddress || authResult.user.address || null,
         notes: orderData.notes || null
@@ -98,6 +115,10 @@ const createOrder = (userId, orderData) => {
 
     // Commit to data store layer
     const createdOrder = ordersModel.createOrder(order);
+
+    const commandMessage = `ORDER ${authResult.user.id} ${restaurant.id}`;
+    reportToRecommendationServer(commandMessage);
+
     return { success: true, order: createdOrder };
 };
 
@@ -117,11 +138,11 @@ const getOrderById = (id, userId) => {
 
     const order = ordersModel.getOrderById(id);
     if (!order) {
-        return { success: false, status: 404, error: 'Order not found' };
+        return { success: false, status: 404, error: 'Not Found' };
     }
     // Prevent resource extraction if it doesn't belong to the requesting caller
     if (order.userId !== authResult.user.id) {
-        return { success: false, status: 403, error: 'Access denied to this order' };
+        return { success: false, status: 404, error: 'Not Found' };
     }
 
     return { success: true, order };
@@ -134,11 +155,11 @@ const updateOrder = (id, userId, data) => {
 
     const order = ordersModel.getOrderById(id);
     if (!order) {
-        return { success: false, status: 404, error: 'Order not found' };
+        return { success: false, status: 404, error: 'Not Found' };
     }
     // Access control validation check to ensure only the owner can modify their order
     if (order.userId !== authResult.user.id) {
-        return { success: false, status: 403, error: 'Access denied to this order' };
+        return { success: false, status: 404, error: 'Not Found' };
     }
 
     const updateData = {};
@@ -148,13 +169,13 @@ const updateOrder = (id, userId, data) => {
         updateData.status = data.status;
     }
 
-    // If modifications include item changes, recompute prices and validate structural bounds
-    if (data.items) {
-        const itemsValidation = validateOrderItems(order.restaurantId, data.items);
-        if (!itemsValidation.success) return itemsValidation;
+    // If modifications include product changes, recompute prices and validate structural bounds
+    if (data.products) {
+        const productsValidation = validateOrderProducts(order.restaurantId, data.products);
+        if (!productsValidation.success) return productsValidation;
 
-        updateData.items = itemsValidation.normalizedItems;
-        updateData.totalPrice = itemsValidation.totalPrice;
+        updateData.products = productsValidation.normalizedProducts;
+        updateData.totalPrice = productsValidation.totalPrice;
     }
 
     if (data.deliveryAddress) {
@@ -177,11 +198,11 @@ const deleteOrder = (id, userId) => {
 
     const order = ordersModel.getOrderById(id);
     if (!order) {
-        return { success: false, status: 404, error: 'Order not found' };
+        return { success: false, status: 404, error: 'Not Found' };
     }
     // Ownership assertion check to prevent unauthorized deletions of orders
     if (order.userId !== authResult.user.id) {
-        return { success: false, status: 403, error: 'Access denied to this order' };
+        return { success: false, status: 404, error: 'Not Found' };
     }
 
     const deleted = ordersModel.deleteOrder(id);
