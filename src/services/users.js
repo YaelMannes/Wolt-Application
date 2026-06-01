@@ -1,10 +1,22 @@
 const usersModel = require('../models/users');
 
-const createUser = (userData) => {};
+// Create a new user
+const createUser = async (userData) => {
+    return usersModel.createUser(userData);
+};
 
-const getUserById = (id) => {};
+// Retrieve a user by ID
+const getUserById = async (id) => {
+    return usersModel.getUserById(id);
+};
+
+// Retrieve a user by username
+const findUserByUsername = async (username) => {
+    return usersModel.findUserByUsername(username);
+};
 
 module.exports = {
     createUser,
-    getUserById
+    getUserById,
+    findUserByUsername
 };

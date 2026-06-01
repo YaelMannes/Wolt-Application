@@ -1,6 +1,15 @@
 const usersModel = require('../models/users');
 
-const createToken = (credentials) => {};
+// Validate user credentials and return matching user
+const createToken = async ({ username, password }) => {
+    const user = usersModel.findUserByUsername(username);
+
+    if (!user || user.password !== password) {
+        return null;
+    }
+
+    return user;
+};
 
 module.exports = {
     createToken
