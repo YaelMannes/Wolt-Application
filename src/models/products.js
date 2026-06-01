@@ -12,6 +12,27 @@ class ProductModel extends IProductModel {
         return this.products.filter(p => p.restaurantId === parseInt(restaurantId));
     }
 
+    // Returns the entire list of products in memory
+    getAllProducts() {
+        return this.products;
+    }
+
+    // Search products by query inside product title or description
+    searchProducts(query) {
+        const normalizedQuery = String(query).trim().toLowerCase();
+
+        if (!normalizedQuery) {
+            return [];
+        }
+
+        return this.products.filter((product) => {
+            return (
+                (typeof product.name === 'string' && product.name.toLowerCase().includes(normalizedQuery)) ||
+                (typeof product.description === 'string' && product.description.toLowerCase().includes(normalizedQuery))
+            );
+        });
+    }
+
     // Find a product by unique Id that belong to restaurntId
     getProductById(restaurantId, productId) {
         return this.products.find(p => p.restaurantId === parseInt(restaurantId) && p.id === parseInt(productId));

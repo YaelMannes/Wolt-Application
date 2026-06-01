@@ -13,6 +13,28 @@ class RestaurantModel extends IRestaurantModel {
     // Find a restaurant by unique Id
     getRestaurantById = (id) => this.restaurants.find(r => r.id === parseInt(id))
 
+    // Search restaurants by query inside searchable restaurant fields
+    searchRestaurants(query) {
+        const normalizedQuery = String(query).trim().toLowerCase();
+
+        if (!normalizedQuery) {
+            return [];
+        }
+
+        return this.restaurants.filter((restaurant) => {
+            const searchableFields = [
+                restaurant.name,
+                restaurant.cuisine,
+                restaurant.address,
+                restaurant.openingHours
+            ];
+
+            return searchableFields.some(field =>
+                typeof field === 'string' && field.toLowerCase().includes(normalizedQuery)
+            );
+        });
+    }
+
     // Creates a new restaurant and add to the restaurant's list
     createRestaurant({ name, cuisine, address, openingHours }) {
         const newRestaurant = { 
