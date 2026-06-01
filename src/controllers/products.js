@@ -2,14 +2,14 @@ const productService = require('../services/products');
 
 // GET /api/restaurants/:id/products
 const getAllProductsByRestaurantId = async (req, res) => {
-    const { id: restaurantId } = req.params;
+    const { id: restaurantId} = req.params;
     const products = await productService.getAllProductsByRestaurantId(restaurantId);
     res.status(200).json(products);
 };
 
 // GET /api/restaurants/:id/products/:pId
 const getProductById = async (req, res) => {
-    const { restaurantId, productId } = req.params;
+    const { id: restaurantId, pId: productId } = req.params;
     const product = await productService.getProductById(restaurantId, productId);
     
     // Verify existence
@@ -22,7 +22,7 @@ const getProductById = async (req, res) => {
 
 // POST /api/restaurants/:id/products
 const createProduct = async (req, res) => {
-    const { restaurantId } = req.params;
+    const {id: restaurantId } = req.params;
     const { name, description, price, calories, ingredients } = req.body;
 
     // Validate required fields
@@ -41,7 +41,7 @@ const createProduct = async (req, res) => {
 
 // PATCH /api/restaurants/:id/products/:pId
 const updateProduct = async (req, res) => {
-    const { restaurantId, productId } = req.params;
+    const { id: restaurantId, pId: productId } = req.params;
     const updatedProduct = await productService.updateProduct(restaurantId, productId, req.body);
     
     // Verify existence
@@ -54,7 +54,7 @@ const updateProduct = async (req, res) => {
 
 // DELETE /api/restaurants/:id/products/:pId
 const deleteProduct = async (req, res) => {
-    const { restaurantId, productId } = req.params;
+    const { id: restaurantId, pId: productId } = req.params;
     const wasDeleted = await productService.deleteProduct(restaurantId, productId);
     
     // Verify existence
