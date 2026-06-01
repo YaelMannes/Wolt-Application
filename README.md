@@ -48,16 +48,16 @@ The system consists of:
 - A Node.js web server (Exercise 3)
 - A recommendation server from Exercise 2
 
-### Install dependencies
-Run the following command from the project directory:
-npm install
-
 ### Terminal 1: Recommendation Server- Run the recommendation server from Exercise 2:
-docker build -t project .
-docker run -it --rm --name project-server -p 5050:5050 -v "$(pwd)/data:/usr/src/recommendation_sy
+docker build -f Dockerfile.ex2 -t project-ex2 .
+docker network create project-network 
+docker run -it --rm --name project-ex2-server -p 5050:5050 --network project-network -v "$(pwd)/data:/usr/src/recommendation_system/build/data" project-ex2 ./recommendation_system 5050
+
+If the network already exists, the `docker network create project-network` command can be skipped.
 
 ### Terminal 2: Web Server- Run the web server:
-npm start
+docker build -t project-web .
+docker run -it --rm --name project-web-server -p 8080:8080 --network project-network -e RECOMMENDATION_HOST=project-ex2-server -e RECOMMENDATION_PORT=5050 project-web
 
 If the server starts successfully, the following message should appear:
 Server is running on port 8080
@@ -68,9 +68,9 @@ Run curl commands to test the API endpoints.
 Example:
 curl -i http://localhost:8080/api/restaurants
 
-
 ### To stop the recommendation server- Open another Linux terminal and run:
-docker stop project-server
+docker stop project-ex2-server
+docker stop project-web-server
 
 
 ## Extensibility and Design Choices
