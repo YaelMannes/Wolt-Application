@@ -1,4 +1,5 @@
 const productService = require('../services/products');
+const restaurantService = require('../services/restaurants');
 const recommendationClient = require('../network/recommendationClient');
 
 // GET /api/restaurants/:id/products
@@ -37,6 +38,12 @@ const createProduct = async (req, res) => {
     const {id: restaurantId } = req.params;
     const { name, description, price, calories, ingredients } = req.body;
 
+    // Check if restaurant exist
+    const restaurant = await restaurantService.getRestaurantById(restaurantId);
+    if (!restaurant) {
+        return res.status(404).json({ error: "Restaurant not found" });
+    }
+
     // Validate required fields
     if (!name || !price || !calories || !ingredients) {
         return res.status(400).json({ error: "Name, price, calories and ingredients are required" });
@@ -61,7 +68,7 @@ const updateProduct = async (req, res) => {
         return res.status(404).json({ error: "Product not found" });
     }
     
-    res.status(204).json(updatedProduct);
+    res.status(204).location(`/api/restaurants/${restaurantId}/products/${newProduct.id}`).end();
 };
 
 // DELETE /api/restaurants/:id/products/:pId

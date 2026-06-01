@@ -40,7 +40,7 @@ const updateRestaurant = async (req, res) => {
         return res.status(404).json({ error: "Restaurant not found" });
     }
     
-    res.status(204).json(updatedRestaurant);
+    res.status(204).location(`/api/restaurants/${newRestaurant.id}`).end();
 };
 
 // DELETE /api/restaurants/:id
