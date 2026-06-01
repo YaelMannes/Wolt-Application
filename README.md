@@ -49,10 +49,11 @@ The system consists of:
 - A recommendation server from Exercise 2
 
 ### Terminal 1: Recommendation Server- Run the recommendation server from Exercise 2:
+'''bash
 docker build -f Dockerfile.ex2 -t project-ex2 .
 docker network create project-network 
 docker run -it --rm --name project-ex2-server -p 5050:5050 --network project-network -v "$(pwd)/data:/usr/src/recommendation_system/build/data" project-ex2 ./recommendation_system 5050
-
+'''
 If the network already exists, the `docker network create project-network` command can be skipped.
 
 ### Terminal 2: Web Server- Run the web server:
