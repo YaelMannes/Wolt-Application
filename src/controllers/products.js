@@ -14,7 +14,10 @@ const getProductById = async (req, res) => {
     const { id: restaurantId, pId: productId } = req.params;
 
     // Check if the user connected
-    const userId = req.user ? req.user.id : 0;
+    const userId = req.user ? req.user.id : null;
+    if (!userId) {
+        return res.status(404).json({ error: "User not found" });
+    }
 
     const product = await productService.getProductById(restaurantId, productId);
     
