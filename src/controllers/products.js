@@ -68,7 +68,7 @@ const updateProduct = async (req, res) => {
         return res.status(404).json({ error: "Product not found" });
     }
     
-    res.status(204).location(`/api/restaurants/${restaurantId}/products/${newProduct.id}`).end();
+    res.status(204).json(updatedProduct);
 };
 
 // DELETE /api/restaurants/:id/products/:pId
