@@ -88,14 +88,23 @@ class RecommendationClient extends IRecommendationClient {
         };
     }
 
+    // Send that the product viewed
     async sendProductView(userId, productId) {
         const command = `GET, ARGUMENTS: ${userId} ${productId}`;
         const rawResponse = await this.sendCommand(command);
         return this.parseRecommendationResponse(rawResponse);
     }
 
+    // Send that product getted
     async getRecommendations(userId, productId) {
         const command = `GET, ARGUMENTS: ${userId} ${productId}`;
+        const rawResponse = await this.sendCommand(command);
+        return this.parseRecommendationResponse(rawResponse);
+    }
+
+    // Send that the product deleted
+    async sendProductDeletion(userId, productId) {
+        const command = `DELETE, ARGUMENTS: ${userId} ${productId}`;
         const rawResponse = await this.sendCommand(command);
         return this.parseRecommendationResponse(rawResponse);
     }

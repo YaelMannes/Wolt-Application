@@ -14,10 +14,7 @@ const getProductById = async (req, res) => {
     const { id: restaurantId, pId: productId } = req.params;
 
     // Check if the user connected
-    const userId = req.user ? req.user.id : null;
-    if (!userId) {
-        return res.status(404).json({ error: "User not found" });
-    }
+    const userId = req.user ? req.user.id : 0;
 
     const product = await productService.getProductById(restaurantId, productId);
     
@@ -77,11 +74,22 @@ const updateProduct = async (req, res) => {
 // DELETE /api/restaurants/:id/products/:pId
 const deleteProduct = async (req, res) => {
     const { id: restaurantId, pId: productId } = req.params;
+
+    // Check if the user connected
+    const userId = req.user ? req.user.id : 0;
+
     const wasDeleted = await productService.deleteProduct(restaurantId, productId);
     
     // Verify existence
     if (!wasDeleted) {
         return res.status(404).json({ error: "Product not found" });
+    }
+
+    // Delete product from recommendation client
+    try {
+        await recommendationClient.sendProductDeletion(userId, productId);
+    } catch (err) {
+        console.error("Could not reach recommendation server for deletion:", err.message);
     }
 
     res.status(204).end();
