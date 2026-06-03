@@ -166,6 +166,41 @@ curl -i -X DELETE \
 http://localhost:8080/api/restaurants/1/products/1
 ```
 
+## Orders API
+### Create Order
+```bash
+curl -i -X POST http://localhost:8080/api/orders \
+-H "Content-Type: application/json" \
+-H "userid: 1" \
+-d '{"restaurantId": 1, "products": [{"productId": 1, "quantity": 2}], "deliveryAddress": "Herzel 12", "notes": "Ring the bell"}'
+```
+### Get All Orders for User
+```bash
+curl -i -X GET http://localhost:8080/api/orders \
+-H "userid: 1"
+```
+### Get Order by ID
+```bash
+curl -i -X GET http://localhost:8080/api/orders/1 \
+-H "userid: 1"
+```
+### Update Order
+```bash
+curl -i -X PATCH http://localhost:8080/api/orders/1 \
+-H "Content-Type: application/json" \
+-H "userid: 1" \
+-d '{"status": "delivered", "deliveryAddress": "Herzel 15", "notes": "Leave it at the backdoor"}'
+```
+### Try to Access Another User's Order
+```bash
+curl -i -X GET http://localhost:8080/api/orders/1 \
+-H "userid: 999"
+```
+### Delete Order
+```bash
+curl -i -X DELETE http://localhost:8080/api/orders/1 \
+-H "userid: 1"
+```
 
 ## Screenshots
 
