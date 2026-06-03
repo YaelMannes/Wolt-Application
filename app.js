@@ -12,6 +12,20 @@ const app = express();
 
 app.use(express.json());
 
+app.use((req, res, next) => {
+    const userId = req.headers['userid'];
+    
+    if (userId) {
+        req.user = { id: parseInt(userId) };
+    } 
+
+    else {
+        req.user = null;
+    }
+
+    next();
+});
+
 app.use('/api/users', usersRoutes);
 app.use('/api/tokens', tokensRoutes);
 app.use('/api/restaurants', restaurantsRoutes);

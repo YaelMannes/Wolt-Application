@@ -25,11 +25,11 @@ void GetCommand::execute() {
     // Find user iterator in 'user_products'
     auto user_iterator = user_products.find(user_id);
 
-    // Check if the userId is not exist
+    /** Check if the userId is not exist
     if (!repository.user_exists(user_id)) {
         output_writer.write_line("404 Not Found");
         return;
-    }
+    } */ 
 
     // Update data and saving to the storage
     set<int> product_set = {product_id};
