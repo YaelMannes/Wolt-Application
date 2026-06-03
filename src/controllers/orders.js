@@ -16,7 +16,7 @@ const createOrder = async (req, res) => {
     }
 
     // Return 201 Created with the newly created order object
-    return res.status(201).json(result.order);
+    return res.status(201).send();
 };
 
 // Retrieves all orders belonging to the authenticated user.
@@ -72,7 +72,7 @@ const updateOrder = async (req, res) => {
     }
 
     // Return 204 No Content with the updated order object
-    return res.status(204).json(result.order);
+    return res.status(204).send();
 };
 
 // Deletes an existing order by its ID.
