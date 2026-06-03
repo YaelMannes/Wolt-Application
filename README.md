@@ -92,27 +92,80 @@ This design improves code organization, readability, maintainability, and future
 
 ## Example Run
 The following example demonstrates API requests using curl after starting both the recommendation server (Exercise 2) and the web server.
+## User API:
 ### Create a User
-
+The email field is optional.
 ```bash
 curl -i -X POST http://localhost:8080/api/users \
 -H "Content-Type: application/json" \
--d '{"username":"meytav","password":"1234","name":"Meytav","phone":"050","address":"Haifa"}'
+-d '{"username":"meytav","password":"1234","name":"Meytav","phone":"050","address":"Haifa","email":"meytav@example.com"}'
 ```
-
 ### Login
-
 ```bash
 curl -i -X POST http://localhost:8080/api/tokens \
 -H "Content-Type: application/json" \
 -d '{"username":"meytav","password":"1234"}'
 ```
-
 ### Get User Information
-
 ```bash
 curl -i http://localhost:8080/api/users/1
 ```
+
+## Restaurants API
+### Create Restaurant
+```bash
+curl -i -X POST http://localhost:8080/api/restaurants \
+-H "Content-Type: application/json" \
+-d '{"name": "pizza", "cuisine": "italian", "address": "main street 1", "openingHours": "10:00-22:00"}'
+```
+### Get All Restaurants
+```bash
+curl -i http://localhost:8080/api/restaurants
+```
+### Get Restaurant by ID
+```bash
+curl -i http://localhost:8080/api/restaurants/1
+```
+### Update Restaurant
+```bash
+curl -i -X PATCH http://localhost:8080/api/restaurants/1 \
+-H "Content-Type: application/json" \
+-d '{"address": "new street 5"}'
+```
+### Delete Restaurant
+```bash
+curl -i -X DELETE http://localhost:8080/api/restaurants/1
+```
+
+## Products API
+### Create Product
+```bash
+curl -i -X POST http://localhost:8080/api/restaurants/1/products \
+-H "Content-Type: application/json" \
+-d '{"name": "margherita", "price": 50, "calories": 800, "ingredients": ["dough", "sauce"]}'
+```
+### Get All Products for Restaurant
+```bash
+curl -i http://localhost:8080/api/restaurants/1/products
+```
+### Get Product by ID
+```bash
+curl -i -H "userid: 1" \
+http://localhost:8080/api/restaurants/1/products/1
+```
+### Update Product
+```bash
+curl -i -X PATCH http://localhost:8080/api/restaurants/1/products/1 \
+-H "Content-Type: application/json" \
+-d '{"price": 55}'
+```
+### Delete Product
+```bash
+curl -i -X DELETE \
+-H "userid: 1" \
+http://localhost:8080/api/restaurants/1/products/1
+```
+
 
 ## Screenshots
 
