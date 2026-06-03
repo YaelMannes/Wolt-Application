@@ -8,7 +8,6 @@ const reportToRecommendationServer = (message) => {
     const host = process.env.RECOMMENDATION_HOST || 'localhost';
     const port = Number(process.env.RECOMMENDATION_PORT) || 5050;
     const client = net.createConnection({ port, host }, () => {
-        console.log(`Connected to C++ Recommendation Server`);
         client.write(message + '\n');
     });
 
