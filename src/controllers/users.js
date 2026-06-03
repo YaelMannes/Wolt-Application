@@ -18,9 +18,7 @@ const createUser = async (req, res) => {
     }
 
     const newUser = await User.createUser(req.body);
-    const { password: userPassword, ...safeUser } = newUser;
-
-return res.status(201).location(`/api/users/${newUser.id}`).end();
+    return res.status(201).location(`/api/users/${newUser.id}`).end();
 };
 
 // GET /api/users/:id
