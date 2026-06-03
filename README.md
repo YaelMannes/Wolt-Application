@@ -115,12 +115,13 @@ curl -i http://localhost:8080/api/users/1
 ```
 
 ## Screenshots
-The following screenshots demonstrate the system execution and data updates.
-### Data Before Example Run
-![Data Before Example Run](images/data_before_run.png)
-### Example Run
-![Example Run](images/run_example.png)
-### Server and Client
-![Server and Client](images/server_client.png)
-### Data After Example Run
-![Data After Example Run](images/data_after_run.png)
+
+The following screenshots demonstrate the server startup, user registration, user retrieval, login, and error handling.
+### Server Startup
+![Server Startup](images/server_startup.png.png)
+### Create User and Get User
+![Create User and Get User](images/1_create_user_and_get_user.png)
+### Invalid User Registration
+![Invalid User Registration](images/2_invalid_user_registration.png)
+### Invalid Login
+![Invalid Login](images/3_invalid_login.png)
