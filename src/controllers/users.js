@@ -6,8 +6,7 @@ const createUser = async (req, res) => {
 
     // Validate required fields
     if (!username || !password || !name || !phone || !address) {
-        return res.status(400).json({
-            error: "Username, password, name, phone and address are required"
+        return res.status(400).json({ error: "Username, password, name, phone and address are required"
         });
     }
 
@@ -21,7 +20,7 @@ const createUser = async (req, res) => {
     const newUser = await User.createUser(req.body);
     const { password: userPassword, ...safeUser } = newUser;
 
-    res.status(201).json(safeUser);
+return res.status(201).location(`/api/users/${newUser.id}`).end();
 };
 
 // GET /api/users/:id

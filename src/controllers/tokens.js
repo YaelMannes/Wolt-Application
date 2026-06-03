@@ -6,8 +6,7 @@ const createToken = async (req, res) => {
 
     // Validate required fields
     if (!username || !password) {
-        return res.status(400).json({
-            error: "Username and password are required"
+        return res.status(400).json({ error: "Username and password are required"
         });
     }
 
@@ -15,8 +14,7 @@ const createToken = async (req, res) => {
 
     // Verify credentials
     if (!user) {
-        return res.status(404).json({
-            error: "Invalid username or password"
+        return res.status(404).json({ error: "Invalid username or password"
         });
     }
 
