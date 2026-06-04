@@ -55,6 +55,9 @@ docker network create project-network || true
 docker run -it --rm --name project-ex2-server -p 5050:5050 --network project-network -v "$(pwd)/data:/usr/src/recommendation_system/build/data" project-ex2 ./recommendation_system 5050
 ```
 
+The docker network create project-network || true command creates the shared Docker network.
+If the network already exists, Docker may print a message, but the project can continue running normally.
+
 ### Terminal 2: Web Server- Run the web server:
 ```bash
 docker build -t project-web .
