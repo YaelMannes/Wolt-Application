@@ -42,7 +42,7 @@ The system allows:
 - `/api/orders` - order management.
 - `/api/search` - restaurant and product search.
   
-## How to run the project:
+## How to Run the project:
 The project should be run from a Linux terminal using separate terminals for the recommendation server, the web server, and API testing.
 
 The system consists of:
@@ -56,6 +56,7 @@ Run the commands in the following order:
 
 ### Terminal 1: Recommendation Server
 Run the recommendation server from Exercise 2.
+
 Build the image and start the server:
 ```bash
 docker build -f Dockerfile.ex2 -t project-ex2 .
@@ -68,6 +69,7 @@ If the network already exists, Docker may print a message, but the project can c
 
 ### Terminal 2: Web Server
 After the recommendation server is running, start the web server.
+
 Build the image and start the server:
 ```bash
 docker build -t project-web .
