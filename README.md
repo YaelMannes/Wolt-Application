@@ -35,12 +35,13 @@ The system allows:
 - Python Client - was used in Exercise 2 to communicate with the TCP server.
 
 ### API Endpoints
-- '/api/users' - user registration and retrieval.
-- '/api/tokens' - user login.
-- '/api/restaurants' - restaurant management.
-- '/api/orders' - order management.
-- '/api/search' - restaurant and product search.
-
+- `/api/users` - user registration and retrieval.
+- `/api/tokens` - user login.
+- `/api/restaurants` - restaurant management.
+- `/api/restaurants/:id/products` - product management for a specific restaurant.
+- `/api/orders` - order management.
+- `/api/search` - restaurant and product search.
+  
 ## How to run the project:
 The project should be run from a Linux terminal using separate terminals for the recommendation server, the web server, and API testing.
 
@@ -152,6 +153,7 @@ curl -i -X POST http://localhost:8080/api/restaurants/1/products \
 curl -i http://localhost:8080/api/restaurants/1/products
 ```
 ### Get Product by ID
+This request also reports a product view to the recommendation server from Exercise 2.
 ```bash
 curl -i -H "userid: 1" \
 http://localhost:8080/api/restaurants/1/products/1
@@ -169,6 +171,7 @@ curl -i -X DELETE \
 http://localhost:8080/api/restaurants/1/products/1
 ```
 
+Requests that require a logged-in user should include the `userid` HTTP header.
 ## Orders API
 ### Create Order
 ```bash
@@ -207,9 +210,9 @@ curl -i -X DELETE http://localhost:8080/api/orders/1 \
 
 ## Screenshots
 
-The following screenshots demonstrate the server startup, user registration, user retrieval, login, and error handling.
+The following screenshots demonstrate server startup and example API requests and responses.
 ### Server Startup
-![Server Startup](images/server_startup.png.png)
+![Server Startup](images/server_startup.png)
 ### Create User and Get User
 ![Create User and Get User](images/1_create_user_and_get_user.png)
 ### Invalid User Registration
