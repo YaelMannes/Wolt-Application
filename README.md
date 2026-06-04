@@ -49,7 +49,14 @@ The system consists of:
 - A Node.js web server (Exercise 3)
 - A recommendation server from Exercise 2
 
-### Terminal 1: Recommendation Server- Run the recommendation server from Exercise 2:
+Run the commands in the following order:
+1. Start the recommendation server (Terminal 1)
+2. Start the web server (Terminal 2)
+3. Run API tests using curl commands (Terminal 3)
+
+### Terminal 1: Recommendation Server
+Run the recommendation server from Exercise 2.
+Build the image and start the server:
 ```bash
 docker build -f Dockerfile.ex2 -t project-ex2 .
 docker network create project-network || true
@@ -59,16 +66,16 @@ docker run -it --rm --name project-ex2-server -p 5050:5050 --network project-net
 The docker network create project-network || true command creates the shared Docker network.
 If the network already exists, Docker may print a message, but the project can continue running normally.
 
-### Terminal 2: Web Server- Run the web server:
+### Terminal 2: Web Server
+After the recommendation server is running, start the web server.
+Build the image and start the server:
 ```bash
 docker build -t project-web .
 docker run -it --rm --name project-web-server -p 8080:8080 --network project-network -e RECOMMENDATION_HOST=project-ex2-server -e RECOMMENDATION_PORT=5050 project-web
 ``` 
-If the server starts successfully, the following message should appear:
-Server is running on port 8080
 
 ### Terminal 3: API Testing
-Run curl commands to test the API endpoints.
+After both servers are running, use curl commands to test the API endpoints.
 
 Example:
 ```bash
@@ -77,7 +84,8 @@ curl -i -X POST http://localhost:8080/api/restaurants \
 -d '{"name":"pizza","cuisine":"italian","address":"main street 1","openingHours":"10:00-22:00"}'
 ```
 
-### To stop the servers- Open another Linux terminal and run:
+### To stop the servers
+Open another Linux terminal and run:
 ```bash
 docker stop project-ex2-server
 docker stop project-web-server
