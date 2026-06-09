@@ -1,0 +1,39 @@
+.app-button {
+  border: none;
+  border-radius: var(--border-radius-medium);
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.app-button.primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.app-button.primary:hover {
+  background-color: var(--color-primary-dark);
+  transform: translateY(-1px);
+}
+
+.app-button.secondary {
+  background-color: var(--color-surface-secondary);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+}
+
+.app-button.danger {
+  background-color: var(--color-error);
+  color: white;
+}
+
+.app-button.full-width {
+  width: 100%;
+}
+
+.app-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

@@ -1,0 +1,17 @@
+body.light {
+  --color-background: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-surface-secondary: #f1f3f5;
+  --color-text: #202124;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+}
+
+body.dark {
+  --color-background: #121417;
+  --color-surface: #1f2328;
+  --color-surface-secondary: #2a2f36;
+  --color-text: #f9fafb;
+  --color-text-muted: #c7cbd1;
+  --color-border: #333842;
+}

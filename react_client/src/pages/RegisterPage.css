@@ -1,0 +1,24 @@
+.register-image-preview {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto var(--spacing-md);
+  border: 3px solid var(--color-primary);
+}
+
+.register-upload-box {
+  border: 1px dashed var(--color-border);
+  border-radius: var(--border-radius-medium);
+  padding: var(--spacing-md);
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.register-upload-box:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}

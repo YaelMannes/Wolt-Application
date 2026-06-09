@@ -1,0 +1,36 @@
+.restaurant-header {
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  margin-bottom: var(--spacing-xl);
+}
+
+.restaurant-header-image {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+}
+
+.restaurant-header-content {
+  padding: var(--spacing-lg);
+}
+
+.restaurant-title {
+  font-size: 34px;
+  font-weight: 900;
+  margin: 0 0 var(--spacing-sm);
+}
+
+.restaurant-description {
+  color: var(--color-text-muted);
+  font-size: 16px;
+  margin-bottom: var(--spacing-md);
+}
+
+.restaurant-details-row {
+  display: flex;
+  gap: var(--spacing-lg);
+  color: var(--color-text-muted);
+  font-size: 14px;
+}

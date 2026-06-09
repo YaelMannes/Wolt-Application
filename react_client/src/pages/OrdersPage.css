@@ -1,0 +1,41 @@
+.order-card {
+  background-color: var(--color-surface);
+  border-radius: var(--border-radius-large);
+  box-shadow: var(--shadow-card);
+  padding: var(--spacing-lg);
+  margin-bottom: var(--spacing-md);
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  margin-bottom: var(--spacing-md);
+}
+
+.order-title {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.order-date {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+
+.order-items {
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--spacing-md);
+}
+
+.order-item-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--spacing-sm);
+}
+
+.order-total {
+  font-weight: 900;
+  margin-top: var(--spacing-md);
+  text-align: right;
+}

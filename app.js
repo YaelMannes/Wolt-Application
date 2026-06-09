@@ -1,5 +1,6 @@
 // Configures the Express application, middleware, routes, and error handling.
 const express = require('express');
+const cors = require('cors');
 
 const usersRoutes = require('./src/routes/users');
 const tokensRoutes = require('./src/routes/tokens');
@@ -9,7 +10,7 @@ const ordersRoutes = require('./src/routes/orders');
 const searchRoutes = require('./src/routes/search');
 
 const app = express();
-
+app.use(cors());
 app.use(express.json());
 
 app.use((req, res, next) => {
