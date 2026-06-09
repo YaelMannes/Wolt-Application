@@ -8,7 +8,7 @@ function Navbar({ user, on_logout, on_toggle_theme }) {
     return (
         <nav className="navbar">
             <Link to="/" className="navbar-logo">
-                WoltApp
+                Wolt
             </Link>
 
             <div className="navbar-links">
