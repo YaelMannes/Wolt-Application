@@ -4,6 +4,7 @@
 #include <vector>
 #include <map>
 #include <set>
+#include <string>
 
 using namespace std;
 
@@ -17,10 +18,10 @@ public:
      * @param user_products A map representing the products that they watched of all users.
      * @return A vector of recommended productIds, sorted by total relevance.
      */
-    virtual vector<int> recommend(
-        int user_id,
-        int product_id,
-        const map<int, set<int>>& user_products
+    virtual vector<string> recommend(
+        const string& user_id,
+        const string& product_id,
+        const map<string, set<string>>& user_products
     ) = 0;
 };
 

@@ -19,12 +19,12 @@ public:
     /** Loads userProduct data from a file.
     * @return A map that the key is userId and the value is a set of productIds.
     */
-    map<int, set<int>> load_data() override;
+    map<string, set<string>> load_data() override;
 
      /** Save userProduct data to a file.
      * @param user_products The map of users to be persisted.
      */ 
-    void save_data(const map<int, set<int>>& user_products) override;
+    void save_data(const map<string, set<string>>& user_products) override;
 };
 
 #endif

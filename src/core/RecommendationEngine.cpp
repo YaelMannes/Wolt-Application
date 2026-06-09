@@ -7,14 +7,14 @@
 using namespace std;
 
 // Calculates recommendations products using the similarity algorithm.
-vector<int> RecommendationEngine::recommend(int user_id, int product_id,
-    const map<int, set<int>>& user_products) {
+vector<string> RecommendationEngine::recommend(const string& user_id, const string& product_id,
+    const map<string, set<string>>& user_products) {
 
     // Get similar scores for all users
-    map<int, int> all_scores = calculateSimilarityScores(user_id, user_products);
+    map<string, int> all_scores = calculateSimilarityScores(user_id, user_products);
 
     // Find only users who watched the specific product_id
-    map<int, int> similar_user;
+    map<string, int> similar_user;
     for (const auto& [other_id, score] : all_scores) {
         auto user_iterator = user_products.find(other_id);
         if (user_iterator != user_products.end()) {
@@ -25,7 +25,7 @@ vector<int> RecommendationEngine::recommend(int user_id, int product_id,
     }
 
     // Calculate total relevance
-    map<int, int> total_relevance = calculateTotalRelevance(user_id, product_id, similar_user, user_products);
+    map<string, int> total_relevance = calculateTotalRelevance(user_id, product_id, similar_user, user_products);
 
     // Return top 10 recommendations
     return getTopRecommendations(total_relevance, 10);
@@ -33,11 +33,11 @@ vector<int> RecommendationEngine::recommend(int user_id, int product_id,
 
 
 // Calculates similarity scores based on common products.
-map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id, 
-    const map<int,set<int>>& user_products) {
+map<string, int> RecommendationEngine::calculateSimilarityScores(const string& target_id, 
+    const map<string,set<string>>& user_products) {
 
     // Create a data structure scores.
-    map<int, int> scores;
+    map<string, int> scores;
   
     // Check if the target user exists in the data
     if (user_products.find(target_id) == user_products.end()) 
@@ -54,7 +54,7 @@ map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id,
 
         // Count products that appear in both users sets
         int common_count = 0;
-        for (int product : products) {
+        for (const string& product : products) {
             if (target_set.count(product)) {
                 common_count++;
             }
@@ -70,13 +70,13 @@ map<int, int> RecommendationEngine::calculateSimilarityScores(int target_id,
 }
 
 // Calculate total relevance of each product.
-map<int, int> RecommendationEngine::calculateTotalRelevance(int target_user_id, 
-    int target_product_id, 
-    const map<int, int>& similar_scores, 
-    const map<int, set<int>>& user_products) {
+map<string, int> RecommendationEngine::calculateTotalRelevance(const string& target_user_id, 
+    const string& target_product_id, 
+    const map<string, int>& similar_scores, 
+    const map<string, set<string>>& user_products) {
 
     // Initialize a map total relevance
-    map<int, int> total_relevance;
+    map<string, int> total_relevance;
 
     // Find the product watched of target user 
     auto target_product = user_products.find(target_user_id);
@@ -98,7 +98,7 @@ map<int, int> RecommendationEngine::calculateTotalRelevance(int target_user_id,
         }
 
         // Calculate for each product his total relevance
-        for (int product_id : user_iterator->second) {
+        for (const string& product_id : user_iterator->second) {
             if (product_id != target_product_id && target_products_watched.find(product_id) == target_products_watched.end()) {
                 total_relevance[product_id] += product_weight;
             }
@@ -109,15 +109,15 @@ map<int, int> RecommendationEngine::calculateTotalRelevance(int target_user_id,
 }
 
 // Get the top N recommendations.
-vector<int> RecommendationEngine::getTopRecommendations(const map<int, int>& total_relevance, int top_n) {
+vector<string> RecommendationEngine::getTopRecommendations(const map<string, int>& total_relevance, int top_n) {
 
     // Convert to vector to enable sorting by value
-    vector<pair<int, int>> sorted_product(total_relevance.begin(), total_relevance.end());
+    vector<pair<string, int>> sorted_product(total_relevance.begin(), total_relevance.end());
 
     // Sort products by theit total relevance.
     sort(sorted_product.begin(), sorted_product.end(), compareProducts);
 
-    vector<int> top_recommendations;
+    vector<string> top_recommendations;
 
     // Extract only the top N products
     for (int i = 0; i < sorted_product.size() && i < top_n; i++) {
@@ -128,7 +128,7 @@ vector<int> RecommendationEngine::getTopRecommendations(const map<int, int>& tot
 }
 
 // Helper for top recommendations sorting. Score DESC then Id ASC
-bool RecommendationEngine::compareProducts(const pair<int, int>& a, const pair<int, int>& b) {
+bool RecommendationEngine::compareProducts(const pair<string, int>& a, const pair<string, int>& b) {
     // Primary sort by score descending
     if (a.second != b.second) {
         return a.second > b.second;

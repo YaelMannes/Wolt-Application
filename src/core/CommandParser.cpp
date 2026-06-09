@@ -88,21 +88,15 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
             return make_unique<BadRequestCommand>(output_writer);
         }
 
-        try {
-            int user_id = stoi(parts[2]);
-            set<int> product_ids;
+        const string user_id = parts[2];
+        set<string> product_ids;
 
-            // Convert all remaining arguments to productIds
-            for (size_t i = 3; i < parts.size(); i++) {
-                product_ids.insert(stoi(parts[i]));
-            }
+        // Convert all remaining arguments to productIds
+        for (size_t i = 3; i < parts.size(); i++) {
+            product_ids.insert(parts[i]);
+        }
 
         return make_unique<PostCommand>(repository, user_id, product_ids, storage, output_writer);
-        } catch(...) {
-
-            // If did not get an int
-            return make_unique<BadRequestCommand>(output_writer);
-        }
     }
 
     // Handle "PATCH" command
@@ -113,21 +107,15 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
             return make_unique<BadRequestCommand>(output_writer);
         }
 
-        try {
-            int user_id = stoi(parts[2]);
-            set<int> product_ids;
+        const string user_id = parts[2];
+        set<string> product_ids;
 
-            // Convert all remaining arguments to productIds
-            for (size_t i = 3; i < parts.size(); i++) {
-                product_ids.insert(stoi(parts[i]));
-            }
-
-            return make_unique<PatchCommand>(repository, user_id, product_ids, storage, output_writer);
-        } catch(...) {
-
-            // If did not get an int
-            return make_unique<BadRequestCommand>(output_writer);
+        // Convert all remaining arguments to productIds
+        for (size_t i = 3; i < parts.size(); i++) {
+            product_ids.insert(parts[i]);
         }
+
+        return make_unique<PatchCommand>(repository, user_id, product_ids, storage, output_writer);
     }
 
     // Handle "GET" command
@@ -138,23 +126,17 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
             return make_unique<BadRequestCommand>(output_writer);
         }
 
-        try {
-            int user_id = stoi(parts[2]);
-            int product_id = stoi(parts[3]);
+        const string user_id = parts[2];
+        const string product_id = parts[3];
 
-            return make_unique<GetCommand>(
-                repository,
-                recommender,
-                output_writer,
-                storage,
-                user_id,
-                product_id
-            );
-        } catch(...) {
-
-            // If did not get an int
-            return make_unique<BadRequestCommand>(output_writer);
-        }
+        return make_unique<GetCommand>(
+            repository,
+            recommender,
+            output_writer,
+            storage,
+            user_id,
+            product_id
+        );
         
     }
 
@@ -166,28 +148,20 @@ unique_ptr<ICommand> CommandParser::parse(const string& input) {
             return make_unique<BadRequestCommand>(output_writer);
         }
 
-        try {
-            int user_id = stoi(parts[2]);
-            int current_product;
-            set<int> product_ids;
+        const string user_id = parts[2];
+        set<string> product_ids;
 
-            // Convert all remaining arguments to productIds
-            for (size_t i = 3; i < parts.size(); i++) {
-                current_product = stoi(parts[i]);
-                auto product_exist = product_ids.insert(current_product);
+        // Convert all remaining arguments to productIds
+        for (size_t i = 3; i < parts.size(); i++) {
+            auto product_exist = product_ids.insert(parts[i]);
 
-                // Check if product already exist in productIds
-                if (!product_exist.second) {
-                    return make_unique<BadRequestCommand>(output_writer);;
-                }
+            // Check if product already exist in productIds
+            if (!product_exist.second) {
+                return make_unique<BadRequestCommand>(output_writer);;
             }
-
-            return make_unique<DeleteCommand>(repository, output_writer, storage, user_id, product_ids);
-        } catch(...) {
- 
-            // If did not get an int
-            return make_unique<BadRequestCommand>(output_writer);
         }
+
+        return make_unique<DeleteCommand>(repository, output_writer, storage, user_id, product_ids);
     }
 
     // Unknown command - invalid

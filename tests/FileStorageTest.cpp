@@ -20,18 +20,18 @@ TEST(FileStorageTest, SaveAndLoad) {
     FileStorage storage(test_path);
 
     // Initialize data
-    map<int, set<int>> data = {{1, {101, 102}}, {2, {103}}};
+    map<string, set<string>> data = {{"u1", {"p101", "p102"}}, {"u2", {"p103"}}};
 
     // Save data in storage
     storage.save_data(data);
 
     // Load data from storage
-    map<int, set<int>> loadedData = storage.load_data();
+    map<string, set<string>> loadedData = storage.load_data();
 
     // Verify data
     EXPECT_EQ(loadedData.size(), 2);
-    EXPECT_EQ(loadedData[1], data[1]);
-    EXPECT_EQ(loadedData[2], data[2]);
+    EXPECT_EQ(loadedData["u1"], data["u1"]);
+    EXPECT_EQ(loadedData["u2"], data["u2"]);
 }
 
 // 2. Verify that data exist when new storage object is created.
@@ -42,7 +42,7 @@ TEST(FileStorageTest, DataExistAfterRestart) {
     FileStorage storage(test_path);
 
     // Initialize data
-    map<int, set<int>> data = {{1, {101, 102}}};
+    map<string, set<string>> data = {{"u1", {"p101", "p102"}}};
 
     // Save data
     FileStorage storage1(test_path);
@@ -53,6 +53,6 @@ TEST(FileStorageTest, DataExistAfterRestart) {
     auto loadedData = storage2.load_data();
     
     // Verify data
-    EXPECT_EQ(loadedData[1].count(101), 1);
-    EXPECT_EQ(loadedData[1].size(), 2);
+    EXPECT_EQ(loadedData["u1"].count("p101"), 1);
+    EXPECT_EQ(loadedData["u1"].size(), 2);
 }

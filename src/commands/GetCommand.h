@@ -1,6 +1,7 @@
 #ifndef GET_COMMAND_H
 #define GET_COMMAND_H
 
+#include <string>
 #include "../interfaces/ICommand.h"
 #include "../interfaces/IRecommender.h"
 #include "../interfaces/IOutputWriter.h"
@@ -21,8 +22,8 @@ private:
     IRecommender& recommender;
     IOutputWriter& output_writer;
     IStorage& storage;
-    int user_id;
-    int product_id;
+    string user_id;
+    string product_id;
 
 public:
     /**
@@ -40,8 +41,8 @@ public:
         IRecommender& recommender,
         IOutputWriter& output_writer,
         IStorage& storage,
-        int user_id,
-        int product_id
+        const string& user_id,
+        const string& product_id
     );
 
     /**

@@ -5,8 +5,8 @@ using namespace std;
 // Store inputs
 PatchCommand::PatchCommand(
     IProductRepository& repository,
-    int user_id,
-    const set<int>& product_ids,
+    const string& user_id,
+    const set<string>& product_ids,
     IStorage& storage,
     IOutputWriter& output_writer
 ) : repository(repository),

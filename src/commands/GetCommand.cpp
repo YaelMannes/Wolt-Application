@@ -6,8 +6,8 @@ GetCommand::GetCommand(
     IRecommender& recommender,
     IOutputWriter& output_writer,
     IStorage& storage,
-    int user_id,
-    int product_id
+    const string& user_id,
+    const string& product_id
 ) : repository(repository),
     recommender(recommender),
     output_writer(output_writer),
@@ -32,11 +32,11 @@ void GetCommand::execute() {
     } */ 
 
     // Update data and saving to the storage
-    set<int> product_set = {product_id};
+    set<string> product_set = {product_id};
     repository.add_products(user_id, product_set);
 
     // Call the recommender to get a list of recommended products
-    vector<int> recommendations = recommender.recommend(
+    vector<string> recommendations = recommender.recommend(
         user_id,
         product_id,
         user_products
@@ -46,8 +46,8 @@ void GetCommand::execute() {
     string line;
 
     // Append each product to the line with a space separator
-    for (int product : recommendations) {
-        line += to_string(product) + " ";
+    for (const string& product : recommendations) {
+        line += product + " ";
     }
 
     // Remove the trailing space if the line is not empty

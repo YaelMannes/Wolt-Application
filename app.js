@@ -14,12 +14,10 @@ app.use(express.json());
 
 app.use((req, res, next) => {
     const userId = req.headers['userid'];
-    
-    if (userId) {
-        req.user = { id: parseInt(userId) };
-    } 
 
-    else {
+    if (typeof userId === 'string' && userId.trim()) {
+        req.user = { id: userId.trim() };
+    } else {
         req.user = null;
     }
 
