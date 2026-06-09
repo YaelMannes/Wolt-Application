@@ -30,7 +30,7 @@ function LoginPage() {
     return (
         <div className="centered-page">
             <form className="form-container" onSubmit={handle_login}>
-                <div className="auth-logo">WoltApp</div>
+                <div className="auth-logo">Wolt</div>
                 <h1 className="auth-title">Log in</h1>
                 <p className="auth-subtitle">Welcome back</p>
 
