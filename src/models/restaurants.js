@@ -1,17 +1,17 @@
+const { randomUUID } = require('crypto');
 const IRestaurantModel = require('../interfaces/IRestaurantModel');
 
 class RestaurantModel extends IRestaurantModel {
     constructor() {
         super();
         this.restaurants = [];
-        this.idCounter = 0;
     }
 
     // Returns the entire list of restaurants
     getAllRestaurants = () => this.restaurants
 
     // Find a restaurant by unique Id
-    getRestaurantById = (id) => this.restaurants.find(r => r.id === parseInt(id))
+    getRestaurantById = (id) => this.restaurants.find(r => r.id === String(id))
 
     // Search restaurants by query inside searchable restaurant fields
     searchRestaurants(query) {
@@ -38,7 +38,7 @@ class RestaurantModel extends IRestaurantModel {
     // Creates a new restaurant and add to the restaurant's list
     createRestaurant({ name, cuisine, address, openingHours }) {
         const newRestaurant = { 
-            id: ++this.idCounter, 
+            id: randomUUID(), 
             name, 
             cuisine, 
             address, 
@@ -53,7 +53,7 @@ class RestaurantModel extends IRestaurantModel {
 
     // Update existing restaurant details
     updateRestaurant(id, { name, cuisine, address, openingHours }) {
-        const restaurant = this.restaurants.find(r => r.id === parseInt(id));
+        const restaurant = this.restaurants.find(r => r.id === String(id));
         
 		// Check if the restaurant exist
 		if (restaurant) {
@@ -70,7 +70,7 @@ class RestaurantModel extends IRestaurantModel {
 
     // Remove restaurant from the list by Id
     deleteRestaurant = (id) => {
-        const index = this.restaurants.findIndex(r => r.id === parseInt(id));
+        const index = this.restaurants.findIndex(r => r.id === String(id));
     
         // Check if the restaurant exist
         if (index !== -1) {

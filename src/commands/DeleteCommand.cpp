@@ -7,8 +7,8 @@ DeleteCommand::DeleteCommand(
     ProductRepository& repository,
     IOutputWriter& output_writer,
     IStorage& storage,
-    int user_id,
-    const set<int>& product_ids
+    const string& user_id,
+    const set<string>& product_ids
 ) : repository(repository),
     output_writer(output_writer),
     storage(storage),   
@@ -32,7 +32,7 @@ void DeleteCommand::execute() {
     auto user_iterator = user_products.find(user_id);
 
     // Check if the given products belong to the given user
-    for (int product : product_ids) {
+    for (const string& product : product_ids) {
         if (user_iterator == user_products.end() || 
             user_iterator->second.find(product) == user_iterator->second.end()) {
 

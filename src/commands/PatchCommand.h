@@ -1,6 +1,7 @@
 #ifndef PATCH_COMMAND_H
 #define PATCH_COMMAND_H
 
+#include <string>
 #include <set>
 #include "../interfaces/ICommand.h"
 #include "../interfaces/IProductRepository.h"
@@ -18,8 +19,8 @@ using namespace std;
 class PatchCommand : public ICommand {
 private:
     IProductRepository& repository;
-    int user_id;
-    set<int> product_ids;
+    string user_id;
+    set<string> product_ids;
     IStorage& storage;
     IOutputWriter& output_writer;
 
@@ -35,8 +36,8 @@ public:
      */
     PatchCommand(
         IProductRepository& repository,
-        int user_id,
-        const set<int>& product_ids, 
+        const string& user_id,
+        const set<string>& product_ids, 
         IStorage& storage,
         IOutputWriter& output_writer
     );

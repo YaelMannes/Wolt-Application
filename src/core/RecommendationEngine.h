@@ -14,10 +14,10 @@ public:
      * @param user_products A map representing the products that they watched of all users.
      * @return A vector of recommended productIds, sorted by total relevance.
      */
-    vector<int> recommend(
-        int user_id,
-        int product_id,
-        const map<int, set<int>>& user_products
+    vector<string> recommend(
+        const string& user_id,
+        const string& product_id,
+        const map<string, set<string>>& user_products
     ) override;
   
 
@@ -26,9 +26,9 @@ public:
      * @param user_products Map of users and their purchased product sets.
      * @return Map of user Ids to their common product counts.
      */
-    map<int, int> calculateSimilarityScores(
-        int target_id, 
-        const map<int, set<int>>& user_products
+    map<string, int> calculateSimilarityScores(
+        const string& target_id, 
+        const map<string, set<string>>& user_products
     );
 
 
@@ -39,11 +39,11 @@ public:
      * @param user_products Map of users and their product watched.
      * @return Map of user and their calculated relevance scores.
      */
-    map<int, int> calculateTotalRelevance(
-        int target_user_id, 
-        int target_product_id,
-        const map<int, int>& similar_scores, 
-        const map<int, set<int>>& user_products
+    map<string, int> calculateTotalRelevance(
+        const string& target_user_id, 
+        const string& target_product_id,
+        const map<string, int>& similar_scores, 
+        const map<string, set<string>>& user_products
     );
 
 
@@ -52,8 +52,8 @@ public:
      * @param top_n Number of recommendations to return, default by 10.
      * @return Vector of the most recommended products.
      */
-    std::vector<int> getTopRecommendations(
-        const std::map<int, int>& total_relevance,
+    std::vector<string> getTopRecommendations(
+        const std::map<string, int>& total_relevance,
         int top_n = 10
     );
 
@@ -65,8 +65,8 @@ public:
     * @return TRUE if 'a' should come before 'b'.
     */
     static bool compareProducts(
-        const std::pair<int, int>& a,
-        const std::pair<int, int>& b
+        const std::pair<string, int>& a,
+        const std::pair<string, int>& b
     );
 };
 

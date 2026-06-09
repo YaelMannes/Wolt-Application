@@ -1,21 +1,21 @@
+const { randomUUID } = require('crypto');
 const IOrderModel = require('../interfaces/IOrderModel');
 
 class OrderModel extends IOrderModel {
 
-    // Initializes an empty orders array and an incremental ID counter.
+    // Initializes an empty orders array.
     constructor() {
         super();
         this.orders = [];
-        this.idCounter = 0;
     }
 
     // Creates a new order with a unique ID and current timestamp.
     createOrder(order) {
         const newOrder = {
-            id: ++this.idCounter,
+            id: randomUUID(),
             ...order,
-            userId: parseInt(order.userId),
-            restaurantId: parseInt(order.restaurantId),
+            userId: String(order.userId),
+            restaurantId: String(order.restaurantId),
             createdAt: new Date().toISOString()
         };
         // Persist to the in memory array
@@ -25,12 +25,12 @@ class OrderModel extends IOrderModel {
 
     // Finds a single order by its unique ID.
     getOrderById(id) {
-        return this.orders.find(order => order.id === parseInt(id));
+        return this.orders.find(order => order.id === String(id));
     }
 
     // Retrieves all orders associated with a specific user.
     getOrderByUserId(userId) {
-        return this.orders.filter(order => order.userId === parseInt(userId));
+        return this.orders.filter(order => order.userId === String(userId));
     }
 
     // Updates field details of an existing order if found.
@@ -51,7 +51,7 @@ class OrderModel extends IOrderModel {
 
     // Removes an order from the repository by its ID.
     deleteOrder(id) {
-        const index = this.orders.findIndex(order => order.id === parseInt(id));
+        const index = this.orders.findIndex(order => order.id === String(id));
         if (index === -1) {
             return false;
         }

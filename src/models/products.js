@@ -1,15 +1,16 @@
+const { randomUUID } = require('crypto');
 const IProductModel = require('../interfaces/IProductModel');
 
 class ProductModel extends IProductModel {
     constructor() {
         super();
         this.products = [];
-        this.idCounter = 0;
     }
 
     // Returns the entire list of products that belong to restaurant Id
     getAllProductsByRestaurantId(restaurantId) {
-        return this.products.filter(p => p.restaurantId === parseInt(restaurantId));
+        const normalizedRestaurantId = String(restaurantId);
+        return this.products.filter(p => p.restaurantId === normalizedRestaurantId);
     }
 
     // Returns the entire list of products in memory
@@ -35,14 +36,16 @@ class ProductModel extends IProductModel {
 
     // Find a product by unique Id that belong to restaurntId
     getProductById(restaurantId, productId) {
-        return this.products.find(p => p.restaurantId === parseInt(restaurantId) && p.id === parseInt(productId));
+        const normalizedRestaurantId = String(restaurantId);
+        const normalizedProductId = String(productId);
+        return this.products.find(p => p.restaurantId === normalizedRestaurantId && p.id === normalizedProductId);
     }
 
     // Creates a new product and add to the product's list by restaurant Id
     createProduct(restaurantId, { name, description, price, calories, ingredients }) {
         const newProduct = {
-            id: ++this.idCounter,
-            restaurantId: parseInt(restaurantId),
+            id: randomUUID(),
+            restaurantId: String(restaurantId),
             name,
             description,
             price,
@@ -57,7 +60,9 @@ class ProductModel extends IProductModel {
 
     // Update existing restaurant details
     updateProduct(restaurantId, productId, { name, description, price, calories, ingredients }) {
-        const index = this.products.findIndex(p => p.restaurantId === parseInt(restaurantId) && p.id === parseInt(productId));
+        const normalizedRestaurantId = String(restaurantId);
+        const normalizedProductId = String(productId);
+        const index = this.products.findIndex(p => p.restaurantId === normalizedRestaurantId && p.id === normalizedProductId);
         
         // Check if the product exists
         if (index === -1) 
@@ -77,7 +82,9 @@ class ProductModel extends IProductModel {
 
     // Remove product from the list by Id
     deleteProduct(restaurantId, productId) {
-        const index = this.products.findIndex(p => p.restaurantId === parseInt(restaurantId) && p.id === parseInt(productId));
+        const normalizedRestaurantId = String(restaurantId);
+        const normalizedProductId = String(productId);
+        const index = this.products.findIndex(p => p.restaurantId === normalizedRestaurantId && p.id === normalizedProductId);
         
         // Check if the product exists
         if (index === -1) 

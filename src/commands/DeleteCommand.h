@@ -1,6 +1,7 @@
 #ifndef DELETE_COMMAND_H
 #define DELETE_COMMAND_H
 
+#include <string>
 #include "../interfaces/ICommand.h"
 #include "../interfaces/IOutputWriter.h"
 #include "../core/ProductRepository.h"
@@ -20,8 +21,8 @@ private:
     ProductRepository& repository;
     IOutputWriter& output_writer;
     IStorage& storage;
-    int user_id;
-    set<int> product_ids;
+    string user_id;
+    set<string> product_ids;
 
 public:
 
@@ -38,8 +39,8 @@ public:
         ProductRepository& repository,
         IOutputWriter& output_writer,
         IStorage& storage,
-        int user_id,
-        const set<int>& product_ids
+        const string& user_id,
+        const set<string>& product_ids
     );
 
     /** 

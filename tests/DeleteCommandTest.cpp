@@ -17,11 +17,11 @@ public:
     bool save_called = false;
     virtual ~DeleteFakeStorage() = default;
 
-    void save_data(const map<int, set<int>>& data) override {
+    void save_data(const map<string, set<string>>& data) override {
         save_called = true;
     }
     
-    map<int, set<int>> load_data() override { 
+    map<string, set<string>> load_data() override { 
         return {}; 
     }
 };
@@ -31,29 +31,29 @@ class DeleteFakeRepo : public ProductRepository {
 public:
     bool user_exist = true;
     bool delete_called = false;
-    int deleted_user_id = -1;
-    set<int> deleted_product_ids;
-    map<int, set<int>> data;
+    string deleted_user_id;
+    set<string> deleted_product_ids;
+    map<string, set<string>> data;
 
     explicit DeleteFakeRepo(IStorage& storage) : ProductRepository(storage) {}
 
     virtual ~DeleteFakeRepo() = default;
 
-    bool user_exists(int user_id) const override { 
+    bool user_exists(const string& user_id) const override { 
         return user_exist; 
     }
 
-    const map<int, set<int>>& get_all_data() const override { 
+    const map<string, set<string>>& get_all_data() const override { 
         return data; 
     }
 
-    void delete_products(int user_id, const set<int>& product_ids) override {
+    void delete_products(const string& user_id, const set<string>& product_ids) override {
         delete_called = true;
         deleted_user_id = user_id;
         deleted_product_ids = product_ids;
         
         // Delete from data
-        for (int product_id : product_ids) {
+        for (const string& product_id : product_ids) {
             data[user_id].erase(product_id);
         }
     }
@@ -78,11 +78,11 @@ TEST(DeleteCommandTest, ValidDeleteRemovesProducts204) {
     DeleteFakeRepo repo(storage);
     DeleteFakeWriter writer;
 
-    int target_user = 1;
-    set<int> products_to_delete = {101, 102};
+    string target_user = "u1";
+    set<string> products_to_delete = {"p101", "p102"};
 
     repo.user_exist = true;
-    repo.data[target_user] = {101, 102, 103}; 
+    repo.data[target_user] = {"p101", "p102", "p103"}; 
 
     // Execute command
     DeleteCommand command(repo, writer, storage, target_user, products_to_delete);
@@ -108,7 +108,7 @@ TEST(DeleteCommandTest, UserNotFound404) {
     repo.user_exist = false;
 
     // Execute command
-    DeleteCommand command(repo, writer, storage, 1, {101});
+    DeleteCommand command(repo, writer, storage, "u1", {"p101"});
     command.execute();
 
     // Verify outcomes
@@ -126,13 +126,13 @@ TEST(DeleteCommandTest, ProductNotBelongToUser404) {
     DeleteFakeRepo repo(storage);
     DeleteFakeWriter writer;
 
-    int target_user = 1;
+    string target_user = "u1";
     repo.user_exist = true;
     
-    repo.data[target_user] = {101}; 
+    repo.data[target_user] = {"p101"}; 
 
     // Execute command
-    DeleteCommand command(repo, writer, storage, target_user, {101, 102});
+    DeleteCommand command(repo, writer, storage, target_user, {"p101", "p102"});
     command.execute();
 
     // Verify outcomes

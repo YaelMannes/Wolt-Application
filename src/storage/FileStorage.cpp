@@ -9,13 +9,13 @@ using namespace std;
 FileStorage::FileStorage(const string& path) : file_path(path) { }
 
 // Loads userProduct data from a file.
-map<int, set<int>> FileStorage::load_data() {
-    map<int, set<int>> data;
+map<string, set<string>> FileStorage::load_data() {
+    map<string, set<string>> data;
 
     // Open input stream for reading
     ifstream file(file_path);
 
-    // Check if file exist
+    // Check if file exists
     if (!file.is_open()) {
         return data;
     }
@@ -23,17 +23,18 @@ map<int, set<int>> FileStorage::load_data() {
     string line;
 
     // Read file line by line
-    while(getline(file, line)) {
+    while (getline(file, line)) {
         if (line.empty()) {
             continue;
         }
 
-        int user_id, product_id;
+        string user_id;
+        string product_id;
         stringstream stringStream(line);
 
-        // Extract userId and all his productIds
+        // Extract userId and all its productIds
         if (stringStream >> user_id) {
-            while(stringStream >> product_id) {
+            while (stringStream >> product_id) {
                 data[user_id].insert(product_id);
             }
         }
@@ -44,22 +45,22 @@ map<int, set<int>> FileStorage::load_data() {
 }
 
 // Save userProduct data to a file.
-void FileStorage::save_data(const map<int, set<int>>& user_products) {
+void FileStorage::save_data(const map<string, set<string>>& user_products) {
 
-    // Open ouyput stream for writing
+    // Open output stream for writing
     ofstream file(file_path);
 
-    // Check if file exist
+    // Check if file exists
     if (!file.is_open()) {
         return;
     }
 
-    // Write to the file each userId and his productIds
+    // Write to the file each userId and its productIds
     for (const auto& [user_id, products] : user_products) {
         file << user_id;
 
         // Write the products that belong to userId
-        for (int product_id : products) {
+        for (const string& product_id : products) {
             file << " " << product_id;
         }
 

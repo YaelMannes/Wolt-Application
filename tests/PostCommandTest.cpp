@@ -12,27 +12,27 @@ class PostFakeRepo : public IProductRepository {
 public:
     bool add_called = false;
     bool user_exist = false;
-    map<int, set<int>> data;
+    map<string, set<string>> data;
     virtual ~PostFakeRepo() = default;
 
-    void add_products(int user_id, const set<int>& product_ids) override {
+    void add_products(const string& user_id, const set<string>& product_ids) override {
         add_called = true;
         data[user_id] = product_ids;
     }
 
-    bool user_exists(int user_id) const override { 
+    bool user_exists(const string& user_id) const override { 
         return user_exist; 
     }
 
-    const map<int, set<int>>& get_all_data() const override {
+    const map<string, set<string>>& get_all_data() const override {
         return data;
     }
 
-    bool product_watched_by_user(int, int) const override {
+    bool product_watched_by_user(const string&, const string&) const override {
         return false;
     }
 
-    void delete_products(int, const set<int>&) override {}
+    void delete_products(const string&, const set<string>&) override {}
 
 };
 
@@ -42,11 +42,11 @@ public:
     bool save_called = false;
     virtual ~PostFakeStorage() = default;
 
-    void save_data(const map<int, set<int>>&) override { 
+    void save_data(const map<string, set<string>>&) override { 
         save_called = true;
     }
 
-    map<int, set<int>> load_data() override { 
+    map<string, set<string>> load_data() override { 
         return {}; 
     }
 };
@@ -71,10 +71,10 @@ TEST(PostCommandTest, ValidCreationTest) {
     PostFakeWriter writer;
 
     repo.user_exist = false;
-    set<int> products = {101, 102};
+    set<string> products = {"p101", "p102"};
 
     // Execute command
-    PostCommand command(repo, 1, products, storage, writer);
+    PostCommand command(repo, "u1", products, storage, writer);
     command.execute();
 
     // Verify outcomes
@@ -94,7 +94,7 @@ TEST(PostCommandTest, UserExistTest) {
     repo.user_exist = true;
 
     // Execute command
-    PostCommand command(repo, 1, {101}, storage, writer);
+    PostCommand command(repo, "u1", {"p101"}, storage, writer);
     command.execute();
 
     // Verify outcomes

@@ -1,3 +1,4 @@
+const { randomUUID } = require('crypto');
 const IUserModel = require('../interfaces/IUserModel');
 
 class UserModel extends IUserModel {
@@ -6,14 +7,13 @@ class UserModel extends IUserModel {
     constructor() {
         super();
         this.users = [];
-        this.idCounter = 0;
     }
 
     // Registers and saves a new user record.
     createUser(user) {
         // Construct the final user object, enforcing required fields and handling optional fields
         const newUser = {
-            id: ++this.idCounter,
+            id: randomUUID(),
             username: user.username,
             password: user.password,
             name: user.name || null,
@@ -26,9 +26,9 @@ class UserModel extends IUserModel {
         return newUser;
     }
 
-    // Finds a single user by their unique sequential ID.
+    // Finds a single user by their unique ID.
     getUserById(id) {
-        return this.users.find(user => user.id === parseInt(id));
+        return this.users.find(user => user.id === String(id));
     }
 
     // Finds a single user by their unique username (useful for authentication/login).
