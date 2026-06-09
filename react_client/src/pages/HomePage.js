@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import Navbar from "../components/common/Navbar";
 import SearchBar from "../components/common/SearchBar";
 import RestaurantList from "../components/restaurants/RestaurantList";
 import { get_restaurants } from "../services/restaurants_service";
@@ -44,6 +45,16 @@ function HomePage() {
     }
 
     return (
+    <>
+    <Navbar
+        user={localStorage.getItem("token") ? { display_name: "User" } : null}
+        on_logout={() => {
+            localStorage.removeItem("token");
+            window.location.href = "/login";
+        }}
+        on_toggle_theme={() => {}}
+    />
+
         <main className="page">
             <section className="home-hero">
                 <h1 className="home-hero-title">Food delivered near you</h1>
@@ -61,6 +72,7 @@ function HomePage() {
             <h2 className="section-title">Popular restaurants</h2>
             <RestaurantList restaurants={restaurants} />
         </main>
+    </>
     );
 }
 
