@@ -16,11 +16,11 @@ using namespace std;
 // Fake storage - avoids using real files in parser tests
 class FakeStorage : public IStorage {
 public:
-    map<int, set<int>> load_data() override {
+    map<string, set<string>> load_data() override {
         return {};
     }
 
-    void save_data(const map<int, set<int>>& user_products) override {
+    void save_data(const map<string, set<string>>& user_products) override {
         // Do nothing
     }
 };
@@ -40,10 +40,10 @@ public:
 // Fake recommender - minimal implementation just to satisfy interface
 class FakeRecommender : public IRecommender {
 public:
-    vector<int> recommend(
-        int user_id,
-        int product_id,
-        const map<int, set<int>>& user_products
+    vector<string> recommend(
+        const string& user_id,
+        const string& product_id,
+        const map<string, set<string>>& user_products
     ) override {
         return {};
     }

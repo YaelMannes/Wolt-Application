@@ -23,12 +23,12 @@ class FakeStorage : public IStorage {
 public:
     bool load_called = false;
 
-    map<int, set<int>> load_data() override {
+    map<string, set<string>> load_data() override {
         load_called = true;
         return {};
     }
 
-    void save_data(const map<int, set<int>>& user_products) override {
+    void save_data(const map<string, set<string>>& user_products) override {
         // Do nothing
     }
 };

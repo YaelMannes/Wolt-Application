@@ -23,13 +23,11 @@ const reportToRecommendationServer = (message) => {
 
 // Validates whether the provided user ID corresponds to an existing authenticated user.
 const validateAuthenticatedUser = (userId) => {
-    const numericUserId = parseInt(userId);
-    // Return 400 if the ID format is not a valid number
-    if (Number.isNaN(numericUserId)) {
+    if (typeof userId !== 'string' || !userId.trim()) {
         return { success: false, status: 400, error: 'Bad Request' };
     }
-    // Verify user presence in the data repository
-    const user = usersModel.getUserById(numericUserId);
+
+    const user = usersModel.getUserById(userId);
     if (!user) {
         return { success: false, status: 404, error: 'User not found' };
     }
@@ -53,7 +51,8 @@ const validateOrderProducts = (restaurantId, products) => {
         }
 
         // Verify the product exists under the specified restaurant scope
-        const product = productsModel.getProductById(restaurantId, productEntry.productId);
+        const productId = String(productEntry.productId);
+        const product = productsModel.getProductById(restaurantId, productId);
         if (!product) {
             return { success: false, status: 404, error: `Product not found` };
         }
