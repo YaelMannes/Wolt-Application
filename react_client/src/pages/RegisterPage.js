@@ -52,7 +52,7 @@ function RegisterPage() {
     return (
         <div className="centered-page">
             <form className="form-container" onSubmit={handle_register}>
-                <div className="auth-logo">WoltApp</div>
+                <div className="auth-logo">Wolt</div>
                 <h1 className="auth-title">Create account</h1>
 
                 {image_preview && <img className="register-image-preview" src={image_preview} alt="Preview" />}
