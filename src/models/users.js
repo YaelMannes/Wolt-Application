@@ -19,7 +19,8 @@ class UserModel extends IUserModel {
             name: user.name || null,
             phone: user.phone || null,
             address: user.address || null,
-            email: user.email || null
+            email: user.email || null,
+            image: user.image
         };
         // Persist the user data to the in memory array
         this.users.push(newUser);

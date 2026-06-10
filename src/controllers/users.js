@@ -2,11 +2,12 @@ const User = require('../services/users');
 
 // POST /api/users
 const createUser = async (req, res) => {
-    const { username, password, name, phone, address } = req.body;
+    const { username, password, name, phone, address, email, image } = req.body;
 
     // Validate required fields
-    if (!username || !password || !name || !phone || !address) {
-        return res.status(400).json({ error: "Username, password, name, phone and address are required"
+    if (!username || !password || !name || !phone || !address || !image) {
+        return res.status(400).json({
+            error: "Username, password, name, phone, address and image are required"
         });
     }
 

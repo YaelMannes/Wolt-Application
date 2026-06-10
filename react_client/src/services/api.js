@@ -18,15 +18,17 @@ async function api_request(path, options = {}) {
         headers
     });
 
-    if (!response.ok) {
-        throw new Error("API request failed");
-    }
+// Read the response body as text first.
+const text = await response.text();
 
-    if (response.status === 204) {
-        return null;
-    }
+// Convert to JSON only if the response body is not empty.
+const data = text ? JSON.parse(text) : null;
 
-    return response.json();
+if (!response.ok) {
+    throw new Error(data?.error || "API request failed");
+}
+
+return data;
 }
 
 export default api_request;

@@ -22,3 +22,55 @@
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
+
+/* Adds a smooth animation when the preview image appears */
+.register-image-preview {
+  box-shadow: 0 10px 24px rgba(0, 194, 232, 0.22);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.register-image-preview:hover {
+  transform: scale(1.04);
+  box-shadow: 0 14px 30px rgba(0, 194, 232, 0.28);
+}
+
+/* Makes the upload area look more polished and clickable */
+.register-upload-box {
+  background-color: rgba(0, 194, 232, 0.04);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.register-upload-box:hover {
+  background-color: rgba(0, 194, 232, 0.08);
+}
+
+/* Adds small helper text style if you want to add explanation later */
+.register-helper-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: calc(-1 * var(--spacing-sm));
+  margin-bottom: var(--spacing-md);
+}
+
+.register-upload-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 800;
+}
+
+.register-upload-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: white;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  line-height: 1;
+}
+
