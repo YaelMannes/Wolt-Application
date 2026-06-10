@@ -14,18 +14,36 @@ function LoginPage() {
 
     const navigate = useNavigate();
 
-    async function handle_login(event) {
-        event.preventDefault();
+async function handle_login(event) {
+    // Prevents the browser from refreshing the page.
+    event.preventDefault();
 
-        // TODO: Add full validation.
-        // TODO: Match token response to your server.
-        try {
-            await login_user(username, password);
-            navigate("/");
-        } catch (err) {
-            set_error("Invalid username or password.");
-        }
+    // Clear previous error message.
+    set_error("");
+
+    // Validate username field.
+    if (!username.trim()) {
+        set_error("Username is required.");
+        return;
     }
+
+    // Validate password field.
+    if (!password.trim()) {
+        set_error("Password is required.");
+        return;
+    }
+
+    try {
+        // Try to log in with the details the user entered.
+        await login_user(username, password);
+
+        // If login succeeded, move the user to the home page.
+        navigate("/");
+    } catch (err) {
+        // Show an error if the server rejected the login.
+        set_error("Invalid username or password.");
+    }
+}
 
     return (
         <div className="centered-page">

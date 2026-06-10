@@ -29,3 +29,52 @@
   color: var(--color-primary);
   font-weight: 800;
 }
+
+/* Adds a soft card-like feeling to the authentication form */
+.form-container {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Small decorative top line, inspired by Wolt's clean blue branding */
+.form-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  right: 24px;
+  height: 5px;
+  border-radius: 0 0 999px 999px;
+  background: var(--color-primary);
+}
+
+/* Makes the logo feel more like a brand mark without changing the layout */
+.auth-logo {
+  letter-spacing: -1px;
+  text-shadow: 0 8px 22px rgba(0, 194, 232, 0.22);
+}
+
+/* Makes the title a little more polished */
+.auth-title {
+  letter-spacing: -0.4px;
+}
+
+/* Improves readability and spacing of the subtitle */
+.auth-subtitle {
+  line-height: 1.5;
+}
+
+/* Makes the login/register link area look cleaner */
+.auth-link {
+  padding-top: var(--spacing-sm);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Adds a smooth hover effect to the auth link */
+.auth-link a {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.auth-link a:hover {
+  opacity: 0.75;
+}
