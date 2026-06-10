@@ -140,8 +140,12 @@ async function handle_register(event) {
                 {image_preview && <img className="register-image-preview" src={image_preview} alt="Preview" />}
 
                 <div className="register-upload-box" onClick={() => image_input_ref.current?.click()}>
-                    Choose profile image
+                <span className="register-upload-icon">+</span>
+                <span>Click to choose profile image</span>
                 </div>
+                <p className="register-helper-text">
+                JPG, PNG or WEBP image
+                </p>
 
                 <input
                     ref={image_input_ref}
