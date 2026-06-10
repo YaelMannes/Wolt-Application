@@ -1,20 +1,11 @@
-const API_BASE_URL = "http://localhost:8080/api";
+import api_request from "./api";
 
 // Sends login request and stores the returned token.
 async function login_user(username, password) {
-    const response = await fetch(`${API_BASE_URL}/tokens`, {
+    const data = await api_request("/tokens", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify({ username, password })
     });
-
-    if (!response.ok) {
-        throw new Error("Invalid username or password");
-    }
-
-    const data = await response.json();
 
     if (data.token) {
         localStorage.setItem("token", data.token);
@@ -29,20 +20,13 @@ async function login_user(username, password) {
 
 // Sends registration request.
 async function register_user(user_data) {
-    const response = await fetch(`${API_BASE_URL}/users`, {
+    // Send the new user details to the server through the shared API helper.
+    return api_request("/users", {
         method: "POST",
-        headers: {
-            "Content-Type": "application/json"
-        },
         body: JSON.stringify(user_data)
     });
-
-    if (!response.ok) {
-        throw new Error("Registration failed");
-    }
-
-    return response.json();
 }
+
 
 // Removes the saved authentication data.
 function logout_user() {
