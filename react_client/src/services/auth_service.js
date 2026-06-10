@@ -16,8 +16,9 @@ async function login_user(username, password) {
 }
 
 // Sends registration request.
+// Sends registration request.
 async function register_user(user_data) {
-    // TODO: Match user_data fields to your Exercise 3 server.
+    // Send the new user details to the server through the shared API helper.
     return api_request("/users", {
         method: "POST",
         body: JSON.stringify(user_data)
