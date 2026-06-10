@@ -7,8 +7,12 @@ async function login_user(username, password) {
         body: JSON.stringify({ username, password })
     });
 
-    if (data.token) {
-        localStorage.setItem("token", data.token);
+    // The server may return a real JWT token or the logged-in user's id.
+    const token = data.token || data.id;
+
+    // Save the authentication value in localStorage.
+    if (token) {
+        localStorage.setItem("token", token);
     }
 
     if (data.user) {
