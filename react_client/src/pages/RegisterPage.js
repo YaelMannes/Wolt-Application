@@ -158,7 +158,7 @@ async function handle_register(event) {
             <Input label="Full name" value={name} on_change={(e) => set_name(e.target.value)} />
             <Input label="Phone" value={phone} on_change={(e) => set_phone(e.target.value)} />
             <Input label="Address" value={address} on_change={(e) => set_address(e.target.value)} />
-            <Input label="Email" type="email" value={email} on_change={(e) => set_email(e.target.value)} />
+            <Input label="Email" type="text" value={email} on_change={(e) => set_email(e.target.value)} />
             <Input label="Password" type="password" value={password} on_change={(e) => set_password(e.target.value)} />
             <Input label="Confirm password" type="password" value={confirm_password} on_change={(e) => set_confirm_password(e.target.value)} />
 
