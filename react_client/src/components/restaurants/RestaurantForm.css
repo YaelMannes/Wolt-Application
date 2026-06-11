@@ -1,0 +1,17 @@
+.restaurant-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 10px;
+}
+
+.restaurant-form h3 {
+    margin-top: 0;
+    color: var(--color-text-primary);
+}
+
+.error-text {
+    color: var(--color-error);
+    font-size: 14px;
+    margin: 0;
+}

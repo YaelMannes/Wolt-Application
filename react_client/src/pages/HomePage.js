@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 
+import RestaurantForm from "../components/restaurants/RestaurantForm";
 import Navbar from "../components/common/Navbar";
 import SearchBar from "../components/common/SearchBar";
 import RestaurantList from "../components/restaurants/RestaurantList";
-import { get_restaurants } from "../services/restaurants_service";
+import { get_restaurants, create_restaurant} from "../services/restaurants_service";
 import { search_items } from "../services/search_service";
 import "./HomePage.css";
 
@@ -13,6 +14,7 @@ function HomePage() {
     const [search_value, set_search_value] = useState("");
     const [loading, set_loading] = useState(false);
     const [error, set_error] = useState("");
+    const [isFormOpen, setIsFormOpen] = useState(false);
 
     useEffect(() => {
         load_restaurants();
@@ -73,11 +75,40 @@ function HomePage() {
             {error && <p className="error-text">{error}</p>}
             {loading && <div className="empty-state">Loading restaurants...</div>}
 
+
+            {/* Added the jumping window */}
+            {isFormOpen && (
+                <div className="modal-overlay">
+                    <div className="modal-content">
+                        <RestaurantForm on_submit={async (data) => {
+                            try {
+                                await create_restaurant(data); 
+                                setIsFormOpen(false);
+                                await load_restaurants();
+                            } catch (err) {
+                                alert("Error creating restaurant");
+                            }
+                        }} />
+                        <button onClick={() => setIsFormOpen(false)}>Close</button>
+                    </div>
+                </div>
+            )}
+
             <h2 className="section-title">Popular restaurants</h2>
             <RestaurantList 
-                restaurants={restaurants}
+                restaurants={restaurants} 
                 onDelete={handleRemoveRestaurant}
-            />
+            >
+                {/* Added button show only if user logged in*/}
+                {localStorage.getItem("token") && (
+                    <div className="restaurant-card-wrapper">
+                        <div className="add-card restaurant-card" onClick={() => { setIsFormOpen(true) }}>
+                            <div className="plus-icon">+</div>
+                            <p className="restaurant-card-title">Add New Restaurant</p>
+                        </div>
+                    </div>
+                )}
+            </RestaurantList>
         </main>
     </>
     );

@@ -40,7 +40,22 @@ function RestaurantManagementPage() {
 
             {error && <p className="error-text">{error}</p>}
 
-            <RestaurantForm on_submit={handle_create_restaurant} />
+            <RestaurantForm on_submit={async (data) => {
+                try {
+                    
+                    // Call server to create a new restaurant
+                    await create_restaurant(data); 
+                    
+                    // Loads the restaurant list
+                    await load_restaurants(); 
+                    
+                    // Close the form
+                    setIsFormOpen(false);
+                } catch (err) {
+                    console.error("Failed to create restaurant", err);
+                    alert("Failed to create restaurant");
+                }
+                }} />
 
             <h2 className="section-title">Existing Restaurants</h2>
             <RestaurantList restaurants={restaurants} />
