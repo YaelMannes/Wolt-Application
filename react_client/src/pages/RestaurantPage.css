@@ -1,36 +1,54 @@
-.restaurant-header {
-  background-color: var(--color-surface);
-  border-radius: var(--border-radius-large);
-  box-shadow: var(--shadow-card);
-  overflow: hidden;
-  margin-bottom: var(--spacing-xl);
+/* Importing existing styles from HomePage.css will ensure consistency */
+/* The classes below specifically style the restaurant details */
+
+.page { padding-bottom: 50px; }
+
+/* Reusing Home Hero styles */
+.home-hero {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: var(--border-radius-large);
+    margin-bottom: 20px;
+}
+.home-hero-title { font-size: 38px; font-weight: 900; margin-bottom: 10px; }
+.home-hero-text { font-size: 17px; opacity: 0.95; margin-bottom: 20px; }
+
+/* Restaurant Card Styling */
+.wolt-restaurant-card {
+    display: flex;
+    gap: 30px;
+    background: #fff;
+    padding: 24px;
+    margin: 20px;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
 }
 
-.restaurant-header-image {
-  width: 100%;
-  height: 280px;
-  object-fit: cover;
+.card-image-container { width: 320px; height: 200px; flex-shrink: 0; }
+.card-image-container img { width: 100%; height: 100%; object-fit: cover; border-radius: 12px; }
+
+.card-details h1 { font-size: 28px; margin-bottom: 8px; }
+.cuisine-text { color: #666; font-size: 16px; margin-bottom: 12px; }
+.tags-container { display: flex; gap: 8px; margin-bottom: 16px; }
+.food-tag { 
+    background: #eefbff; 
+    color: #007bff; 
+    padding: 4px 12px; 
+    border-radius: 20px; 
+    font-size: 12px; 
+    font-weight: 600; 
+}
+.meta-info { display: flex; gap: 20px; font-size: 14px; color: #444; margin-top: 15px; }
+
+/* Menu Grid */
+.menu-grid {
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
 }
 
-.restaurant-header-content {
-  padding: var(--spacing-lg);
-}
-
-.restaurant-title {
-  font-size: 34px;
-  font-weight: 900;
-  margin: 0 0 var(--spacing-sm);
-}
-
-.restaurant-description {
-  color: var(--color-text-muted);
-  font-size: 16px;
-  margin-bottom: var(--spacing-md);
-}
-
-.restaurant-details-row {
-  display: flex;
-  gap: var(--spacing-lg);
-  color: var(--color-text-muted);
-  font-size: 14px;
-}
+.restaurant-card-wrapper { padding: 0 20px; }
+.restaurant-card-title { font-weight: 600; }
