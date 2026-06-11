@@ -1,0 +1,35 @@
+.form-group {
+    margin-bottom: var(--spacing-md);
+    width: 100%;
+}
+
+.rating-container {
+    display: flex;
+    gap: 8px;
+    font-size: 48px; 
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+.selection-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.selection-btn {
+    border: 1px solid var(--color-border);
+    padding: 8px 16px;
+    border-radius: var(--border-radius-medium);
+    cursor: pointer;
+    background: var(--color-surface);
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+.selection-btn.active {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
