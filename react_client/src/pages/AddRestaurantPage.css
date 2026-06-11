@@ -3,6 +3,29 @@
     width: 100%;
 }
 
+/* Phone input styling for professional layout */
+.phone-input-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.phone-prefix {
+    width: 90px;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-medium);
+    background-color: var(--color-surface);
+    cursor: pointer;
+}
+
+.phone-number {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-medium);
+}
+
 .rating-container {
     display: flex;
     gap: 8px;

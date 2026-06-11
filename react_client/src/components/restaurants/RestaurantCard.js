@@ -8,7 +8,7 @@ function RestaurantCard({ restaurant, onDelete }) {
     const navigate = useNavigate();
     const [isFavorite, setIsFavorite] = useState(false);
 
-    // Function to calculate if the restaurant is currently open based on hours string
+    // Calculate if the restaurant is currently open based on openingHours string
     const checkIsOpen = (hours) => {
         if (!hours || !hours.includes(" - ")) return false;
         const [open, close] = hours.split(" - ");
@@ -20,6 +20,8 @@ function RestaurantCard({ restaurant, onDelete }) {
 
     // Handle restaurant deletion with confirmation
     const handleDelete = async (e) => {
+
+        // Prevents navigating to the restaurant page when clicking delete
         e.preventDefault();
         if (window.confirm("Are you sure you want to delete this restaurant?")) {
             try {
@@ -33,18 +35,35 @@ function RestaurantCard({ restaurant, onDelete }) {
 
     // Navigate to the edit page for the specific restaurant
     const handleEdit = (e) => {
+
+        // Prevents navigating to the restaurant page when clicking edit
         e.preventDefault();
         navigate(`/edit-restaurant/${restaurant.id}`);
     };
 
     return (
         <div className="restaurant-card-wrapper">
-            {/* Status badge: Displays OPEN or CLOSED status */}
-            <div className={`status-badge ${isOpen ? "open" : "closed"}`}>
-                {isOpen ? "OPEN" : "CLOSED"}
-            </div>
-
             <Link to={`/restaurants/${restaurant.id}`} className="restaurant-card">
+                
+                {/* Status badge: Positioned absolute within the .restaurant-card */}
+                <div className={`status-badge ${isOpen ? "open" : "closed"}`}>
+                    {isOpen ? "OPEN" : "CLOSED"}
+                </div>
+
+                {/* Action buttons: e.preventDefault ensures clicking these doesn't trigger Link navigation */}
+                <div className="card-actions" onClick={(e) => e.preventDefault()}>
+                    <button onClick={() => setIsFavorite(!isFavorite)} className="action-button" aria-label="Favorite">
+                        {isFavorite ? "❤️" : "🤍"}
+                    </button>
+                    {isLoggedIn && (
+                        <>
+                            <button onClick={handleEdit} className="action-button" aria-label="Edit">⚙️</button>
+                            <button onClick={handleDelete} className="action-button" aria-label="Delete">🗑️</button>
+                        </>
+                    )}
+                </div>
+
+                {/* Restaurant image */}
                 {restaurant.imageUrl && (
                     <img src={restaurant.imageUrl} alt={restaurant.name} className="restaurant-card-image" />
                 )}
@@ -53,7 +72,7 @@ function RestaurantCard({ restaurant, onDelete }) {
                     <h3 className="restaurant-card-title">{restaurant.name}</h3>
                     <p className="restaurant-card-description">{restaurant.cuisine}</p>
                     
-                    {/* Rating display (Stars) */}
+                    {/* Rating display - Stars */}
                     <div className="restaurant-rating">
                         {"★".repeat(restaurant.rating || 0)}
                         {"☆".repeat(5 - (restaurant.rating || 0))}
@@ -66,14 +85,12 @@ function RestaurantCard({ restaurant, onDelete }) {
                         ))}
                     </div>
 
-                    {/* Meta information: Address, Phone, and Hours */}
+                    {/* Address, Phone, and Hours */}
                     <div className="restaurant-card-meta">
-                        {/* Address on its own line */}
                         <div className="meta-address">
                             <span>📍 {restaurant.address}</span>
                         </div>
                         
-                        {/* Phone and Hours on the second line */}
                         <div className="meta-row">
                             {restaurant.phone && (
                                 <span className="phone-text">
@@ -85,19 +102,6 @@ function RestaurantCard({ restaurant, onDelete }) {
                     </div>
                 </div>
             </Link>
-
-            {/* Action buttons (Favorites, Edit, Delete) */}
-            <div className="card-actions">
-                <button onClick={() => setIsFavorite(!isFavorite)} className="action-button" aria-label="Favorite">
-                    {isFavorite ? "❤️" : "🤍"}
-                </button>
-                {isLoggedIn && (
-                    <>
-                        <button onClick={handleEdit} className="action-button" aria-label="Edit">⚙️</button>
-                        <button onClick={handleDelete} className="action-button" aria-label="Delete">🗑️</button>
-                    </>
-                )}
-            </div>
         </div>
     );
 }

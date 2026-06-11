@@ -8,16 +8,20 @@ import "./AddRestaurantPage.css";
 
 const CUISINE_TYPES = ["Italian", "Asian", "Burger", "Mexican", "Middle Eastern", "Fast Food", "Fine Dining", "Cafe", "Pub"];
 const DIETARY_OPTIONS = ["Kosher", "Vegetarian", "Vegan", "Gluten-Free"];
+const PHONE_PREFIXES = ["050", "052", "053", "054", "055", "056", "057", "058", "059"];
 
+// AddRestaurantPage component: Handles the creation of a new restaurant with professional form validation.
 function AddRestaurantPage() {
     const [name, set_name] = useState("");
     const [cuisine, set_cuisine] = useState("");
     const [address, set_address] = useState("");
     const [openTime, set_openTime] = useState("09:00");
     const [closeTime, set_closeTime] = useState("22:00");
-    const [phone, set_phone] = useState("");
     
-    // Geolocation states
+    // Phone state management: Separated for prefix and main digits
+    const [phonePrefix, set_phonePrefix] = useState("050");
+    const [phoneNumber, set_phoneNumber] = useState("");
+    
     const [lat, set_lat] = useState(0);
     const [lng, set_lng] = useState(0);
     
@@ -44,20 +48,13 @@ function AddRestaurantPage() {
         event.preventDefault();
         set_error("");
 
-        // Required fields validation
+        // Basic form validation
         if (!name.trim()) { set_error("Restaurant name is required."); return; }
         if (!cuisine) { set_error("Please select a cuisine type."); return; }
         if (!address.trim()) { set_error("Address is required."); return; }
-        if (!phone.trim()) { set_error("Phone number is required."); return; }
-        
-        // Location validation (must be non-zero)
-        if (parseFloat(lat) === 0 || parseFloat(lng) === 0) {
-            set_error("Please enter a valid Latitude and Longitude."); 
-            return; 
-        }
-
+        if (phoneNumber.length !== 7) { set_error("Please enter a valid 7-digit phone number."); return; }
+        if (parseFloat(lat) === 0 || parseFloat(lng) === 0) { set_error("Please enter valid Geolocation."); return; }
         if (rating === 0) { set_error("Please select a rating."); return; }
-        // if (selected_dietary.length === 0) { set_error("Please select at least one dietary option."); return; }
         if (!image_preview) { set_error("Restaurant image is required."); return; }
 
         try {
@@ -65,7 +62,7 @@ function AddRestaurantPage() {
                 name,
                 cuisine, 
                 address,
-                phone,
+                phone: `${phonePrefix}${phoneNumber}`,
                 openingHours: `${openTime} - ${closeTime}`,
                 imageUrl: image_preview,
                 rating,
@@ -104,7 +101,18 @@ function AddRestaurantPage() {
                 </div>
 
                 <Input label="Address" value={address} on_change={(e) => set_address(e.target.value)} />
-                <Input label="Phone Number" type="tel" value={phone} on_change={(e) => set_phone(e.target.value)} />
+                
+                {/* Phone Input with prefix selector */}
+                <div className="form-group">
+                    <label className="input-label">Phone Number</label>
+                    <div className="phone-input-container">
+                        <select className="phone-prefix" value={phonePrefix} onChange={(e) => set_phonePrefix(e.target.value)}>
+                            {PHONE_PREFIXES.map(p => <option key={p} value={p}>{p}</option>)}
+                        </select>
+                        <input className="phone-number" type="text" value={phoneNumber} maxLength="7" 
+                               onChange={(e) => set_phoneNumber(e.target.value.replace(/\D/g, ""))} />
+                    </div>
+                </div>
 
                 <div className="form-group">
                     <label className="input-label">Opening Hours</label>
@@ -129,18 +137,11 @@ function AddRestaurantPage() {
                     <label className="input-label">Rating</label>
                     <div className="rating-container">
                         {[1, 2, 3, 4, 5].map(star => (
-                            <span 
-                                key={star} 
-                                onClick={() => set_rating(star)} 
-                                style={{ color: star <= rating ? "#FFD700" : "#ccc", cursor: 'pointer' }}
-                            >
-                                ★
-                            </span>
+                            <span key={star} onClick={() => set_rating(star)} style={{ color: star <= rating ? "#FFD700" : "#ccc", cursor: 'pointer' }}>★</span>
                         ))}
                     </div>
                 </div>
 
-                {/* Location at the end */}
                 <div className="form-group" style={{ display: 'flex', gap: '10px' }}>
                     <Input label="Latitude" type="number" value={lat} on_change={(e) => set_lat(e.target.value)} />
                     <Input label="Longitude" type="number" value={lng} on_change={(e) => set_lng(e.target.value)} />
@@ -151,9 +152,7 @@ function AddRestaurantPage() {
                 <Button type="submit" full_width={true}>Save Restaurant</Button>
                 
                 <div style={{ marginTop: '50px', textAlign: 'center' }}>
-                    <Button type="button" on_click={() => navigate(-1)} variant="secondary">
-                        Cancel
-                    </Button>
+                    <Button type="button" on_click={() => navigate(-1)} variant="secondary">Cancel</Button>
                 </div>
             </form>
         </div>

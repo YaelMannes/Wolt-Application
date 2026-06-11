@@ -7,6 +7,7 @@
 
 /* Card link container styling */
 .restaurant-card {
+  position: relative;
   background-color: var(--color-surface);
   border-radius: var(--border-radius-large);
   box-shadow: var(--shadow-card);
@@ -75,7 +76,6 @@
   border: 1px solid #ddd;
 }
 
-/* Meta section: Structured as a column for better layout */
 .restaurant-card-meta {
   margin-top: auto;
   display: flex;
@@ -129,6 +129,13 @@
   align-items: center;
   justify-content: center;
   box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, background-color 0.2s;
+}
+
+.action-button:hover {
+  transform: scale(1.2); 
+  background-color: #f8f8f8;
+  z-index: 20;
 }
 
 .status-badge {

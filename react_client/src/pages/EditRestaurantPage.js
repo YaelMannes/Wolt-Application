@@ -8,6 +8,7 @@ import "./AddRestaurantPage.css";
 
 const CUISINE_TYPES = ["Italian", "Asian", "Burger", "Mexican", "Middle Eastern", "Fast Food", "Fine Dining", "Cafe", "Pub"];
 const DIETARY_OPTIONS = ["Kosher", "Vegetarian", "Vegan", "Gluten-Free"];
+const PHONE_PREFIXES = ["050", "052", "053", "054", "055", "056", "057", "058", "059"];
 
 function EditRestaurantPage() {
     const { id } = useParams();
@@ -24,7 +25,9 @@ function EditRestaurantPage() {
     const [image_preview, set_image_preview] = useState("");
     const [rating, set_rating] = useState(0);
     const [selected_dietary, set_selected_dietary] = useState([]);
-    const [phone, set_phone] = useState("");
+    const [phonePrefix, set_phonePrefix] = useState("050");
+    const [phoneNumber, set_phoneNumber] = useState("");
+    
     const [error, set_error] = useState("");
 
     useEffect(() => {
@@ -35,12 +38,18 @@ function EditRestaurantPage() {
                     set_name(data.name);
                     set_cuisine(data.cuisine);
                     set_address(data.address);
-                    set_phone(data.phone || "");
                     set_rating(data.rating);
                     set_selected_dietary(data.categories || []);
                     set_image_preview(data.imageUrl);
                     set_lat(data.geolocation?.lat || 0);
                     set_lng(data.geolocation?.lng || 0);
+                    
+                    if (data.phone) {
+                        const prefix = PHONE_PREFIXES.find(p => data.phone.startsWith(p)) || "050";
+                        set_phonePrefix(prefix);
+                        set_phoneNumber(data.phone.replace(prefix, ""));
+                    }
+                    
                     const times = data.openingHours?.split(" - ");
                     if (times?.length === 2) {
                         set_openTime(times[0]);
@@ -56,36 +65,38 @@ function EditRestaurantPage() {
 
     function handle_image_change(event) {
         const file = event.target.files?.[0];
-        if (file) {
-            set_image_preview(URL.createObjectURL(file));
-        }
+        if (file) set_image_preview(URL.createObjectURL(file));
     }
 
+    // Fixed: Ensure the function is marked as async
     async function handle_submit(event) {
         event.preventDefault();
         set_error("");
 
-        if (!name.trim() || !cuisine || !address.trim() || rating === 0) {
-            set_error("Please fill in all required fields.");
-            return;
-        }
+        // Validation logic
+        if (!name.trim()) { set_error("Restaurant name is required."); return; }
+        if (!cuisine) { set_error("Please select a cuisine type."); return; }
+        if (!address.trim()) { set_error("Address is required."); return; }
+        if (phoneNumber.length !== 7) { set_error("Please enter a valid 7-digit phone number."); return; }
+        if (parseFloat(lat) === 0 || parseFloat(lng) === 0) { set_error("Please enter valid Geolocation."); return; }
+        if (rating === 0) { set_error("Please select a rating."); return; }
+        if (!image_preview) { set_error("Restaurant image is required."); return; }
 
         try {
             await update_restaurant(id, { 
                 name,
                 cuisine, 
                 address,
-                phone,
+                phone: `${phonePrefix}${phoneNumber}`,
                 openingHours: `${openTime} - ${closeTime}`,
                 imageUrl: image_preview,
                 rating,
                 categories: selected_dietary,
                 geolocation: { lat: parseFloat(lat), lng: parseFloat(lng) }
             });
-            // חזרה לדף הקודם במקום ניווט לדף מסעדה ספציפי
             navigate(-1); 
         } catch (err) {
-            set_error("Failed to update restaurant.");
+            set_error(err.message || "Failed to update restaurant.");
         }
     }
 
@@ -115,7 +126,16 @@ function EditRestaurantPage() {
 
                 <Input label="Address" value={address} on_change={(e) => set_address(e.target.value)} />
 
-                <Input label="Phone Number" type="tel" value={phone} on_change={(e) => set_phone(e.target.value)} />
+                <div className="form-group">
+                    <label className="input-label">Phone Number</label>
+                    <div className="phone-input-container">
+                        <select className="phone-prefix" value={phonePrefix} onChange={(e) => set_phonePrefix(e.target.value)}>
+                            {PHONE_PREFIXES.map(p => <option key={p} value={p}>{p}</option>)}
+                        </select>
+                        <input className="phone-number" type="text" value={phoneNumber} placeholder="1234567" maxLength="7" 
+                               onChange={(e) => set_phoneNumber(e.target.value.replace(/\D/g, ""))} />
+                    </div>
+                </div>
 
                 <div className="form-group">
                     <label className="input-label">Opening Hours</label>
@@ -129,14 +149,14 @@ function EditRestaurantPage() {
                     <label className="input-label">Dietary Options</label>
                     <div className="selection-container">
                         {DIETARY_OPTIONS.map(opt => (
-                            <button key={opt} type="button" className={`selection-btn ${selected_dietary.includes(opt) ? 'active' : ''}`} onClick={() => set_selected_dietary(prev => prev.includes(opt) ? prev.filter(o => o !== opt) : [...prev, opt])}>
+                            <button key={opt} type="button" className={`selection-btn ${selected_dietary.includes(opt) ? 'active' : ''}`} 
+                                    onClick={() => set_selected_dietary(prev => prev.includes(opt) ? prev.filter(o => o !== opt) : [...prev, opt])}>
                                 {opt}
                             </button>
                         ))}
                     </div>
                 </div>
 
-                {/* כאן הוספתי את העיצוב לכוכבים */}
                 <div className="form-group">
                     <label className="input-label">Rating</label>
                     <div className="rating-container" style={{ fontSize: '40px', display: 'flex', justifyContent: 'center', cursor: 'pointer' }}>
