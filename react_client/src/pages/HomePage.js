@@ -44,6 +44,10 @@ function HomePage() {
         }
     }
 
+    async function handleRemoveRestaurant(id) {
+        set_restaurants((prev) => prev.filter((r) => r.id !== id));
+}
+
     return (
     <>
     <Navbar
@@ -70,7 +74,10 @@ function HomePage() {
             {loading && <div className="empty-state">Loading restaurants...</div>}
 
             <h2 className="section-title">Popular restaurants</h2>
-            <RestaurantList restaurants={restaurants} />
+            <RestaurantList 
+                restaurants={restaurants}
+                onDelete={handleRemoveRestaurant}
+            />
         </main>
     </>
     );

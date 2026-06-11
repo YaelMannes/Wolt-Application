@@ -40,3 +40,28 @@
   color: var(--color-text-muted);
   font-size: 13px;
 }
+
+.restaurant-card-wrapper {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding-bottom: 40px;
+    
+}
+
+.delete-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  padding: 5px;
+  z-index: 10;
+  transition: transform 0.2s;
+}
+
+.delete-button:hover {
+  transform: scale(1.2);
+}
