@@ -11,13 +11,13 @@ const getRestaurantById = async (id) => {
 };
 
 // Add a new restaurant object
-const createRestaurant = async ({ name, cuisine, address, openingHours }) => {
-    return restaurantModel.createRestaurant({ name, cuisine, address, openingHours });
+const createRestaurant = async ({ name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating }) => {
+    return restaurantModel.createRestaurant({ name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating });
 };
 
 // Update existing restaurant by Id and data object
-const updateRestaurant = async (id, { name, cuisine, address, openingHours }) => {
-    return restaurantModel.updateRestaurant(id, { name, cuisine, address, openingHours });
+const updateRestaurant = async (id, { name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating }) => {
+    return restaurantModel.updateRestaurant(id, { name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating });
 };
 
 // Remove a restaurant by Id

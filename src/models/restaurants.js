@@ -36,13 +36,17 @@ class RestaurantModel extends IRestaurantModel {
     }
 
     // Creates a new restaurant and add to the restaurant's list
-    createRestaurant({ name, cuisine, address, openingHours }) {
+    createRestaurant({ name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating}) {
         const newRestaurant = { 
             id: randomUUID(), 
             name, 
             cuisine, 
             address, 
             openingHours,
+            imageUrl,
+            geolocation,
+            categories,
+            rating,
             products: [] 
         };
 
@@ -61,6 +65,10 @@ class RestaurantModel extends IRestaurantModel {
             restaurant.cuisine = cuisine || restaurant.cuisine;
             restaurant.address = address || restaurant.address;
             restaurant.openingHours = openingHours || restaurant.openingHours;
+            restaurant.imageUrl = imageUrl || restaurant.imageUrl;
+            restaurant.geolocation = geolocation || restaurant.geolocation;
+            restaurant.categories = categories || restaurant.categories;
+            restaurant.rating = rating !== undefined ? rating : restaurant.rating;
             
             return restaurant;
         }
