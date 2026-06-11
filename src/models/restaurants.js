@@ -26,7 +26,8 @@ class RestaurantModel extends IRestaurantModel {
                 restaurant.name,
                 restaurant.cuisine,
                 restaurant.address,
-                restaurant.openingHours
+                restaurant.openingHours,
+                ...(restaurant.categories || [])
             ];
 
             return searchableFields.some(field =>
@@ -35,8 +36,8 @@ class RestaurantModel extends IRestaurantModel {
         });
     }
 
-    // Creates a new restaurant and add to the restaurant's list
-    createRestaurant({ name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating}) {
+    // Creates a new restaurant and adds to the restaurant's list
+    createRestaurant({ name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating }) {
         const newRestaurant = { 
             id: randomUUID(), 
             name, 
@@ -51,16 +52,14 @@ class RestaurantModel extends IRestaurantModel {
         };
 
         this.restaurants.push(newRestaurant);
-
         return newRestaurant;
     }
 
-    // Update existing restaurant details
-    updateRestaurant(id, { name, cuisine, address, openingHours }) {
+    // Update existing restaurant details - FIXED PARAMETERS
+    updateRestaurant(id, { name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating }) {
         const restaurant = this.restaurants.find(r => r.id === String(id));
         
-		// Check if the restaurant exist
-		if (restaurant) {
+        if (restaurant) {
             restaurant.name = name || restaurant.name;
             restaurant.cuisine = cuisine || restaurant.cuisine;
             restaurant.address = address || restaurant.address;
@@ -80,16 +79,13 @@ class RestaurantModel extends IRestaurantModel {
     deleteRestaurant = (id) => {
         const index = this.restaurants.findIndex(r => r.id === String(id));
     
-        // Check if the restaurant exist
         if (index !== -1) {
             this.restaurants.splice(index, 1);
-
             return true;
         }
 
         return false;
     }
-
 }
 
 module.exports = new RestaurantModel();
