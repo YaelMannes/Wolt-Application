@@ -11,6 +11,7 @@ import "./HomePage.css";
 function HomePage() {
     const [restaurants, set_restaurants] = useState([]);
     const [search_value, set_search_value] = useState("");
+    const [selectedCategory, set_selectedCategory] = useState("All");
     const [loading, set_loading] = useState(false);
     const [error, set_error] = useState("");
 
@@ -39,10 +40,28 @@ function HomePage() {
         try {
             const data = await search_items(search_value);
             set_restaurants(data.restaurants || data);
+            set_selectedCategory("All");
         } catch (err) {
             set_error("Search failed.");
         }
     }
+
+    const categories = [
+        "All",
+        "Kosher",
+        "Vegetarian",
+        "Asian",
+        "Mexican",
+        "Italian",
+        "Gluten Free",
+    ];
+
+    const normalize = (s) => (s || "").toString().toLowerCase().replace(/[^a-z0-9]/g, "");
+
+    const displayedRestaurants =
+        selectedCategory === "All"
+            ? restaurants
+            : restaurants.filter((r) => normalize(r.category) === normalize(selectedCategory));
 
     return (
     <>
@@ -52,7 +71,6 @@ function HomePage() {
             localStorage.removeItem("token");
             window.location.href = "/login";
         }}
-        on_toggle_theme={() => {}}
     />
 
         <main className="page">
@@ -69,8 +87,25 @@ function HomePage() {
             {error && <p className="error-text">{error}</p>}
             {loading && <div className="empty-state">Loading restaurants...</div>}
 
+            <div className="category-row" aria-label="Categories">
+                {categories.map((c) => (
+                    <div
+                        key={c}
+                        className={`category-pill ${c === selectedCategory ? "active" : ""}`}
+                        onClick={() => set_selectedCategory(c)}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter" || e.key === " ") set_selectedCategory(c);
+                        }}
+                    >
+                        {c}
+                    </div>
+                ))}
+            </div>
+
             <h2 className="section-title">Popular restaurants</h2>
-            <RestaurantList restaurants={restaurants} />
+            <RestaurantList restaurants={displayedRestaurants} />
         </main>
     </>
     );
