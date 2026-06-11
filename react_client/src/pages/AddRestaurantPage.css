@@ -9,6 +9,8 @@
     font-size: 48px; 
     cursor: pointer;
     margin-top: 8px;
+    flex-shrink: 0;
+    justify-content: center;
 }
 
 .selection-container {

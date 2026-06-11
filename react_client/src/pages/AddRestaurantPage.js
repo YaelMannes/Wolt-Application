@@ -13,10 +13,12 @@ function AddRestaurantPage() {
     const [name, set_name] = useState("");
     const [cuisine, set_cuisine] = useState("");
     const [address, set_address] = useState("");
-    
-    // Time picker states
     const [openTime, set_openTime] = useState("09:00");
     const [closeTime, set_closeTime] = useState("22:00");
+    
+    // Geolocation states
+    const [lat, set_lat] = useState(0);
+    const [lng, set_lng] = useState(0);
     
     const [image_preview, set_image_preview] = useState("");
     const [rating, set_rating] = useState(0);
@@ -37,28 +39,35 @@ function AddRestaurantPage() {
         );
     }
 
-    // Submit form logic with all required Backend fields
     async function handle_submit(event) {
         event.preventDefault();
         set_error("");
 
+        // Required fields validation
         if (!name.trim()) { set_error("Restaurant name is required."); return; }
         if (!cuisine) { set_error("Please select a cuisine type."); return; }
         if (!address.trim()) { set_error("Address is required."); return; }
+        
+        // Location validation (must be non-zero)
+        if (parseFloat(lat) === 0 || parseFloat(lng) === 0) {
+            set_error("Please enter a valid Latitude and Longitude."); 
+            return; 
+        }
+
         if (rating === 0) { set_error("Please select a rating."); return; }
-        if (selected_dietary.length === 0) { set_error("Please select at least one dietary."); return; }
+        if (selected_dietary.length === 0) { set_error("Please select at least one dietary option."); return; }
         if (!image_preview) { set_error("Restaurant image is required."); return; }
 
         try {
             await create_restaurant({ 
-                name: name,
-                cuisine: cuisine, 
-                address: address,
+                name,
+                cuisine, 
+                address,
                 openingHours: `${openTime} - ${closeTime}`,
                 imageUrl: image_preview,
-                rating: rating,
+                rating,
                 categories: selected_dietary,
-                geolocation: { lat: 0, lng: 0 }
+                geolocation: { lat: parseFloat(lat), lng: parseFloat(lng) }
             });
             navigate("/");
         } catch (err) {
@@ -116,9 +125,21 @@ function AddRestaurantPage() {
                     <label className="input-label">Rating</label>
                     <div className="rating-container">
                         {[1, 2, 3, 4, 5].map(star => (
-                            <span key={star} onClick={() => set_rating(star)} style={{ color: star <= rating ? "#FFD700" : "#ccc" }}>★</span>
+                            <span 
+                                key={star} 
+                                onClick={() => set_rating(star)} 
+                                style={{ color: star <= rating ? "#FFD700" : "#ccc", cursor: 'pointer' }}
+                            >
+                                ★
+                            </span>
                         ))}
                     </div>
+                </div>
+
+                {/* Location at the end */}
+                <div className="form-group" style={{ display: 'flex', gap: '10px' }}>
+                    <Input label="Latitude" type="number" value={lat} on_change={(e) => set_lat(e.target.value)} />
+                    <Input label="Longitude" type="number" value={lng} on_change={(e) => set_lng(e.target.value)} />
                 </div>
 
                 {error && <p className="error-text">{error}</p>}
@@ -126,11 +147,7 @@ function AddRestaurantPage() {
                 <Button type="submit" full_width={true}>Save Restaurant</Button>
                 
                 <div style={{ marginTop: '50px', textAlign: 'center' }}>
-                    <Button 
-                        type="button" 
-                        on_click={() => navigate(-1)} 
-                        variant="secondary"
-                    >
+                    <Button type="button" on_click={() => navigate(-1)} variant="secondary">
                         Cancel
                     </Button>
                 </div>
