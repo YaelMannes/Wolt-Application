@@ -9,7 +9,7 @@ class RecommendationClient extends IRecommendationClient {
         this.client = null;
         this.pendingRequests = [];
         this.dataBuffer = '';
-        this.connect();
+        // this.connect();
     }
 
     connect() {
