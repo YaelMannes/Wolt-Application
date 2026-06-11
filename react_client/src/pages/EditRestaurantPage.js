@@ -24,6 +24,7 @@ function EditRestaurantPage() {
     const [image_preview, set_image_preview] = useState("");
     const [rating, set_rating] = useState(0);
     const [selected_dietary, set_selected_dietary] = useState([]);
+    const [phone, set_phone] = useState("");
     const [error, set_error] = useState("");
 
     useEffect(() => {
@@ -34,6 +35,7 @@ function EditRestaurantPage() {
                     set_name(data.name);
                     set_cuisine(data.cuisine);
                     set_address(data.address);
+                    set_phone(data.phone || "");
                     set_rating(data.rating);
                     set_selected_dietary(data.categories || []);
                     set_image_preview(data.imageUrl);
@@ -73,6 +75,7 @@ function EditRestaurantPage() {
                 name,
                 cuisine, 
                 address,
+                phone,
                 openingHours: `${openTime} - ${closeTime}`,
                 imageUrl: image_preview,
                 rating,
@@ -111,6 +114,8 @@ function EditRestaurantPage() {
                 </div>
 
                 <Input label="Address" value={address} on_change={(e) => set_address(e.target.value)} />
+
+                <Input label="Phone Number" type="tel" value={phone} on_change={(e) => set_phone(e.target.value)} />
 
                 <div className="form-group">
                     <label className="input-label">Opening Hours</label>

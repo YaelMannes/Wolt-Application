@@ -15,6 +15,7 @@ function AddRestaurantPage() {
     const [address, set_address] = useState("");
     const [openTime, set_openTime] = useState("09:00");
     const [closeTime, set_closeTime] = useState("22:00");
+    const [phone, set_phone] = useState("");
     
     // Geolocation states
     const [lat, set_lat] = useState(0);
@@ -47,6 +48,7 @@ function AddRestaurantPage() {
         if (!name.trim()) { set_error("Restaurant name is required."); return; }
         if (!cuisine) { set_error("Please select a cuisine type."); return; }
         if (!address.trim()) { set_error("Address is required."); return; }
+        if (!phone.trim()) { set_error("Phone number is required."); return; }
         
         // Location validation (must be non-zero)
         if (parseFloat(lat) === 0 || parseFloat(lng) === 0) {
@@ -55,7 +57,7 @@ function AddRestaurantPage() {
         }
 
         if (rating === 0) { set_error("Please select a rating."); return; }
-        if (selected_dietary.length === 0) { set_error("Please select at least one dietary option."); return; }
+        // if (selected_dietary.length === 0) { set_error("Please select at least one dietary option."); return; }
         if (!image_preview) { set_error("Restaurant image is required."); return; }
 
         try {
@@ -63,6 +65,7 @@ function AddRestaurantPage() {
                 name,
                 cuisine, 
                 address,
+                phone,
                 openingHours: `${openTime} - ${closeTime}`,
                 imageUrl: image_preview,
                 rating,
@@ -101,6 +104,7 @@ function AddRestaurantPage() {
                 </div>
 
                 <Input label="Address" value={address} on_change={(e) => set_address(e.target.value)} />
+                <Input label="Phone Number" type="tel" value={phone} on_change={(e) => set_phone(e.target.value)} />
 
                 <div className="form-group">
                     <label className="input-label">Opening Hours</label>

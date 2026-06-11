@@ -10,12 +10,12 @@ const getAllRestaurants = async (req, res) => {
 const createRestaurant = async (req, res) => {
     const { 
         name,  cuisine, address, openingHours,
-        imageUrl, geolocation, categories, rating
+        imageUrl, geolocation, categories, rating, phone
     } = req.body;
     
     // Validate required fields
-    if (!name || !cuisine || !address || !openingHours || !imageUrl || !geolocation || !rating) {
-        return res.status(400).json({ error: "Name, cuisine, address, openingHours, imageUrl, geolocation, and rating are required" });
+    if (!name || !cuisine || !address || !openingHours || !imageUrl || !geolocation || !rating || !phone) {
+        return res.status(400).json({ error: "Name, cuisine, address, openingHours, imageUrl, geolocation, rating and phone are required" });
     }
 
     const newRestaurant = await Restaurant.createRestaurant(req.body);

@@ -37,7 +37,7 @@ class RestaurantModel extends IRestaurantModel {
     }
 
     // Creates a new restaurant and adds to the restaurant's list
-    createRestaurant({ name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating }) {
+    createRestaurant({ name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating, phone }) {
         const newRestaurant = { 
             id: randomUUID(), 
             name, 
@@ -48,6 +48,7 @@ class RestaurantModel extends IRestaurantModel {
             geolocation,
             categories,
             rating,
+            phone,
             products: [] 
         };
 
@@ -56,7 +57,7 @@ class RestaurantModel extends IRestaurantModel {
     }
 
     // Update existing restaurant details - FIXED PARAMETERS
-    updateRestaurant(id, { name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating }) {
+    updateRestaurant(id, { name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating, phone }) {
         const restaurant = this.restaurants.find(r => r.id === String(id));
         
         if (restaurant) {
@@ -68,6 +69,7 @@ class RestaurantModel extends IRestaurantModel {
             restaurant.geolocation = geolocation || restaurant.geolocation;
             restaurant.categories = categories || restaurant.categories;
             restaurant.rating = rating !== undefined ? rating : restaurant.rating;
+            restaurant.phone = phone || restaurant.phone;
             
             return restaurant;
         }

@@ -8,7 +8,7 @@ function RestaurantCard({ restaurant, onDelete }) {
     const navigate = useNavigate();
     const [isFavorite, setIsFavorite] = useState(false);
 
-    // Calculate if the restaurant is currently open
+    // Function to calculate if the restaurant is currently open based on hours string
     const checkIsOpen = (hours) => {
         if (!hours || !hours.includes(" - ")) return false;
         const [open, close] = hours.split(" - ");
@@ -18,6 +18,7 @@ function RestaurantCard({ restaurant, onDelete }) {
 
     const isOpen = checkIsOpen(restaurant.openingHours);
 
+    // Handle restaurant deletion with confirmation
     const handleDelete = async (e) => {
         e.preventDefault();
         if (window.confirm("Are you sure you want to delete this restaurant?")) {
@@ -30,6 +31,7 @@ function RestaurantCard({ restaurant, onDelete }) {
         }
     };
 
+    // Navigate to the edit page for the specific restaurant
     const handleEdit = (e) => {
         e.preventDefault();
         navigate(`/edit-restaurant/${restaurant.id}`);
@@ -37,7 +39,7 @@ function RestaurantCard({ restaurant, onDelete }) {
 
     return (
         <div className="restaurant-card-wrapper">
-            {/* Status badge: Shows Open/Closed status */}
+            {/* Status badge: Displays OPEN or CLOSED status */}
             <div className={`status-badge ${isOpen ? "open" : "closed"}`}>
                 {isOpen ? "OPEN" : "CLOSED"}
             </div>
@@ -51,25 +53,40 @@ function RestaurantCard({ restaurant, onDelete }) {
                     <h3 className="restaurant-card-title">{restaurant.name}</h3>
                     <p className="restaurant-card-description">{restaurant.cuisine}</p>
                     
+                    {/* Rating display (Stars) */}
                     <div className="restaurant-rating">
                         {"★".repeat(restaurant.rating || 0)}
                         {"☆".repeat(5 - (restaurant.rating || 0))}
                     </div>
 
+                    {/* Categories section */}
                     <div className="restaurant-tags">
                         {restaurant.categories?.map((cat, index) => (
                             <span key={index} className="tag">{cat}</span>
                         ))}
                     </div>
 
+                    {/* Meta information: Address, Phone, and Hours */}
                     <div className="restaurant-card-meta">
-                        <span>{restaurant.address}</span>
-                        <span>{restaurant.openingHours}</span>
+                        {/* Address on its own line */}
+                        <div className="meta-address">
+                            <span>📍 {restaurant.address}</span>
+                        </div>
+                        
+                        {/* Phone and Hours on the second line */}
+                        <div className="meta-row">
+                            {restaurant.phone && (
+                                <span className="phone-text">
+                                    📞 {restaurant.phone}
+                                </span>
+                            )}
+                            <span className="opening-hours">🕒 {restaurant.openingHours}</span>
+                        </div>
                     </div>
                 </div>
             </Link>
 
-            {/* Action buttons area */}
+            {/* Action buttons (Favorites, Edit, Delete) */}
             <div className="card-actions">
                 <button onClick={() => setIsFavorite(!isFavorite)} className="action-button" aria-label="Favorite">
                     {isFavorite ? "❤️" : "🤍"}
