@@ -9,6 +9,7 @@ import OrdersPage from "./pages/OrdersPage";
 import UserProfilePage from "./pages/UserProfilePage";
 import RestaurantManagementPage from "./pages/RestaurantManagementPage";
 import AddRestaurantPage from "./pages/AddRestaurantPage";
+import EditRestaurantPage from "./pages/EditRestaurantPage";
 
 function App() {
     return (
@@ -23,6 +24,7 @@ function App() {
                 <Route path="/profile" element={<UserProfilePage />} />
                 <Route path="/manage-restaurants" element={<RestaurantManagementPage />} />
                 <Route path="/add-restaurant" element={<AddRestaurantPage />} />
+                <Route path="/edit-restaurant/:id" element={<EditRestaurantPage />} />
             </Routes>
         </BrowserRouter>
     );

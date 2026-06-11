@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { delete_restaurant } from "../../services/restaurants_service";
 import "./RestaurantCard.css";
 
@@ -7,6 +7,7 @@ function RestaurantCard({ restaurant, onDelete }) {
 
     // Determine if the user is authenticated to show delete functionality
     const isLoggedIn = !!localStorage.getItem("token");
+    const navigate = useNavigate();
 
     // Handle restaurant deletion with a confirmation dialog
     const handleDelete = async (e) => {
@@ -19,6 +20,12 @@ function RestaurantCard({ restaurant, onDelete }) {
                 alert("Failed to delete restaurant: " + err.message);
             }
         }
+    };
+
+    // Handle navigation to the edit page
+    const handleEdit = (e) => {
+        e.preventDefault(); // מונע מהקישור של הכרטיס להיפתח במקביל
+        navigate(`/edit-restaurant/${restaurant.id}`);
     };
 
     return (
@@ -57,13 +64,10 @@ function RestaurantCard({ restaurant, onDelete }) {
 
             {/* Show delete button only if user is logged in */}
             {isLoggedIn && (
-                <button 
-                    onClick={handleDelete} 
-                    className="delete-button" 
-                    aria-label="Delete restaurant"
-                >
-                    🗑️
-                </button>
+                <div className="card-actions">
+                    <button onClick={handleEdit} className="action-button" aria-label="Edit">✏️</button>
+                    <button onClick={handleDelete} className="action-button" aria-label="Delete">🗑️</button>
+                </div>
             )}
         </div>
     );
