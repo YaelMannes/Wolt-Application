@@ -33,3 +33,11 @@
     color: white;
     border-color: var(--color-primary);
 }
+
+.error-text {
+    color: var(--color-error, #ff4d4f);
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 15px;
+    font-size: 14px;
+}

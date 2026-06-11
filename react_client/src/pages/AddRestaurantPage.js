@@ -6,17 +6,22 @@ import { create_restaurant } from "../services/restaurants_service";
 import "./RegisterPage.css"; 
 import "./AddRestaurantPage.css"; 
 
-const CUISINE_TYPES = ["Italian", "Asian", "Burger", "Mexican", "Middle Eastern"];
+const CUISINE_TYPES = ["Italian", "Asian", "Burger", "Mexican", "Middle Eastern", "Fast Food", "Fine Dining", "Cafe", "Pub"];
 const DIETARY_OPTIONS = ["Kosher", "Vegetarian", "Vegan", "Gluten-Free"];
 
 function AddRestaurantPage() {
     const [name, set_name] = useState("");
     const [cuisine, set_cuisine] = useState("");
     const [address, set_address] = useState("");
-    const [openingHours, set_openingHours] = useState("");
+    
+    // Time picker states
+    const [openTime, set_openTime] = useState("09:00");
+    const [closeTime, set_closeTime] = useState("22:00");
+    
     const [image_preview, set_image_preview] = useState("");
     const [rating, set_rating] = useState(0);
     const [selected_dietary, set_selected_dietary] = useState([]);
+    const [error, set_error] = useState(""); 
     
     const image_input_ref = useRef(null);
     const navigate = useNavigate();
@@ -32,16 +37,32 @@ function AddRestaurantPage() {
         );
     }
 
+    // Submit form logic with all required Backend fields
     async function handle_submit(event) {
         event.preventDefault();
+        set_error("");
+
+        if (!name.trim()) { set_error("Restaurant name is required."); return; }
+        if (!cuisine) { set_error("Please select a cuisine type."); return; }
+        if (!address.trim()) { set_error("Address is required."); return; }
+        if (rating === 0) { set_error("Please select a rating."); return; }
+        if (selected_dietary.length === 0) { set_error("Please select at least one dietary."); return; }
+        if (!image_preview) { set_error("Restaurant image is required."); return; }
+
         try {
             await create_restaurant({ 
-                name, cuisine, address, openingHours, 
-                imageUrl: image_preview, dietary: selected_dietary, rating 
+                name: name,
+                cuisine: cuisine, 
+                address: address,
+                openingHours: `${openTime} - ${closeTime}`,
+                imageUrl: image_preview,
+                rating: rating,
+                categories: selected_dietary,
+                geolocation: { lat: 0, lng: 0 }
             });
             navigate("/");
         } catch (err) {
-            console.error("Failed to create restaurant", err);
+            set_error(err.message || "Failed to create restaurant.");
         }
     }
 
@@ -63,12 +84,7 @@ function AddRestaurantPage() {
                     <label className="input-label">Cuisine Type</label>
                     <div className="selection-container">
                         {CUISINE_TYPES.map(type => (
-                            <button 
-                                key={type} 
-                                type="button" 
-                                className={`selection-btn ${cuisine === type ? 'active' : ''}`}
-                                onClick={() => set_cuisine(type)}
-                            >
+                            <button key={type} type="button" className={`selection-btn ${cuisine === type ? 'active' : ''}`} onClick={() => set_cuisine(type)}>
                                 {type}
                             </button>
                         ))}
@@ -76,20 +92,12 @@ function AddRestaurantPage() {
                 </div>
 
                 <Input label="Address" value={address} on_change={(e) => set_address(e.target.value)} />
-                <Input label="Opening Hours" value={openingHours} on_change={(e) => set_openingHours(e.target.value)} />
 
                 <div className="form-group">
-                    <label className="input-label">Rating</label>
-                    <div className="rating-container">
-                        {[1, 2, 3, 4, 5].map(star => (
-                            <span 
-                                key={star} 
-                                onClick={() => set_rating(star)} 
-                                style={{ color: star <= rating ? "#FFD700" : "#ccc" }}
-                            >
-                                ★
-                            </span>
-                        ))}
+                    <label className="input-label">Opening Hours</label>
+                    <div style={{ display: 'flex', gap: '10px', marginTop: '8px' }}>
+                        <input type="time" className="app-input" value={openTime} onChange={(e) => set_openTime(e.target.value)} />
+                        <input type="time" className="app-input" value={closeTime} onChange={(e) => set_closeTime(e.target.value)} />
                     </div>
                 </div>
 
@@ -97,22 +105,35 @@ function AddRestaurantPage() {
                     <label className="input-label">Dietary Options</label>
                     <div className="selection-container">
                         {DIETARY_OPTIONS.map(opt => (
-                            <button 
-                                key={opt} 
-                                type="button" 
-                                className={`selection-btn ${selected_dietary.includes(opt) ? 'active' : ''}`} 
-                                onClick={() => toggle_dietary(opt)}
-                            >
+                            <button key={opt} type="button" className={`selection-btn ${selected_dietary.includes(opt) ? 'active' : ''}`} onClick={() => toggle_dietary(opt)}>
                                 {opt}
                             </button>
                         ))}
                     </div>
                 </div>
 
+                <div className="form-group">
+                    <label className="input-label">Rating</label>
+                    <div className="rating-container">
+                        {[1, 2, 3, 4, 5].map(star => (
+                            <span key={star} onClick={() => set_rating(star)} style={{ color: star <= rating ? "#FFD700" : "#ccc" }}>★</span>
+                        ))}
+                    </div>
+                </div>
+
+                {error && <p className="error-text">{error}</p>}
+
                 <Button type="submit" full_width={true}>Save Restaurant</Button>
-                <Button type="button" onClick={() => navigate(-1)} variant="secondary" style={{ marginTop: '10px' }}>
-                    Cancel
-                </Button>
+                
+                <div style={{ marginTop: '50px', textAlign: 'center' }}>
+                    <Button 
+                        type="button" 
+                        on_click={() => navigate(-1)} 
+                        variant="secondary"
+                    >
+                        Cancel
+                    </Button>
+                </div>
             </form>
         </div>
     );
