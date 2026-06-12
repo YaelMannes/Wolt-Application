@@ -31,6 +31,10 @@ function RestaurantPage() {
         }
     }
 
+    function handle_product_deleted(productId) {
+        set_menu_items(prevItems => prevItems.filter(item => item.id !== productId));
+    }
+
     if (!restaurant) return <div className="page">Loading...</div>;
 
     return (
@@ -72,7 +76,10 @@ function RestaurantPage() {
                 {/* Identical Add Product Button using Home Page classes */}
                 {localStorage.getItem("token") && (
                     <div className="restaurant-card-wrapper" style={{ marginBottom: "20px" }}>
-                        <div className="add-card restaurant-card" onClick={() => navigate(`/add-product/${id}`)}>
+                        <div 
+                            className="add-card restaurant-card" 
+                            onClick={() => navigate(`/restaurants/${id}/add-product`)}
+                        >
                             <div className="plus-icon">+</div>
                             <p className="restaurant-card-title">Add New Product</p>
                         </div>
@@ -80,7 +87,7 @@ function RestaurantPage() {
                 )}
 
                 <div className="menu-grid">
-                    <MenuList items={menu_items} />
+                    <MenuList items={menu_items} on_delete={handle_product_deleted} />
                 </div>
             </main>
         </>

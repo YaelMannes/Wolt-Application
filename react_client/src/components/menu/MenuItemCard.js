@@ -1,19 +1,58 @@
+import { useState } from "react";
+import { delete_product } from "../../services/products_service";
 import Button from "../common/Button";
 import "./MenuItemCard.css";
 
-// Renders a single menu item card.
-function MenuItemCard({ item, on_add_to_cart }) {
+// MenuItemCard: Displays product details with conditional styling for availability.
+function MenuItemCard({ item, on_add_to_cart, on_delete }) {
+    const isLoggedIn = !!localStorage.getItem("token");
+    const [isFavorite, setIsFavorite] = useState(false);
+
+    const handleDelete = async (e) => {
+        e.stopPropagation();
+        if (window.confirm("Are you sure you want to delete this item?")) {
+            try {
+                await delete_product(item.restaurantId, item.id);
+                if (on_delete) on_delete(item.id);
+            } catch (err) {
+                alert("Failed to delete product: " + err.message);
+            }
+        }
+    };
+
     return (
-        <div className="menu-item-card">
-            <img className="menu-item-image" src={item.image} alt={item.name} />
+        <div className={`menu-item-card ${!item.isAvailable ? 'is-unavailable' : ''}`}>
+            {/* Badge is outside the wrapper so it remains unaffected by the grayscale filter */}
+            <div className={`status-badge ${item.isAvailable ? "open" : "closed"}`}>
+                {item.isAvailable ? "AVAILABLE" : "OUT OF STOCK"}
+            </div>
+            
+            <div className="card-actions" onClick={(e) => e.stopPropagation()}>
+                <button onClick={() => setIsFavorite(!isFavorite)} className="action-button">
+                    {isFavorite ? "❤️" : "🤍"}
+                </button>
+                {isLoggedIn && (
+                    <>
+                        <button className="action-button">⚙️</button>
+                        <button onClick={handleDelete} className="action-button">🗑️</button>
+                    </>
+                )}
+            </div>
 
-            <div className="menu-item-content">
-                <h3 className="menu-item-title">{item.name}</h3>
-                <p className="menu-item-description">{item.description}</p>
-
-                <div className="menu-item-footer">
-                    <span className="menu-item-price">₪{item.price}</span>
-                    <Button on_click={() => on_add_to_cart(item)}>Add</Button>
+            {/* Content wrapper: Everything inside this div will turn gray */}
+            <div className="card-content-wrapper">
+                {item.imageUrl && <img className="menu-item-image" src={item.imageUrl} alt={item.name} />}
+                <div className="menu-item-content">
+                    <h3 className="menu-item-title">{item.name}</h3>
+                    <p className="menu-item-description">{item.description}</p>
+                    <div className="menu-item-details">
+                        <p className="menu-item-ingredients"><strong>Ingredients:</strong> {item.ingredients?.join(", ")}</p>
+                        <span className="menu-item-calories">{item.calories} kcal | Prep: {item.preparationTime} min</span>
+                    </div>
+                    <div className="menu-item-footer">
+                        <span className="menu-item-price">₪{item.price}</span>
+                        {item.isAvailable && <Button on_click={() => on_add_to_cart(item)}>Add</Button>}
+                    </div>
                 </div>
             </div>
         </div>
