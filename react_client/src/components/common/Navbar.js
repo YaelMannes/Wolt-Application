@@ -1,9 +1,11 @@
 import { Link } from "react-router-dom";
 import "./Navbar.css";
+import { useTheme } from "../../theme/ThemeContext";
 
 // Renders the main navigation bar.
 function Navbar({ user, on_logout, on_toggle_theme }) {
     const is_logged_in = Boolean(user);
+    const { theme, toggleTheme } = useTheme();
 
     return (
         <nav className="navbar">
@@ -29,8 +31,14 @@ function Navbar({ user, on_logout, on_toggle_theme }) {
                     </>
                 )}
 
-                <button className="theme-button" onClick={on_toggle_theme}>
-                    Theme
+                <button
+                    className="theme-button"
+                    onClick={() => {
+                        if (on_toggle_theme) on_toggle_theme();
+                        toggleTheme();
+                    }}
+                >
+                    {theme === "dark" ? "Dark" : "Light"}
                 </button>
             </div>
 
