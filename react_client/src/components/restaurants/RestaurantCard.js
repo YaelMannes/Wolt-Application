@@ -8,7 +8,9 @@ function RestaurantCard({ restaurant, onDelete }) {
     const user = JSON.parse(localStorage.getItem("user") || "{}");
     const isLoggedIn = !!localStorage.getItem("token");
     const navigate = useNavigate();
-    const [isFavorite, setIsFavorite] = useState(false);
+    const [isFavorite, setIsFavorite] = useState(
+        user.favoriteRestaurants?.includes(restaurant.id) || false
+    );
 
     // Calculate if the restaurant is currently open based on openingHours string
     const checkIsOpen = (hours) => {
@@ -34,6 +36,37 @@ function RestaurantCard({ restaurant, onDelete }) {
     
     // Standard hours
     return currentMinutes >= openMinutes && currentMinutes <= closeMinutes;
+    };
+
+    // Toggle favorite handler
+    const toggleFavorite = (e) => {
+        e.preventDefault();
+        
+        if (!isLoggedIn) {
+            alert("Please login to save favorites!");
+            return;
+        }
+
+        // Get fresh user data from localStorage
+        const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
+        let favorites = currentUser.favoriteRestaurants || [];
+
+        if (isFavorite) {
+
+            // Remove from favorites
+            favorites = favorites.filter(id => id !== restaurant.id);
+        } else {
+
+            // Add to favorites
+            favorites.push(restaurant.id);
+        }
+
+        // Update the user object and save back to localStorage
+        currentUser.favoriteRestaurants = favorites;
+        localStorage.setItem("user", JSON.stringify(currentUser));
+
+        // Update local state to toggle the heart icon
+        setIsFavorite(!isFavorite);
     };
 
     const isOpen = checkIsOpen(restaurant.openingHours);
@@ -71,7 +104,7 @@ function RestaurantCard({ restaurant, onDelete }) {
                 </div>
 
                 <div className="card-actions" onClick={(e) => e.preventDefault()}>
-                    <button onClick={() => setIsFavorite(!isFavorite)} className="action-button">
+                    <button onClick={toggleFavorite} className="action-button">
                         {isFavorite ? "❤️" : "🤍"}
                     </button>
                     {isOwner && (

@@ -6,8 +6,46 @@ import "./MenuItemCard.css";
 
 // MenuItemCard: Displays product details with conditional styling and dietary tags.
 function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner }) {
-    const [isFavorite, setIsFavorite] = useState(false);
     const navigate = useNavigate();
+
+    // Retrieve user from localStorage
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
+    const isLoggedIn = !!localStorage.getItem("token");
+
+    // Check if this product ID is in the user's favoriteProducts array
+    const [isFavorite, setIsFavorite] = useState(
+        user.favoriteProducts?.includes(item.id) || false
+    );
+
+    const toggleFavorite = (e) => {
+        e.stopPropagation();
+        
+        if (!isLoggedIn) {
+            alert("Please login to save favorites!");
+            return;
+        }
+
+        // Get fresh user data
+        const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
+        let favorites = currentUser.favoriteProducts || [];
+
+        if (isFavorite) {
+
+            // Remove product Id from favorites
+            favorites = favorites.filter(id => id !== item.id);
+        } else {
+
+            // Add product Id to favorites
+            favorites.push(item.id);
+        }
+
+        // Update localStorage
+        currentUser.favoriteProducts = favorites;
+        localStorage.setItem("user", JSON.stringify(currentUser));
+
+        // Update local state
+        setIsFavorite(!isFavorite);
+    };
 
     const handleDelete = async (e) => {
         e.stopPropagation();
@@ -29,7 +67,7 @@ function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner }) {
             </div>
             
             <div className="card-actions" onClick={(e) => e.stopPropagation()}>
-                <button onClick={() => setIsFavorite(!isFavorite)} className="action-button">
+                <button onClick={toggleFavorite} className="action-button">
                     {isFavorite ? "❤️" : "🤍"}
                 </button>
                 {isOwner && (
