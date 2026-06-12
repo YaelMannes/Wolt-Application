@@ -15,6 +15,12 @@ function RestaurantPage() {
     const [menu_items, set_menu_items] = useState([]);
     const user = JSON.parse(localStorage.getItem("user") || "{}");
 
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        navigate("/login");
+    };
+
     useEffect(() => {
         load_data();
     }, [id]);
@@ -45,7 +51,10 @@ function RestaurantPage() {
 
     return (
         <>
-            <Navbar user={localStorage.getItem("token") ? { display_name: "User" } : null} />
+            <Navbar 
+                user={localStorage.getItem("token") ? { display_name: "User" } : null} 
+                on_logout={handleLogout} 
+            />
 
             <main className="page">
                 <section className="home-hero">
