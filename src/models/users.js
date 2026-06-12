@@ -42,6 +42,20 @@ class UserModel extends IUserModel {
     findUserByUsername(username) {
         return this.users.find(user => user.username === username);
     }
+
+    // Updates an existing user record.
+    updateUser(id, updatedFields) {
+        const index = this.users.findIndex(user => user.id === String(id));
+
+        if (index !== -1) {
+
+            // Apply the updates to the existing user object
+            this.users[index] = { ...this.users[index], ...updatedFields };
+            return this.users[index];
+        }
+        
+        return null;
+    }
 }
 
 // Export a singleton instance of the user model class.

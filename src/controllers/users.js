@@ -25,7 +25,7 @@ const createUser = async (req, res) => {
         favoriteProducts: []
     };
 
-    const newUser = await User.createUser(req.body);
+    const newUser = await User.createUser(userData);
     return res.status(201).location(`/api/users/${newUser.id}`).end();
 };
 
@@ -43,7 +43,27 @@ const getUserById = async (req, res) => {
     res.status(200).json(safeUser);
 };
 
+// PATCH /api/users/:id/favorites
+const updateUserFavorites = async (req, res) => {
+    const { id } = req.params;
+    const { favoriteRestaurants, favoriteProducts } = req.body;
+
+    // We use the service to update the user in the model
+    const updatedUser = await User.updateUser(id, {
+        favoriteRestaurants,
+        favoriteProducts
+    });
+
+    if (!updatedUser) {
+        return res.status(404).json({ error: "User not found" });
+    }
+
+    const { password, ...safeUser } = updatedUser;
+    res.status(200).json(safeUser);
+};
+
 module.exports = {
     createUser,
-    getUserById
+    getUserById,
+    updateUserFavorites
 };

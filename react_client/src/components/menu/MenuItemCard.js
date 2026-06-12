@@ -1,23 +1,31 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { delete_product } from "../../services/products_service";
 import Button from "../common/Button";
 import "./MenuItemCard.css";
 
-// MenuItemCard: Displays product details with conditional styling and dietary tags.
 function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner }) {
     const navigate = useNavigate();
 
-    // Retrieve user from localStorage
+    // Retrieve user and login status from localStorage
     const user = JSON.parse(localStorage.getItem("user") || "{}");
     const isLoggedIn = !!localStorage.getItem("token");
 
-    // Check if this product ID is in the user's favoriteProducts array
+    const checkIsFavorite = () => {
+        const user = JSON.parse(localStorage.getItem("user") || "{}");
+        return user.favoriteProducts?.includes(item.id) || false;
+    };
+
+    // Initialize state: Check if this product ID is in the user's favoriteProducts array
     const [isFavorite, setIsFavorite] = useState(
         user.favoriteProducts?.includes(item.id) || false
     );
 
-    const toggleFavorite = (e) => {
+    useEffect(() => {
+        setIsFavorite(checkIsFavorite());
+    }, [item.id]);
+
+    const toggleFavorite = async (e) => {
         e.stopPropagation();
         
         if (!isLoggedIn) {
@@ -25,26 +33,41 @@ function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner }) {
             return;
         }
 
-        // Get fresh user data
+        // Get fresh user data from localStorage
         const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
         let favorites = currentUser.favoriteProducts || [];
 
+        // Logic to toggle favorite status
         if (isFavorite) {
-
-            // Remove product Id from favorites
             favorites = favorites.filter(id => id !== item.id);
         } else {
-
-            // Add product Id to favorites
             favorites.push(item.id);
         }
 
-        // Update localStorage
-        currentUser.favoriteProducts = favorites;
-        localStorage.setItem("user", JSON.stringify(currentUser));
+        // Send updated favorites to the server
+        try {
+        const response = await fetch(`http://localhost:8080/api/users/${currentUser.id}/favorites`, {                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    favoriteRestaurants: currentUser.favoriteRestaurants || [], 
+                    favoriteProducts: favorites 
+                })
+            });
 
-        // Update local state
-        setIsFavorite(!isFavorite);
+            if (response.ok) {
+                const updatedUser = await response.json();
+                
+                // Update localStorage with the latest data from the server
+                localStorage.setItem("user", JSON.stringify(updatedUser));
+                
+                // Update local state to reflect the change
+                setIsFavorite(!isFavorite);
+            } else {
+                alert("Failed to sync favorites with server.");
+            }
+        } catch (err) {
+            console.error("Error updating favorites:", err);
+        }
     };
 
     const handleDelete = async (e) => {
@@ -61,12 +84,12 @@ function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner }) {
 
     return (
         <div className={`menu-item-card ${!item.isAvailable ? 'is-unavailable' : ''}`}>
-            {/* Status badge remains unaffected by the grayscale filter */}
             <div className={`status-badge ${item.isAvailable ? "open" : "closed"}`}>
                 {item.isAvailable ? "AVAILABLE" : "OUT OF STOCK"}
             </div>
             
             <div className="card-actions" onClick={(e) => e.stopPropagation()}>
+                {/* Button triggers the async toggleFavorite function */}
                 <button onClick={toggleFavorite} className="action-button">
                     {isFavorite ? "❤️" : "🤍"}
                 </button>
@@ -89,7 +112,6 @@ function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner }) {
                 <div className="menu-item-content">
                     <h3 className="menu-item-title">{item.name}</h3>
                     
-                    {/* Display dietary */}
                     {item.dietaryInfo && item.dietaryInfo.length > 0 && (
                         <div className="dietary-tags" style={{ display: 'flex', gap: '5px', marginBottom: '8px' }}>
                             {item.dietaryInfo.map(info => (
