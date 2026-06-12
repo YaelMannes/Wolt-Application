@@ -7,7 +7,6 @@ import { get_restaurant_by_id } from "../services/restaurants_service";
 import { get_products_by_restaurant } from "../services/products_service";
 import "./RestaurantPage.css";
 
-// RestaurantPage: Displays restaurant details and its product menu.
 function RestaurantPage() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -38,7 +37,6 @@ function RestaurantPage() {
         }
     }
 
-    // Filters out the deleted item from the local state to trigger a re-render
     function handle_product_deleted(productId) {
         set_menu_items(prevItems => prevItems.filter(item => String(item.id) !== String(productId)));
     }
@@ -57,12 +55,14 @@ function RestaurantPage() {
             />
 
             <main className="page">
+                {/* Original Hero Section Kept */}
                 <section className="home-hero">
                     <h1 className="home-hero-title">Food delivered near you</h1>
                     <p className="home-hero-text">Discover restaurants, dishes, and quick delivery options.</p>
                     <SearchBar />
                 </section>
 
+                {/* Upgraded Restaurant Card Section */}
                 <section className="wolt-restaurant-card">
                     <div className="card-image-container">
                         <img src={restaurant.imageUrl} alt={restaurant.name} />
@@ -87,23 +87,15 @@ function RestaurantPage() {
                 <h2 className="section-title">Menu</h2>
                 
                 {isOwner && (
-                        <div className="restaurant-card-wrapper" style={{ marginBottom: "20px" }}>
-                            <div 
-                                className="add-card restaurant-card" 
-                                onClick={() => navigate(`/restaurants/${id}/add-product`)}
-                            >
-                                <div className="plus-icon">+</div>
-                                <p className="restaurant-card-title">Add New Product</p>
-                            </div>
+                    <div className="restaurant-card-wrapper" style={{ marginBottom: "20px" }}>
+                        <div className="add-card restaurant-card" onClick={() => navigate(`/restaurants/${id}/add-product`)}>
+                            <div className="plus-icon">+</div>
+                            <p className="restaurant-card-title">Add New Product</p>
                         </div>
+                    </div>
                 )}
 
-                {/* Directly rendering MenuList without an extra wrapper div */}
-                <MenuList 
-                    items={menu_items} 
-                    on_delete={handle_product_deleted} 
-                    isOwner={isOwner}
-                />
+                <MenuList items={menu_items} on_delete={handle_product_deleted} isOwner={isOwner} />
             </main>
         </>
     );
