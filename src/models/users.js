@@ -11,6 +11,7 @@ class UserModel extends IUserModel {
 
     // Registers and saves a new user record.
     createUser(user) {
+
         // Construct the final user object, enforcing required fields and handling optional fields
         const newUser = {
             id: randomUUID(),
@@ -20,8 +21,13 @@ class UserModel extends IUserModel {
             phone: user.phone || null,
             address: user.address || null,
             email: user.email || null,
-            image: user.image
+            image: user.image,
+            role: user.role || 'regular',
+            geolocation: user.geolocation || { lat: 0, lng: 0 },
+            favoriteRestaurants: user.favoriteRestaurants || [],
+            favoriteProducts: user.favoriteProducts || []
         };
+        
         // Persist the user data to the in memory array
         this.users.push(newUser);
         return newUser;

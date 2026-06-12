@@ -2,12 +2,12 @@ const User = require('../services/users');
 
 // POST /api/users
 const createUser = async (req, res) => {
-    const { username, password, name, phone, address, email, image } = req.body;
+    const { username, password, name, phone, address, email, image, role, geolocation } = req.body;
 
     // Validate required fields
-    if (!username || !password || !name || !phone || !address || !image) {
+    if (!username || !password || !name || !phone || !address || !image || !role || !geolocation) {
         return res.status(400).json({
-            error: "Username, password, name, phone, address and image are required"
+            error: "Username, password, name, phone, address, image, role, geolocation are required"
         });
     }
 
@@ -17,6 +17,13 @@ const createUser = async (req, res) => {
     if (existingUser) {
         return res.status(400).json({ error: "Username already exists" });
     }
+
+    // Added favorites lists
+    const userData = {
+        ...req.body,
+        favoriteRestaurants: [],
+        favoriteProducts: []
+    };
 
     const newUser = await User.createUser(req.body);
     return res.status(201).location(`/api/users/${newUser.id}`).end();
