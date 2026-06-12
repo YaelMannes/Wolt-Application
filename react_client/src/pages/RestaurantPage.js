@@ -7,7 +7,7 @@ import { get_restaurant_by_id } from "../services/restaurants_service";
 import { get_products_by_restaurant } from "../services/products_service";
 import "./RestaurantPage.css";
 
-// RestaurantPage: Displays detailed restaurant info and menu with consistent Home Page design.
+// RestaurantPage: Displays restaurant details and its product menu.
 function RestaurantPage() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -31,8 +31,9 @@ function RestaurantPage() {
         }
     }
 
+    // Filters out the deleted item from the local state to trigger a re-render
     function handle_product_deleted(productId) {
-        set_menu_items(prevItems => prevItems.filter(item => item.id !== productId));
+        set_menu_items(prevItems => prevItems.filter(item => String(item.id) !== String(productId)));
     }
 
     if (!restaurant) return <div className="page">Loading...</div>;
@@ -42,14 +43,12 @@ function RestaurantPage() {
             <Navbar user={localStorage.getItem("token") ? { display_name: "User" } : null} />
 
             <main className="page">
-                {/* Home Page Hero Section */}
                 <section className="home-hero">
                     <h1 className="home-hero-title">Food delivered near you</h1>
                     <p className="home-hero-text">Discover restaurants, dishes, and quick delivery options.</p>
                     <SearchBar />
                 </section>
 
-                {/* Restaurant Detail Card */}
                 <section className="wolt-restaurant-card">
                     <div className="card-image-container">
                         <img src={restaurant.imageUrl} alt={restaurant.name} />
@@ -73,7 +72,6 @@ function RestaurantPage() {
 
                 <h2 className="section-title">Menu</h2>
                 
-                {/* Identical Add Product Button using Home Page classes */}
                 {localStorage.getItem("token") && (
                     <div className="restaurant-card-wrapper" style={{ marginBottom: "20px" }}>
                         <div 
@@ -86,8 +84,11 @@ function RestaurantPage() {
                     </div>
                 )}
 
-                <div className="menu-grid">
-                    <MenuList items={menu_items} on_delete={handle_product_deleted} />                </div>
+                {/* Directly rendering MenuList without an extra wrapper div */}
+                <MenuList 
+                    items={menu_items} 
+                    on_delete={handle_product_deleted} 
+                />
             </main>
         </>
     );

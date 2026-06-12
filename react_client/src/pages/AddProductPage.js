@@ -5,13 +5,16 @@ import Input from "../components/common/Input";
 import { create_product } from "../services/products_service";
 import "./AddRestaurantPage.css";
 
+// Constants for form selection
 const CATEGORIES = ["Appetizers", "Main Course", "Dessert", "Drinks", "Salads", "Sushi"];
+const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian"];
 
 function AddProductPage() {
     const { id } = useParams();
     const restaurantId = id;
     const navigate = useNavigate();
 
+    // Form state management
     const [name, set_name] = useState("");
     const [description, set_description] = useState("");
     const [price, set_price] = useState("");
@@ -20,10 +23,18 @@ function AddProductPage() {
     const [category, set_category] = useState("");
     const [preparationTime, set_preparationTime] = useState("");
     const [isAvailable, set_isAvailable] = useState(true);
+    const [dietaryInfo, set_dietaryInfo] = useState([]); // New state for dietary options
     
     const [image_preview, set_image_preview] = useState("");
     const image_input_ref = useRef(null);
     const [error, set_error] = useState("");
+
+    // Toggle logic for dietary info (multi-select)
+    const toggle_dietary = (option) => {
+        set_dietaryInfo(prev => 
+            prev.includes(option) ? prev.filter(item => item !== option) : [...prev, option]
+        );
+    };
 
     function handle_image_change(event) {
         const file = event.target.files?.[0];
@@ -34,14 +45,10 @@ function AddProductPage() {
         event.preventDefault();
         set_error("");
 
-        // Detailed form validation
+        // Basic form validation
         if (!name.trim()) { set_error("Product name is required."); return; }
-        if (!description.trim()) { set_error("Description is required."); return; }
         if (!price || parseFloat(price) <= 0) { set_error("Please enter a valid price."); return; }
-        if (!calories || parseInt(calories) < 0) { set_error("Please enter valid calories."); return; }
-        if (!ingredients.trim()) { set_error("Please list at least one ingredient."); return; }
         if (!category) { set_error("Please select a category."); return; }
-        if (!preparationTime || parseInt(preparationTime) <= 0) { set_error("Please enter valid preparation time."); return; }
         if (!image_preview) { set_error("Product image is required."); return; }
 
         try {
@@ -49,11 +56,12 @@ function AddProductPage() {
                 name,
                 description,
                 price: parseFloat(price),
-                calories: parseInt(calories),
+                calories: parseInt(calories) || 0,
                 ingredients: ingredients.split(",").map(i => i.trim()),
                 category,
-                preparationTime: parseInt(preparationTime),
+                preparationTime: parseInt(preparationTime) || 0,
                 isAvailable,
+                dietaryInfo, // Include the new dietary information
                 imageUrl: image_preview
             });
             navigate(`/restaurants/${restaurantId}`);
@@ -67,7 +75,7 @@ function AddProductPage() {
             <form className="form-container" onSubmit={handle_submit}>
                 <h1 className="auth-title">Add New Product</h1>
 
-                {/* Image Upload */}
+                {/* Image Upload section */}
                 {image_preview && <img className="register-image-preview" src={image_preview} alt="Preview" />}
                 <div className="register-upload-box" onClick={() => image_input_ref.current?.click()}>
                     <span className="register-upload-icon">+</span>
@@ -85,12 +93,30 @@ function AddProductPage() {
 
                 <Input label="Ingredients (comma separated)" value={ingredients} on_change={(e) => set_ingredients(e.target.value)} />
                 
+                {/* Category selection */}
                 <div className="form-group">
                     <label className="input-label">Category</label>
                     <div className="selection-container">
                         {CATEGORIES.map(cat => (
                             <button key={cat} type="button" className={`selection-btn ${category === cat ? 'active' : ''}`} onClick={() => set_category(cat)}>
                                 {cat}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Dietary info selection */}
+                <div className="form-group">
+                    <label className="input-label">Dietary Info</label>
+                    <div className="selection-container">
+                        {DIETARY_OPTIONS.map(option => (
+                            <button 
+                                key={option} 
+                                type="button" 
+                                className={`selection-btn ${dietaryInfo.includes(option) ? 'active' : ''}`} 
+                                onClick={() => toggle_dietary(option)}
+                            >
+                                {option}
                             </button>
                         ))}
                     </div>
