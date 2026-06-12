@@ -5,8 +5,7 @@ import Button from "../common/Button";
 import "./MenuItemCard.css";
 
 // MenuItemCard: Displays product details with conditional styling and dietary tags.
-function MenuItemCard({ item, on_add_to_cart, on_delete }) {
-    const isLoggedIn = !!localStorage.getItem("token");
+function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner }) {
     const [isFavorite, setIsFavorite] = useState(false);
     const navigate = useNavigate();
 
@@ -33,7 +32,7 @@ function MenuItemCard({ item, on_add_to_cart, on_delete }) {
                 <button onClick={() => setIsFavorite(!isFavorite)} className="action-button">
                     {isFavorite ? "❤️" : "🤍"}
                 </button>
-                {isLoggedIn && (
+                {isOwner && (
                     <>
                         <button 
                             onClick={() => navigate(`/restaurants/${item.restaurantId}/edit-product/${item.id}`)} 
@@ -41,7 +40,6 @@ function MenuItemCard({ item, on_add_to_cart, on_delete }) {
                         >
                             ⚙️
                         </button>
-                        
                         <button onClick={handleDelete} className="action-button">🗑️</button>
                     </>
                 )}
@@ -53,7 +51,7 @@ function MenuItemCard({ item, on_add_to_cart, on_delete }) {
                 <div className="menu-item-content">
                     <h3 className="menu-item-title">{item.name}</h3>
                     
-                    {/* Display dietary info as small tags */}
+                    {/* Display dietary */}
                     {item.dietaryInfo && item.dietaryInfo.length > 0 && (
                         <div className="dietary-tags" style={{ display: 'flex', gap: '5px', marginBottom: '8px' }}>
                             {item.dietaryInfo.map(info => (

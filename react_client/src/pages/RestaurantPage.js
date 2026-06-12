@@ -13,6 +13,7 @@ function RestaurantPage() {
     const navigate = useNavigate();
     const [restaurant, set_restaurant] = useState(null);
     const [menu_items, set_menu_items] = useState([]);
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
 
     useEffect(() => {
         load_data();
@@ -35,6 +36,10 @@ function RestaurantPage() {
     function handle_product_deleted(productId) {
         set_menu_items(prevItems => prevItems.filter(item => String(item.id) !== String(productId)));
     }
+
+    const isOwner = user.role === "restaurant_owner" && 
+                    restaurant && 
+                    String(restaurant.ownerId) === String(user.id);
 
     if (!restaurant) return <div className="page">Loading...</div>;
 
@@ -72,22 +77,23 @@ function RestaurantPage() {
 
                 <h2 className="section-title">Menu</h2>
                 
-                {localStorage.getItem("token") && (
-                    <div className="restaurant-card-wrapper" style={{ marginBottom: "20px" }}>
-                        <div 
-                            className="add-card restaurant-card" 
-                            onClick={() => navigate(`/restaurants/${id}/add-product`)}
-                        >
-                            <div className="plus-icon">+</div>
-                            <p className="restaurant-card-title">Add New Product</p>
+                {isOwner && (
+                        <div className="restaurant-card-wrapper" style={{ marginBottom: "20px" }}>
+                            <div 
+                                className="add-card restaurant-card" 
+                                onClick={() => navigate(`/restaurants/${id}/add-product`)}
+                            >
+                                <div className="plus-icon">+</div>
+                                <p className="restaurant-card-title">Add New Product</p>
+                            </div>
                         </div>
-                    </div>
                 )}
 
                 {/* Directly rendering MenuList without an extra wrapper div */}
                 <MenuList 
                     items={menu_items} 
                     on_delete={handle_product_deleted} 
+                    isOwner={isOwner}
                 />
             </main>
         </>
