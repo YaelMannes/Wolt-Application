@@ -6,8 +6,8 @@ import { create_product } from "../services/products_service";
 import "./AddRestaurantPage.css";
 
 // Constants for form selection
-const CATEGORIES = ["Appetizers", "Main Course", "Dessert", "Drinks", "Salads", "Sushi"];
-const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian"];
+const CATEGORIES = ["Appetizers", "Breakfast", "Main Course","Soups", "Dessert", "Salads", "Drinks", "Alcoholic Beverages",  "Sushi", "Combo"];
+const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free", "Special" ];
 
 function AddProductPage() {
     const { id } = useParams();
@@ -91,7 +91,7 @@ function AddProductPage() {
                     <Input label="Calories" type="number" value={calories} on_change={(e) => set_calories(e.target.value)} />
                 </div>
 
-                <Input label="Ingredients (comma separated)" value={ingredients} on_change={(e) => set_ingredients(e.target.value)} />
+                <Input label="Ingredients" value={ingredients} on_change={(e) => set_ingredients(e.target.value)} />
                 
                 {/* Category selection */}
                 <div className="form-group">

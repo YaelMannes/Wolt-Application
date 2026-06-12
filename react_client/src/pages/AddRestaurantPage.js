@@ -7,7 +7,7 @@ import "./RegisterPage.css";
 import "./AddRestaurantPage.css"; 
 
 const CUISINE_TYPES = ["Italian", "Asian", "Burger", "Mexican", "Middle Eastern", "Fast Food", "Fine Dining", "Cafe", "Pub"];
-const DIETARY_OPTIONS = ["Kosher", "Vegetarian", "Vegan", "Gluten-Free"];
+const DIETARY_OPTIONS = ["Kosher", "Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free" ];
 const PHONE_PREFIXES = ["050", "052", "053", "054", "055", "056", "057", "058", "059"];
 
 // AddRestaurantPage component: Handles the creation of a new restaurant with professional form validation.

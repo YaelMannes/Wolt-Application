@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { delete_product } from "../../services/products_service";
 import Button from "../common/Button";
 import "./MenuItemCard.css";
@@ -7,6 +8,7 @@ import "./MenuItemCard.css";
 function MenuItemCard({ item, on_add_to_cart, on_delete }) {
     const isLoggedIn = !!localStorage.getItem("token");
     const [isFavorite, setIsFavorite] = useState(false);
+    const navigate = useNavigate();
 
     const handleDelete = async (e) => {
         e.stopPropagation();
@@ -33,7 +35,13 @@ function MenuItemCard({ item, on_add_to_cart, on_delete }) {
                 </button>
                 {isLoggedIn && (
                     <>
-                        <button className="action-button">⚙️</button>
+                        <button 
+                            onClick={() => navigate(`/restaurants/${item.restaurantId}/edit-product/${item.id}`)} 
+                            className="action-button"
+                        >
+                            ⚙️
+                        </button>
+                        
                         <button onClick={handleDelete} className="action-button">🗑️</button>
                     </>
                 )}

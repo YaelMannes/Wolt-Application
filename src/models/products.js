@@ -81,10 +81,10 @@ class ProductModel extends IProductModel {
             calories: calories || this.products[index].calories,
             ingredients: ingredients || this.products[index].ingredients,
             category: category || this.products[index].category,
-            isAvailable: isAvailable || this.products[index].isAvailable,
-            dietaryInfo: dietaryInfo || this.products[index].dietaryInfo,
-            preparationTime: preparationTime || this.products[index].preparationTime,
-            imageUrl: imageUrl || this.products[index].imageUrl
+            isAvailable: isAvailable !== undefined ? isAvailable : this.products[index].isAvailable,
+            dietaryInfo: dietaryInfo !== undefined ? dietaryInfo : this.products[index].dietaryInfo,
+            preparationTime: preparationTime !== undefined ? preparationTime : this.products[index].preparationTime,
+            imageUrl: imageUrl !== undefined ? imageUrl : this.products[index].imageUrl
         };
 
         return this.products[index];
