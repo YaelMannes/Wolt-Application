@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-
 import { useNavigate } from "react-router-dom";
 import Navbar from "../components/common/Navbar";
 import SearchBar from "../components/common/SearchBar";
@@ -16,11 +15,15 @@ function HomePage() {
     const [loading, set_loading] = useState(false);
     const [error, set_error] = useState("");
     const navigate = useNavigate();
+    
+    // Parse the user object from localStorage to access roles and ID
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
 
     useEffect(() => {
         load_restaurants();
     }, []);
 
+    // Load all restaurants from the API
     async function load_restaurants() {
         set_loading(true);
         set_error("");
@@ -36,8 +39,8 @@ function HomePage() {
         }
     }
 
+    // Handle search functionality
     async function handle_search() {
-        // TODO: Match search response to your server.
         try {
             const data = await search_items(search_value);
             set_restaurants(data.restaurants || data);
@@ -47,17 +50,13 @@ function HomePage() {
         }
     }
 
+    // Update state after removing a restaurant
     async function handleRemoveRestaurant(id) {
         set_restaurants((prev) => prev.filter((r) => r.id !== id));
-}
+    }
+
     const categories = [
-        "All",
-        "Kosher",
-        "Vegetarian",
-        "Asian",
-        "Mexican",
-        "Italian",
-        "Gluten Free",
+        "All", "Kosher", "Vegetarian", "Asian", "Mexican", "Italian", "Gluten Free",
     ];
 
     const normalize = (s) => (s || "").toString().toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -68,49 +67,51 @@ function HomePage() {
             : restaurants.filter((r) => normalize(r.category) === normalize(selectedCategory));
 
     return (
-    <>
-    <Navbar
-        user={localStorage.getItem("token") ? { display_name: "User" } : null}
-        on_logout={() => {
-            localStorage.removeItem("token");
-            window.location.href = "/login";
-        }}
-    />
+        <>
+            <Navbar
+                user={localStorage.getItem("token") ? { display_name: "User" } : null}
+                on_logout={() => {
+                    localStorage.removeItem("token");
+                    localStorage.removeItem("user");
+                    window.location.href = "/login";
+                }}
+            />
 
-        <main className="page">
-            <section className="home-hero">
-                <h1 className="home-hero-title">Food delivered near you</h1>
-                <p className="home-hero-text">Discover restaurants, dishes, and quick delivery options.</p>
-                <SearchBar
-                    value={search_value}
-                    on_change={(e) => set_search_value(e.target.value)}
-                    on_search={handle_search}
-                />
-            </section>
+            <main className="page">
+                <section className="home-hero">
+                    <h1 className="home-hero-title">Food delivered near you</h1>
+                    <p className="home-hero-text">Discover restaurants, dishes, and quick delivery options.</p>
+                    <SearchBar
+                        value={search_value}
+                        on_change={(e) => set_search_value(e.target.value)}
+                        on_search={handle_search}
+                    />
+                </section>
 
-            {error && <p className="error-text">{error}</p>}
-            {loading && <div className="empty-state">Loading restaurants...</div>}
+                {error && <p className="error-text">{error}</p>}
+                {loading && <div className="empty-state">Loading restaurants...</div>}
 
-            <div className="category-row" aria-label="Categories">
-                {categories.map((c) => (
-                    <div
-                        key={c}
-                        className={`category-pill ${c === selectedCategory ? "active" : ""}`}
-                        onClick={() => set_selectedCategory(c)}
-                        role="button"
-                        tabIndex={0}
-                        onKeyDown={(e) => {
-                            if (e.key === "Enter" || e.key === " ") set_selectedCategory(c);
-                        }}
-                    >
-                        {c}
-                    </div>
-                ))}
-            </div>
+                <div className="category-row" aria-label="Categories">
+                    {categories.map((c) => (
+                        <div
+                            key={c}
+                            className={`category-pill ${c === selectedCategory ? "active" : ""}`}
+                            onClick={() => set_selectedCategory(c)}
+                            role="button"
+                            tabIndex={0}
+                            onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") set_selectedCategory(c);
+                            }}
+                        >
+                            {c}
+                        </div>
+                    ))}
+                </div>
 
-            <h2 className="section-title">Popular restaurants</h2>
+                <h2 className="section-title">Popular restaurants</h2>
 
-            {localStorage.getItem("token") && (
+                {/* Only display 'Add New Restaurant' card if the user is a restaurant owner */}
+                {user.role === "restaurant_owner" && (
                     <div className="restaurant-card-wrapper" style={{ marginBottom: "20px" }}>
                         <div className="add-card restaurant-card" onClick={() => navigate("/add-restaurant")}>
                             <div className="plus-icon">+</div>
@@ -119,12 +120,12 @@ function HomePage() {
                     </div>
                 )}
 
-            <RestaurantList 
-                restaurants={displayedRestaurants} 
-                onDelete={handleRemoveRestaurant} 
-            />
-        </main>
-    </>
+                <RestaurantList 
+                    restaurants={displayedRestaurants} 
+                    onDelete={handleRemoveRestaurant} 
+                />
+            </main>
+        </>
     );
 }
 
