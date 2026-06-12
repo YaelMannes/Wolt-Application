@@ -17,7 +17,7 @@
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  height: 400px; 
+  height: 400px;
   width: 100%;
 }
 
@@ -32,7 +32,7 @@
   opacity: 0.8;
 }
 
-/* Ensure action buttons remain colorful */
+/* Action buttons at the top right */
 .card-actions {
   position: absolute;
   top: 10px;
@@ -56,35 +56,108 @@
   transition: transform 0.2s ease;
 }
 
-.action-button:hover { transform: scale(1.2); }
+.action-button:hover {
+  transform: scale(1.2);
+}
 
 /* Status badge */
 .status-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    padding: 4px 8px;
-    border-radius: 12px;
-    font-size: 10px;
-    font-weight: bold;
-    color: white;
-    z-index: 5;
-    text-transform: uppercase;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+  z-index: 5;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
-.status-badge.open { background-color: #4caf50; }
-.status-badge.closed { background-color: #f44336; }
+.status-badge.open {
+  background-color: #4caf50;
+}
 
-/* Existing card inner styles */
-.restaurant-card-image { width: 100%; height: 180px; object-fit: cover; display: block; }
-.restaurant-card-content { padding: 15px; flex-grow: 1; display: flex; flex-direction: column; }
-.restaurant-card-title { font-size: 18px; font-weight: 900; margin: 0 0 6px; }
-.restaurant-card-description { font-size: 14px; color: var(--color-text-muted); margin: 0 0 10px; }
-.restaurant-rating { color: #FFD700; font-size: 16px; margin: 8px 0; }
-.restaurant-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-.tag { background-color: #f0f0f0; padding: 4px 8px; border-radius: 12px; font-size: 11px; color: #333; border: 1px solid #ddd; }
-.restaurant-card-meta { margin-top: auto; display: flex; flex-direction: column; gap: 8px; color: var(--color-text-muted); font-size: 13px; padding-top: 10px; border-top: 1px solid #eee; }
-.meta-row { display: flex; justify-content: space-between; align-items: center; width: 100%; }
-.meta-address { font-weight: 500; }
-.phone-text, .opening-hours { color: #555; font-weight: 500; font-size: 13px; }
+.status-badge.closed {
+  background-color: #f44336;
+}
+
+/* Image styling */
+.restaurant-card-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Card content and inner elements */
+.restaurant-card-content {
+  padding: 15px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.restaurant-card-title {
+  font-size: 18px;
+  font-weight: 900;
+  margin: 0 0 6px;
+}
+
+.restaurant-card-description {
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin: 0 0 10px;
+}
+
+.restaurant-rating {
+  color: #FFD700;
+  font-size: 16px;
+  margin: 8px 0;
+}
+
+.restaurant-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.tag {
+  background-color: #f0f0f0;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  color: #333;
+  border: 1px solid #ddd;
+}
+
+.restaurant-card-meta {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  padding-top: 10px;
+  border-top: 1px solid #eee;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.meta-address {
+  font-weight: 500;
+}
+
+.phone-text,
+.opening-hours {
+  color: #555;
+  font-weight: 500;
+  font-size: 13px;
+}

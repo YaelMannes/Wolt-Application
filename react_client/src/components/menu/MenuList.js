@@ -1,7 +1,7 @@
 import MenuItemCard from "./MenuItemCard";
 
 // Renders the menu items of a restaurant.
-function MenuList({ items, on_add_to_cart }) {
+function MenuList({ items, on_add_to_cart, on_delete }) {
     if (!items || items.length === 0) {
         return <div className="empty-state">No menu items found.</div>;
     }
@@ -9,7 +9,12 @@ function MenuList({ items, on_add_to_cart }) {
     return (
         <div className="grid menu-grid">
             {items.map((item) => (
-                <MenuItemCard key={item.id} item={item} on_add_to_cart={on_add_to_cart} />
+                <MenuItemCard
+                    key={item.id}
+                    item={item}
+                    on_add_to_cart={on_add_to_cart} 
+                    on_delete={on_delete}
+                />
             ))}
         </div>
     );

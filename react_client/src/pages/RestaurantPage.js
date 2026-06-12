@@ -87,8 +87,7 @@ function RestaurantPage() {
                 )}
 
                 <div className="menu-grid">
-                    <MenuList items={menu_items} on_delete={handle_product_deleted} />
-                </div>
+                    <MenuList items={menu_items} on_delete={handle_product_deleted} />                </div>
             </main>
         </>
     );
