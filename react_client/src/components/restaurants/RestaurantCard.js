@@ -1,13 +1,19 @@
 import { Link, useNavigate } from "react-router-dom";
 import { useState, useEffect } from "react";
 import { delete_restaurant } from "../../services/restaurants_service";
+import { calculateDistance } from "../../utils/distanceUtils";
 import "./RestaurantCard.css";
 
 // RestaurantCard: Displays restaurant details with status-based graying effect.
-function RestaurantCard({ restaurant, onDelete }) {
+function RestaurantCard({ restaurant, userLocation, onDelete }) {
     const user = JSON.parse(localStorage.getItem("user") || "{}");
     const isLoggedIn = !!localStorage.getItem("token");
     const navigate = useNavigate();
+
+    // Calculate the distance between restaurant to user
+    const distance = userLocation && restaurant.geolocation 
+        ? calculateDistance(userLocation, restaurant.geolocation) 
+        : null;
     
     // Helper to check if restaurant is in user's favorites
     const checkIsFavorite = () => {
@@ -159,6 +165,10 @@ function RestaurantCard({ restaurant, onDelete }) {
 
                         <div className="restaurant-card-meta">
                             <div className="meta-address">📍 {restaurant.address}</div>
+                            {distance && (
+                                <div className="meta-distance">🏃 {distance} km away</div>
+                            )}
+                            
                             <div className="meta-row">
                                 {restaurant.phone && <span className="phone-text">📞 {restaurant.phone}</span>}
                                 <span className="opening-hours">🕒 {restaurant.openingHours}</span>

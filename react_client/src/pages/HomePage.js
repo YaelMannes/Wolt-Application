@@ -13,6 +13,7 @@ function HomePage() {
     const [search_value, set_search_value] = useState("");
     const [selectedCategory, set_selectedCategory] = useState("All");
     const [loading, set_loading] = useState(false);
+    const [userLocation, setUserLocation] = useState(null);
     const [error, set_error] = useState("");
     const navigate = useNavigate();
     
@@ -20,7 +21,14 @@ function HomePage() {
     const user = JSON.parse(localStorage.getItem("user") || "{}");
 
     useEffect(() => {
+
+        // Load all restaurants from the database
         load_restaurants();
+
+        // Use the manually provided location from the stored user object
+        if (user && user.geolocation) {
+            setUserLocation(user.geolocation);
+        }
     }, []);
 
     // Load all restaurants from the API
@@ -122,6 +130,7 @@ function HomePage() {
 
                 <RestaurantList 
                     restaurants={displayedRestaurants} 
+                    userLocation={userLocation}
                     onDelete={handleRemoveRestaurant} 
                 />
             </main>
