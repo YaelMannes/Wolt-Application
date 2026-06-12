@@ -35,7 +35,14 @@ async function handle_login(event) {
 
     try {
         // Try to log in with the details the user entered.
-        await login_user(username, password);
+        const response = await login_user(username, password);
+
+        localStorage.setItem("user", JSON.stringify({ 
+            id: response.id, 
+            role: response.role 
+        }));
+        
+        localStorage.setItem("token", response.token);
 
         // If login succeeded, move the user to the home page.
         navigate("/");

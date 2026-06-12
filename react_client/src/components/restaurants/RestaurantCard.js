@@ -5,6 +5,7 @@ import "./RestaurantCard.css";
 
 // RestaurantCard: Displays restaurant details with status-based graying effect.
 function RestaurantCard({ restaurant, onDelete }) {
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
     const isLoggedIn = !!localStorage.getItem("token");
     const navigate = useNavigate();
     const [isFavorite, setIsFavorite] = useState(false);
@@ -36,6 +37,10 @@ function RestaurantCard({ restaurant, onDelete }) {
         navigate(`/edit-restaurant/${restaurant.id}`);
     };
 
+    const isOwner = isLoggedIn && 
+                    user.role === "restaurant_owner" && 
+                    String(restaurant.ownerId) === String(user.id)
+
     return (
         // Apply 'is-closed' class if restaurant is not open
         <div className={`restaurant-card-wrapper ${!isOpen ? 'is-closed' : ''}`}>
@@ -50,7 +55,7 @@ function RestaurantCard({ restaurant, onDelete }) {
                     <button onClick={() => setIsFavorite(!isFavorite)} className="action-button">
                         {isFavorite ? "❤️" : "🤍"}
                     </button>
-                    {isLoggedIn && (
+                    {isOwner && (
                         <>
                             <button onClick={handleEdit} className="action-button">⚙️</button>
                             <button onClick={handleDelete} className="action-button">🗑️</button>

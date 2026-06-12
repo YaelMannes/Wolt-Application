@@ -48,6 +48,8 @@ function AddRestaurantPage() {
         event.preventDefault();
         set_error("");
 
+        const user = JSON.parse(localStorage.getItem("user") || "{}");
+
         // Basic form validation
         if (!name.trim()) { set_error("Restaurant name is required."); return; }
         if (!cuisine) { set_error("Please select a cuisine type."); return; }
@@ -67,7 +69,8 @@ function AddRestaurantPage() {
                 imageUrl: image_preview,
                 rating,
                 categories: selected_dietary,
-                geolocation: { lat: parseFloat(lat), lng: parseFloat(lng) }
+                geolocation: { lat: parseFloat(lat), lng: parseFloat(lng) },
+                ownerId: user.id
             });
             navigate("/");
         } catch (err) {
