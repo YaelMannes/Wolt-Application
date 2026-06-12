@@ -1,16 +1,14 @@
 import { useEffect, useState } from "react";
-
-import RestaurantForm from "../components/restaurants/RestaurantForm";
+import { useNavigate } from "react-router-dom";
 import RestaurantList from "../components/restaurants/RestaurantList";
-import {
-    create_restaurant,
-    get_restaurants
-} from "../services/restaurants_service";
+import Button from "../components/common/Button";
+import { get_restaurants } from "../services/restaurants_service";
 
 // Displays restaurant management actions.
 function RestaurantManagementPage() {
     const [restaurants, set_restaurants] = useState([]);
     const [error, set_error] = useState("");
+    const navigate = useNavigate();
 
     useEffect(() => {
         load_restaurants();
@@ -25,22 +23,18 @@ function RestaurantManagementPage() {
         }
     }
 
-    async function handle_create_restaurant(restaurant_data) {
-        try {
-            await create_restaurant(restaurant_data);
-            await load_restaurants();
-        } catch (err) {
-            set_error("Failed to create restaurant.");
-        }
-    }
-
     return (
         <main className="page">
             <h1 className="page-title">Restaurant Management</h1>
 
             {error && <p className="error-text">{error}</p>}
 
-            <RestaurantForm on_submit={handle_create_restaurant} />
+            {/* Button for create new restaurant*/}
+            <div style={{ marginBottom: "20px" }}>
+                <Button onClick={() => navigate("/add-restaurant")}>
+                    + Add New Restaurant
+                </Button>
+            </div>
 
             <h2 className="section-title">Existing Restaurants</h2>
             <RestaurantList restaurants={restaurants} />

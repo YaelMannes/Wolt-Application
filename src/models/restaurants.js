@@ -26,7 +26,8 @@ class RestaurantModel extends IRestaurantModel {
                 restaurant.name,
                 restaurant.cuisine,
                 restaurant.address,
-                restaurant.openingHours
+                restaurant.openingHours,
+                ...(restaurant.categories || [])
             ];
 
             return searchableFields.some(field =>
@@ -35,32 +36,40 @@ class RestaurantModel extends IRestaurantModel {
         });
     }
 
-    // Creates a new restaurant and add to the restaurant's list
-    createRestaurant({ name, cuisine, address, openingHours }) {
+    // Creates a new restaurant and adds to the restaurant's list
+    createRestaurant({ name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating, phone }) {
         const newRestaurant = { 
             id: randomUUID(), 
             name, 
             cuisine, 
             address, 
             openingHours,
+            imageUrl,
+            geolocation,
+            categories,
+            rating,
+            phone,
             products: [] 
         };
 
         this.restaurants.push(newRestaurant);
-
         return newRestaurant;
     }
 
-    // Update existing restaurant details
-    updateRestaurant(id, { name, cuisine, address, openingHours }) {
+    // Update existing restaurant details - FIXED PARAMETERS
+    updateRestaurant(id, { name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating, phone }) {
         const restaurant = this.restaurants.find(r => r.id === String(id));
         
-		// Check if the restaurant exist
-		if (restaurant) {
+        if (restaurant) {
             restaurant.name = name || restaurant.name;
             restaurant.cuisine = cuisine || restaurant.cuisine;
             restaurant.address = address || restaurant.address;
             restaurant.openingHours = openingHours || restaurant.openingHours;
+            restaurant.imageUrl = imageUrl || restaurant.imageUrl;
+            restaurant.geolocation = geolocation || restaurant.geolocation;
+            restaurant.categories = categories || restaurant.categories;
+            restaurant.rating = rating !== undefined ? rating : restaurant.rating;
+            restaurant.phone = phone || restaurant.phone;
             
             return restaurant;
         }
@@ -72,16 +81,13 @@ class RestaurantModel extends IRestaurantModel {
     deleteRestaurant = (id) => {
         const index = this.restaurants.findIndex(r => r.id === String(id));
     
-        // Check if the restaurant exist
         if (index !== -1) {
             this.restaurants.splice(index, 1);
-
             return true;
         }
 
         return false;
     }
-
 }
 
 module.exports = new RestaurantModel();

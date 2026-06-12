@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import { useNavigate } from "react-router-dom";
 import Navbar from "../components/common/Navbar";
 import SearchBar from "../components/common/SearchBar";
 import RestaurantList from "../components/restaurants/RestaurantList";
@@ -14,6 +15,7 @@ function HomePage() {
     const [selectedCategory, set_selectedCategory] = useState("All");
     const [loading, set_loading] = useState(false);
     const [error, set_error] = useState("");
+    const navigate = useNavigate();
 
     useEffect(() => {
         load_restaurants();
@@ -25,7 +27,6 @@ function HomePage() {
 
         try {
             const data = await get_restaurants();
-            console.log("restaurants from server:", data);
             set_restaurants(data);
         } catch (err) {
             console.log("restaurants error:", err);
@@ -46,6 +47,9 @@ function HomePage() {
         }
     }
 
+    async function handleRemoveRestaurant(id) {
+        set_restaurants((prev) => prev.filter((r) => r.id !== id));
+}
     const categories = [
         "All",
         "Kosher",
@@ -105,7 +109,20 @@ function HomePage() {
             </div>
 
             <h2 className="section-title">Popular restaurants</h2>
-            <RestaurantList restaurants={displayedRestaurants} />
+
+            {localStorage.getItem("token") && (
+                    <div className="restaurant-card-wrapper" style={{ marginBottom: "20px" }}>
+                        <div className="add-card restaurant-card" onClick={() => navigate("/add-restaurant")}>
+                            <div className="plus-icon">+</div>
+                            <p className="restaurant-card-title">Add New Restaurant</p>
+                        </div>
+                    </div>
+                )}
+
+            <RestaurantList 
+                restaurants={displayedRestaurants} 
+                onDelete={handleRemoveRestaurant} 
+            />
         </main>
     </>
     );

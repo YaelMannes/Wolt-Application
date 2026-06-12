@@ -1,7 +1,7 @@
 import RestaurantCard from "./RestaurantCard";
 
-// Renders a list of restaurant cards.
-function RestaurantList({ restaurants }) {
+// Renders a list of restaurant cards with delete functionality..
+function RestaurantList({ restaurants, onDelete, children }) {
     if (!restaurants || restaurants.length === 0) {
         return <div className="empty-state">No restaurants found.</div>;
     }
@@ -9,8 +9,13 @@ function RestaurantList({ restaurants }) {
     return (
         <div className="grid restaurant-grid">
             {restaurants.map((restaurant) => (
-                <RestaurantCard key={restaurant.id} restaurant={restaurant} />
+                <RestaurantCard 
+                    key={restaurant.id}
+                    restaurant={restaurant}
+                    onDelete={onDelete}
+                />
             ))}
+            {children}
         </div>
     );
 }
