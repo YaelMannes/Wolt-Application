@@ -105,12 +105,23 @@ function AddRestaurantPage() {
                 {/* Phone Input with prefix selector */}
                 <div className="form-group">
                     <label className="input-label">Phone Number</label>
-                    <div className="phone-input-container">
-                        <select className="phone-prefix" value={phonePrefix} onChange={(e) => set_phonePrefix(e.target.value)}>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                        <select 
+                            className="app-input" 
+                            style={{ width: '80px' }} 
+                            value={phonePrefix} 
+                            onChange={(e) => set_phonePrefix(e.target.value)}
+                        >
                             {PHONE_PREFIXES.map(p => <option key={p} value={p}>{p}</option>)}
                         </select>
-                        <input className="phone-number" type="text" value={phoneNumber} maxLength="7" 
-                               onChange={(e) => set_phoneNumber(e.target.value.replace(/\D/g, ""))} />
+                        <input 
+                            className="app-input" 
+                            type="text" 
+                            value={phoneNumber} 
+                            maxLength="7" 
+                            placeholder="XXXXXXX"
+                            onChange={(e) => set_phoneNumber(e.target.value.replace(/\D/g, ""))} 
+                        />
                     </div>
                 </div>
 
