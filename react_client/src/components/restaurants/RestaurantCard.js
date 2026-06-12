@@ -1,5 +1,5 @@
 import { Link, useNavigate } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { delete_restaurant } from "../../services/restaurants_service";
 import "./RestaurantCard.css";
 
@@ -8,38 +8,47 @@ function RestaurantCard({ restaurant, onDelete }) {
     const user = JSON.parse(localStorage.getItem("user") || "{}");
     const isLoggedIn = !!localStorage.getItem("token");
     const navigate = useNavigate();
-    const [isFavorite, setIsFavorite] = useState(
-        user.favoriteRestaurants?.includes(restaurant.id) || false
-    );
+    
+    // Helper to check if restaurant is in user's favorites
+    const checkIsFavorite = () => {
+        const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
+        return currentUser.favoriteRestaurants?.includes(restaurant.id) || false;
+    };
+
+    const [isFavorite, setIsFavorite] = useState(checkIsFavorite);
 
     // Calculate if the restaurant is currently open based on openingHours string
     const checkIsOpen = (hours) => {
-    if (!hours || !hours.includes(" - ")) return false;
-    
-    const [openStr, closeStr] = hours.split(" - ");
-    
-    // Helper to convert "HH:MM" to minutes from start of day
-    const toMinutes = (timeStr) => {
-        const [h, m] = timeStr.split(":").map(Number);
-        return h * 60 + m;
-    };
+        if (!hours || !hours.includes(" - ")) return false;
+        
+        const [openStr, closeStr] = hours.split(" - ");
+        
+        // Helper to convert "HH:MM" to minutes from start of day
+        const toMinutes = (timeStr) => {
+            const [h, m] = timeStr.split(":").map(Number);
+            return h * 60 + m;
+        };
 
-    const now = new Date();
-    const currentMinutes = now.getHours() * 60 + now.getMinutes();
-    const openMinutes = toMinutes(openStr);
-    const closeMinutes = toMinutes(closeStr);
+        const now = new Date();
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
+        const openMinutes = toMinutes(openStr);
+        const closeMinutes = toMinutes(closeStr);
 
-    // Restaurant closes after midnight
-    if (openMinutes > closeMinutes) {
-        return currentMinutes >= openMinutes || currentMinutes <= closeMinutes;
-    }
-    
-    // Standard hours
-    return currentMinutes >= openMinutes && currentMinutes <= closeMinutes;
+        // Restaurant closes after midnight
+        if (openMinutes > closeMinutes) {
+            return currentMinutes >= openMinutes || currentMinutes <= closeMinutes;
+        }
+        
+        // Standard hours
+        return currentMinutes >= openMinutes && currentMinutes <= closeMinutes;
     };
+    
+    useEffect(() => {
+        setIsFavorite(checkIsFavorite());
+    }, [restaurant.id]);
 
     // Toggle favorite handler
-    const toggleFavorite = (e) => {
+    const toggleFavorite = async (e) => {
         e.preventDefault();
         
         if (!isLoggedIn) {
@@ -47,26 +56,38 @@ function RestaurantCard({ restaurant, onDelete }) {
             return;
         }
 
-        // Get fresh user data from localStorage
         const currentUser = JSON.parse(localStorage.getItem("user") || "{}");
         let favorites = currentUser.favoriteRestaurants || [];
 
         if (isFavorite) {
-
             // Remove from favorites
             favorites = favorites.filter(id => id !== restaurant.id);
         } else {
-
             // Add to favorites
             favorites.push(restaurant.id);
         }
 
-        // Update the user object and save back to localStorage
-        currentUser.favoriteRestaurants = favorites;
-        localStorage.setItem("user", JSON.stringify(currentUser));
+        try {
+            // Update the server via PATCH
+            const response = await fetch(`http://localhost:8080/api/users/${currentUser.id}/favorites`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ 
+                    favoriteRestaurants: favorites,
+                    favoriteProducts: currentUser.favoriteProducts || [] 
+                })
+            });
 
-        // Update local state to toggle the heart icon
-        setIsFavorite(!isFavorite);
+            if (response.ok) {
+                const updatedUser = await response.json();
+                // Update the user object and save back to localStorage
+                localStorage.setItem("user", JSON.stringify(updatedUser));
+                setIsFavorite(!isFavorite);
+            }
+        } catch (err) {
+            console.error("Error updating favorites:", err);
+            alert("Failed to update favorites.");
+        }
     };
 
     const isOpen = checkIsOpen(restaurant.openingHours);
