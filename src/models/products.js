@@ -42,7 +42,7 @@ class ProductModel extends IProductModel {
     }
 
     // Creates a new product and add to the product's list by restaurant Id
-    createProduct(restaurantId, { name, description, price, calories, ingredients }) {
+    createProduct(restaurantId, { name, description, price, calories, ingredients, category, isAvailable, dietaryInfo, preparationTime, imageUrl }) {
         const newProduct = {
             id: randomUUID(),
             restaurantId: String(restaurantId),
@@ -50,7 +50,12 @@ class ProductModel extends IProductModel {
             description,
             price,
             calories,
-            ingredients
+            ingredients,
+            category,
+            isAvailable,
+            dietaryInfo,
+            preparationTime,
+            imageUrl
         };
 
         this.products.push(newProduct);
@@ -59,7 +64,7 @@ class ProductModel extends IProductModel {
     }
 
     // Update existing restaurant details
-    updateProduct(restaurantId, productId, { name, description, price, calories, ingredients }) {
+    updateProduct(restaurantId, productId, { name, description, price, calories, ingredients, category, isAvailable, dietaryInfo, preparationTime, imageUrl }) {
         const normalizedRestaurantId = String(restaurantId);
         const normalizedProductId = String(productId);
         const index = this.products.findIndex(p => p.restaurantId === normalizedRestaurantId && p.id === normalizedProductId);
@@ -74,7 +79,12 @@ class ProductModel extends IProductModel {
             description: description || this.products[index].description,
             price: price || this.products[index].price,
             calories: calories || this.products[index].calories,
-            ingredients: ingredients || this.products[index].ingredients
+            ingredients: ingredients || this.products[index].ingredients,
+            category: category || this.products[index].category,
+            isAvailable: isAvailable || this.products[index].isAvailable,
+            dietaryInfo: dietaryInfo || this.products[index].dietaryInfo,
+            preparationTime: preparationTime || this.products[index].preparationTime,
+            imageUrl: imageUrl || this.products[index].imageUrl
         };
 
         return this.products[index];

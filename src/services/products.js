@@ -23,13 +23,13 @@ const getProductById = async (restaurantId, productId, userId = null) => {
 };
 
 // Add a new product object
-const createProduct = async (restaurantId, { name, description, price, calories, ingredients }) => {
-    return productModel.createProduct(restaurantId, { name, description, price, calories, ingredients });
+const createProduct = async (restaurantId, { name, description, price, calories, ingredients, category, isAvailable, dietaryInfo, preparationTime, imageUrl }) => {
+    return productModel.createProduct(restaurantId, { name, description, price, calories, ingredients, category, isAvailable, dietaryInfo, preparationTime, imageUrl });
 };
 
 // Update existing product by Id and data object
-const updateProduct = async (restaurantId, productId, { name, description, price, calories, ingredients }) => {
-    return productModel.updateProduct(restaurantId, productId, { name, description, price, calories, ingredients });
+const updateProduct = async (restaurantId, productId, { name, description, price, calories, ingredients, category, isAvailable, dietaryInfo, preparationTime, imageUrl }) => {
+    return productModel.updateProduct(restaurantId, productId, { name, description, price, calories, ingredients, category, isAvailable, dietaryInfo, preparationTime, imageUrl });
 };
 
 // Remove a product by Id
