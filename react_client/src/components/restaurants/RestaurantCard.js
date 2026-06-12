@@ -12,10 +12,28 @@ function RestaurantCard({ restaurant, onDelete }) {
 
     // Calculate if the restaurant is currently open based on openingHours string
     const checkIsOpen = (hours) => {
-        if (!hours || !hours.includes(" - ")) return false;
-        const [open, close] = hours.split(" - ");
-        const now = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-        return now >= open && now <= close;
+    if (!hours || !hours.includes(" - ")) return false;
+    
+    const [openStr, closeStr] = hours.split(" - ");
+    
+    // Helper to convert "HH:MM" to minutes from start of day
+    const toMinutes = (timeStr) => {
+        const [h, m] = timeStr.split(":").map(Number);
+        return h * 60 + m;
+    };
+
+    const now = new Date();
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+    const openMinutes = toMinutes(openStr);
+    const closeMinutes = toMinutes(closeStr);
+
+    // Restaurant closes after midnight
+    if (openMinutes > closeMinutes) {
+        return currentMinutes >= openMinutes || currentMinutes <= closeMinutes;
+    }
+    
+    // Standard hours
+    return currentMinutes >= openMinutes && currentMinutes <= closeMinutes;
     };
 
     const isOpen = checkIsOpen(restaurant.openingHours);
@@ -42,6 +60,7 @@ function RestaurantCard({ restaurant, onDelete }) {
                     String(restaurant.ownerId) === String(user.id)
 
     return (
+
         // Apply 'is-closed' class if restaurant is not open
         <div className={`restaurant-card-wrapper ${!isOpen ? 'is-closed' : ''}`}>
             <Link to={`/restaurants/${restaurant.id}`} className="restaurant-card">
