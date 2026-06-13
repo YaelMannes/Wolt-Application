@@ -106,15 +106,38 @@ function EditProductPage() {
                 <input ref={image_input_ref} type="file" hidden accept="image/*" onChange={handle_image_change} />
 
                 <Input label="Product Name" value={name} on_change={(e) => set_name(e.target.value)} />
-                <Input label="Description" value={description} on_change={(e) => set_description(e.target.value)} />
+
+                <Input 
+                    label="Description" 
+                    value={description} 
+                    on_change={(e) => {
+                        if (e.target.value.length <= 35) {
+                            set_description(e.target.value);
+                        }
+                    }} 
+                />
+                <p style={{ fontSize: '11px', color: description.length >= 35 ? 'red' : '#666', marginBottom: '10px' }}>
+                    {description.length} / 35 characters
+                </p>
                 
                 <div className="form-group" style={{ display: 'flex', gap: '10px' }}>
                     <Input label="Price (₪)" type="number" value={price} on_change={(e) => set_price(e.target.value)} />
                     <Input label="Calories" type="number" value={calories} on_change={(e) => set_calories(e.target.value)} />
                 </div>
 
-                <Input label="Ingredients" value={ingredients} on_change={(e) => set_ingredients(e.target.value)} />
-                
+                <Input 
+                    label="Ingredients" 
+                    value={ingredients} 
+                    on_change={(e) => {
+                        if (e.target.value.length <= 50) {
+                            set_ingredients(e.target.value);
+                        }
+                    }} 
+                />
+                <p style={{ fontSize: '11px', color: description.length >= 50 ? 'red' : '#666', marginBottom: '10px' }}>
+                    {ingredients.length} / 50 characters
+                </p>
+
                 <div className="form-group">
                     <label className="input-label">Category</label>
                     <div className="selection-container">

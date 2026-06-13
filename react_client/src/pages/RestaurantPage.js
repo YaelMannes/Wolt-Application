@@ -21,21 +21,21 @@ function RestaurantPage() {
     };
 
     useEffect(() => {
+        async function load_data() {
+            try {
+                const [r_data, p_data] = await Promise.all([
+                    get_restaurant_by_id(id),
+                    get_products_by_restaurant(id)
+                ]);
+                set_restaurant(r_data);
+                set_menu_items(p_data);
+            } catch (err) {
+                console.error("Error loading data:", err);
+            }
+        }
+
         load_data();
     }, [id]);
-
-    async function load_data() {
-        try {
-            const [r_data, p_data] = await Promise.all([
-                get_restaurant_by_id(id),
-                get_products_by_restaurant(id)
-            ]);
-            set_restaurant(r_data);
-            set_menu_items(p_data);
-        } catch (err) {
-            console.error("Error loading data:", err);
-        }
-    }
 
     function handle_product_deleted(productId) {
         set_menu_items(prevItems => prevItems.filter(item => String(item.id) !== String(productId)));
