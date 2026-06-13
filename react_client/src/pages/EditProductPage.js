@@ -30,6 +30,7 @@ function EditProductPage() {
 
     // Load existing product data
     useEffect(() => {
+        
         async function loadProduct() {
             try {
                 const data = await get_product_by_id(restaurantId, productId);

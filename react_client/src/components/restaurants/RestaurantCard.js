@@ -150,8 +150,9 @@ function RestaurantCard({ restaurant, userLocation, onDelete }) {
                     
                     <div className="restaurant-card-content">
                         <h3 className="restaurant-card-title">{restaurant.name}</h3>
-                        <p className="restaurant-card-description">{restaurant.cuisine}</p>
-                        
+                        <span className="cuisine-badge" style={{ marginBottom: '10px' }}>
+                            {restaurant.cuisine}
+                        </span>                        
                         <div className="restaurant-rating">
                             {"★".repeat(restaurant.rating || 0)}
                             {"☆".repeat(5 - (restaurant.rating || 0))}
@@ -159,7 +160,9 @@ function RestaurantCard({ restaurant, userLocation, onDelete }) {
 
                         <div className="restaurant-tags">
                             {restaurant.categories?.map((cat, index) => (
-                                <span key={index} className="tag">{cat}</span>
+                                <span key={index} className="category1-badge">
+                                    {cat}
+                                </span>
                             ))}
                         </div>
 

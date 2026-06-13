@@ -111,11 +111,17 @@ function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner }) {
                 
                 <div className="menu-item-content">
                     <h3 className="menu-item-title">{item.name}</h3>
+
+                    {item.category && (
+                        <span className="category-badge">
+                            {item.category}
+                        </span>
+                    )}
                     
                     {item.dietaryInfo && item.dietaryInfo.length > 0 && (
-                        <div className="dietary-tags" style={{ display: 'flex', gap: '5px', marginBottom: '8px' }}>
+                        <div className="dietary-tags">
                             {item.dietaryInfo.map(info => (
-                                <span key={info} className="dietary-tag" style={{ fontSize: '10px', background: '#e0e0e0', padding: '2px 6px', borderRadius: '10px' }}>
+                                <span key={info} className="dietary-tag">
                                     {info}
                                 </span>
                             ))}
