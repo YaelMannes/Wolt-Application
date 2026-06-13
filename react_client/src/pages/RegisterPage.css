@@ -74,3 +74,15 @@
   line-height: 1;
 }
 
+.app-input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+.app-input:focus {
+    border-color: #007bff;
+}

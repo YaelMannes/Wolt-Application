@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import Button from "../components/common/Button";
@@ -7,6 +7,9 @@ import { register_user } from "../services/auth_service";
 import "./LoginPage.css";
 import "./RegisterPage.css";
 
+const USER_ROLES = ["regular", "restaurant_owner"]
+const PHONE_PREFIXES = ["050", "052", "053", "054", "055", "056", "057", "058", "059"];
+
 // Displays the user registration screen.
 function RegisterPage() {
     const [username, set_username] = useState("");
@@ -14,13 +17,26 @@ function RegisterPage() {
     const [confirm_password, set_confirm_password] = useState("");
     const [name, set_name] = useState("");
     const [phone, set_phone] = useState("");
+    const [phonePrefix, set_phonePrefix] = useState("050");
+    const [phoneNumber, set_phoneNumber] = useState("");
     const [address, set_address] = useState("");
     const [email, set_email] = useState("");
     const [image_preview, set_image_preview] = useState("");
+    const [role, set_role] = useState("regular");
+    const [geolocation, set_geolocation] = useState({ lat: 0, lng: 0 });
     const [error, set_error] = useState("");
 
     const image_input_ref = useRef(null);
     const navigate = useNavigate();
+
+    useEffect(() => {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (pos) => set_geolocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
+                (err) => console.error(err)
+            );
+        }
+    }, []);
 
     function handle_image_change(event) {
         const file = event.target.files?.[0];
@@ -53,8 +69,8 @@ async function handle_register(event) {
     }
 
     // Validate phone field.
-    if (!phone.trim()) {
-        set_error("Phone is required.");
+    if (phoneNumber.length < 7) {
+        set_error("Please enter a valid 7-digit phone number.");
         return;
     }
 
@@ -68,6 +84,16 @@ async function handle_register(event) {
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         set_error("Email is not valid.");
         return;
+    }
+
+    // Validate role field.
+    if (!role) {
+        set_error("Account type is required."); return;
+    }
+
+    // Validate geolocation field.
+    if (!geolocation || geolocation.lat === 0 || geolocation.lng === 0) {
+        set_error("Location is required."); return;
     }
 
     // Validate password field.
@@ -118,10 +144,12 @@ async function handle_register(event) {
             username,
             password,
             name,
-            phone,
+            phone: `${phonePrefix}${phoneNumber}`,
             address,
             email,
-            image: image_preview
+            image: image_preview,
+            role,
+            geolocation
         });
 
         // If registration succeeded, move the user to the login page.
@@ -154,14 +182,71 @@ async function handle_register(event) {
                     hidden
                     onChange={handle_image_change}
                 />
-            <Input label="Username" value={username} on_change={(e) => set_username(e.target.value)} />
-            <Input label="Full name" value={name} on_change={(e) => set_name(e.target.value)} />
-            <Input label="Phone" value={phone} on_change={(e) => set_phone(e.target.value)} />
-            <Input label="Address" value={address} on_change={(e) => set_address(e.target.value)} />
-            <Input label="Email" type="text" value={email} placeholder="name@example.com" on_change={(e) => set_email(e.target.value)} />
-            <Input label="Password" type="password" value={password} on_change={(e) => set_password(e.target.value)} />
-            <Input label="Confirm password" type="password" value={confirm_password} on_change={(e) => set_confirm_password(e.target.value)} />
+                <Input label="Username" value={username} on_change={(e) => set_username(e.target.value)} />
+                <Input label="Full name" value={name} on_change={(e) => set_name(e.target.value)} />
 
+                <div className="form-group">
+                    <label className="input-label">Account Type</label>
+                    <div className="selection-container">
+                        {USER_ROLES.map(r => (
+                            <button key={r} type="button" 
+                                    className={`selection-btn ${role === r ? 'active' : ''}`} 
+                            onClick={() => set_role(r)}>
+                                {r === "regular" ? "Regular User" : "Restaurant Owner"}
+                            </button>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Phone Input with prefix selector */}
+                <div className="form-group">
+                    <label className="input-label">Phone Number</label>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                        <select 
+                            className="app-input" 
+                            style={{ width: '80px' }} 
+                            value={phonePrefix} 
+                            onChange={(e) => set_phonePrefix(e.target.value)}
+                        >
+                            {PHONE_PREFIXES.map(p => <option key={p} value={p}>{p}</option>)}
+                        </select>
+                        <input 
+                            className="app-input" 
+                            type="text" 
+                            value={phoneNumber} 
+                            maxLength="7" 
+                            placeholder="XXXXXXX"
+                            onChange={(e) => set_phoneNumber(e.target.value.replace(/\D/g, ""))} 
+                        />
+                    </div>
+                </div>
+
+                <Input label="Address" value={address} on_change={(e) => set_address(e.target.value)} />
+                <Input label="Email" type="text" value={email} placeholder="name@example.com" on_change={(e) => set_email(e.target.value)} />
+                <Input label="Password" type="password" value={password} on_change={(e) => set_password(e.target.value)} />
+                <Input label="Confirm password" type="password" value={confirm_password} on_change={(e) => set_confirm_password(e.target.value)} />
+
+                <div className="form-group">
+                    <div style={{ display: 'flex', gap: '10px' }}>
+                        <div style={{ flex: 1 }}>
+                            <Input 
+                                label="Latitude" 
+                                type="number" 
+                                value={geolocation.lat} 
+                                on_change={(e) => set_geolocation(prev => ({ ...prev, lat: parseFloat(e.target.value) }))}
+                            />
+                        </div>
+                        <div style={{ flex: 1 }}>
+                            <Input 
+                                label="Longitude" 
+                                type="number" 
+                                value={geolocation.lng} 
+                                on_change={(e) => set_geolocation(prev => ({ ...prev, lng: parseFloat(e.target.value) }))}
+                            />
+                        </div>
+                    </div>
+                </div>
+            
                 {error && <p className="error-text">{error}</p>}
 
                 <Button type="submit" full_width={true}>Register</Button>

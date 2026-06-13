@@ -36,7 +36,10 @@ const getProductById = async (req, res) => {
 // POST /api/restaurants/:id/products
 const createProduct = async (req, res) => {
     const {id: restaurantId } = req.params;
-    const { name, description, price, calories, ingredients } = req.body;
+    const {
+        name, description, price, calories, ingredients,
+        category, isAvailable, dietaryInfo, preparationTime, imageUrl
+    } = req.body;
 
     // Check if restaurant exist
     const restaurant = await restaurantService.getRestaurantById(restaurantId);
@@ -45,16 +48,16 @@ const createProduct = async (req, res) => {
     }
 
     // Validate required fields
-    if (!name || !price || !calories || !ingredients) {
-        return res.status(400).json({ error: "Name, price, calories and ingredients are required" });
+    if (!name || !price || !calories || !ingredients || !category) {
+        return res.status(400).json({ error: "Name, price, calories, ingredients and category are required" });
     }
 
-    // Check if the price is negative
-    if (price < 0) {
+    // Check if the price, calories and preparationTime are negative
+    if (price < 0 || calories < 0 || preparationTime < 0) {
         return res.status(400).json({ error: "Price cannot be negative" });
     }
 
-    const newProduct = await productService.createProduct(restaurantId, { name, description, price, calories, ingredients });
+    const newProduct = await productService.createProduct(restaurantId, { name, description, price, calories, ingredients, category, isAvailable, dietaryInfo, preparationTime, imageUrl });
     res.status(201).location(`/api/restaurants/${restaurantId}/products/${newProduct.id}`).end();
 };
 

@@ -18,7 +18,10 @@ const createToken = async (req, res) => {
         });
     }
 
-    res.status(200).json({ id: user.id });
+    res.status(200).json({ 
+        id: user.id,
+        role: user.role
+    });
 };
 
 module.exports = {

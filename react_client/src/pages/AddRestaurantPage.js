@@ -7,7 +7,7 @@ import "./RegisterPage.css";
 import "./AddRestaurantPage.css"; 
 
 const CUISINE_TYPES = ["Italian", "Asian", "Burger", "Mexican", "Middle Eastern", "Fast Food", "Fine Dining", "Cafe", "Pub"];
-const DIETARY_OPTIONS = ["Kosher", "Vegetarian", "Vegan", "Gluten-Free"];
+const DIETARY_OPTIONS = ["Kosher", "Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free" ];
 const PHONE_PREFIXES = ["050", "052", "053", "054", "055", "056", "057", "058", "059"];
 
 // AddRestaurantPage component: Handles the creation of a new restaurant with professional form validation.
@@ -48,6 +48,8 @@ function AddRestaurantPage() {
         event.preventDefault();
         set_error("");
 
+        const user = JSON.parse(localStorage.getItem("user") || "{}");
+
         // Basic form validation
         if (!name.trim()) { set_error("Restaurant name is required."); return; }
         if (!cuisine) { set_error("Please select a cuisine type."); return; }
@@ -67,7 +69,8 @@ function AddRestaurantPage() {
                 imageUrl: image_preview,
                 rating,
                 categories: selected_dietary,
-                geolocation: { lat: parseFloat(lat), lng: parseFloat(lng) }
+                geolocation: { lat: parseFloat(lat), lng: parseFloat(lng) },
+                ownerId: user.id
             });
             navigate("/");
         } catch (err) {
@@ -105,12 +108,23 @@ function AddRestaurantPage() {
                 {/* Phone Input with prefix selector */}
                 <div className="form-group">
                     <label className="input-label">Phone Number</label>
-                    <div className="phone-input-container">
-                        <select className="phone-prefix" value={phonePrefix} onChange={(e) => set_phonePrefix(e.target.value)}>
+                    <div style={{ display: 'flex', gap: '8px' }}>
+                        <select 
+                            className="app-input" 
+                            style={{ width: '80px' }} 
+                            value={phonePrefix} 
+                            onChange={(e) => set_phonePrefix(e.target.value)}
+                        >
                             {PHONE_PREFIXES.map(p => <option key={p} value={p}>{p}</option>)}
                         </select>
-                        <input className="phone-number" type="text" value={phoneNumber} maxLength="7" 
-                               onChange={(e) => set_phoneNumber(e.target.value.replace(/\D/g, ""))} />
+                        <input 
+                            className="app-input" 
+                            type="text" 
+                            value={phoneNumber} 
+                            maxLength="7" 
+                            placeholder="XXXXXXX"
+                            onChange={(e) => set_phoneNumber(e.target.value.replace(/\D/g, ""))} 
+                        />
                     </div>
                 </div>
 

@@ -15,6 +15,7 @@ function LoginPage() {
     const navigate = useNavigate();
 
 async function handle_login(event) {
+
     // Prevents the browser from refreshing the page.
     event.preventDefault();
 
@@ -33,14 +34,28 @@ async function handle_login(event) {
         return;
     }
 
-    try {
-        // Try to log in with the details the user entered.
-        await login_user(username, password);
+try {
+        // Authenticate to get the token and user ID
+        const loginResponse = await login_user(username, password);
+        localStorage.setItem("token", loginResponse.token);
 
-        // If login succeeded, move the user to the home page.
+        // Fetch the full user object from the server
+        const userResponse = await fetch(`http://localhost:8080/api/users/${loginResponse.id}`);
+        
+        if (userResponse.ok) {
+            const fullUser = await userResponse.json();
+
+            // Store the full user object
+            localStorage.setItem("user", JSON.stringify(fullUser));
+        } else {
+
+            //  Store only the basic response if GET fails
+            localStorage.setItem("user", JSON.stringify(loginResponse));
+        }
+
+        // Navigate to home page
         navigate("/");
     } catch (err) {
-        // Show an error if the server rejected the login.
         set_error("Invalid username or password.");
     }
 }

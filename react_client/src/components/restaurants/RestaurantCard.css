@@ -1,11 +1,10 @@
-/* Main card wrapper styling */
+/* Container styling */
 .restaurant-card-wrapper {
   position: relative;
   display: flex;
   flex-direction: column;
 }
 
-/* Card link container styling */
 .restaurant-card {
   position: relative;
   background-color: var(--color-surface);
@@ -18,7 +17,7 @@
   flex-direction: column;
   text-decoration: none;
   color: inherit;
-  height: 400px; 
+  height: 440px;
   width: 100%;
 }
 
@@ -27,14 +26,72 @@
   box-shadow: var(--shadow-hover);
 }
 
+/* Grayscale effect applied only to inner content when closed */
+.restaurant-card-wrapper.is-closed .card-content-wrapper {
+  filter: grayscale(1);
+  opacity: 0.8;
+}
+
+/* Action buttons at the top right */
+.card-actions {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  gap: 8px;
+  z-index: 10;
+}
+
+.action-button {
+  background-color: white;
+  border: 1px solid #eee;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+}
+
+.action-button:hover {
+  transform: scale(1.2);
+}
+
+/* Status badge */
+.status-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: bold;
+  color: white;
+  z-index: 5;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.status-badge.open {
+  background-color: #4caf50;
+}
+
+.status-badge.closed {
+  background-color: #f44336;
+}
+
 /* Image styling */
 .restaurant-card-image {
   width: 100%;
-  height: 180px; 
-  object-fit: cover; 
+  height: 180px;
+  object-fit: cover;
   display: block;
 }
 
+/* Card content and inner elements */
 .restaurant-card-content {
   padding: 15px;
   flex-grow: 1;
@@ -98,59 +155,38 @@
   font-weight: 500;
 }
 
-.phone-text {
+.phone-text,
+.opening-hours {
   color: #555;
   font-weight: 500;
   font-size: 13px;
 }
 
-.opening-hours {
-  color: #555;
-}
-
-/* Action buttons at the top right */
-.card-actions {
-  position: absolute;
-  top: 10px;
-  right: 10px;
-  display: flex;
-  gap: 8px;
-  z-index: 10;
-}
-
-.action-button {
-  background-color: white;
-  border: 1px solid #eee;
-  border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  transition: transform 0.2s ease, background-color 0.2s;
-}
-
-.action-button:hover {
-  transform: scale(1.2); 
-  background-color: #f8f8f8;
-  z-index: 20;
-}
-
-.status-badge {
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    padding: 4px 8px;
+.cuisine-badge {
+    display: inline-flex;
+    width: fit-content;
+    background-color: #e1f5fe;
+    color: #0277bd;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
     border-radius: 12px;
-    font-size: 10px;
-    font-weight: bold;
-    color: white;
-    z-index: 5;
+    margin-bottom: 8px;
     text-transform: uppercase;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    align-items: center;
 }
 
-.status-badge.open { background-color: #4caf50; }
-.status-badge.closed { background-color: #f44336; }
+.category1-badge {
+    display: inline-flex;
+    width: fit-content;
+    background-color: #fff3e0;
+    color: #e65100;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    border: 1px solid #ffe0b2;
+    margin: 2px;
+    text-transform: uppercase;
+    align-items: center;
+}
