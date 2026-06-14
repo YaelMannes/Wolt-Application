@@ -15,8 +15,14 @@ const findUserByUsername = async (username) => {
     return usersModel.findUserByUsername(username);
 };
 
+// Update user data 
+const updateUser = async (id, updatedData) => {
+    return usersModel.updateUser(id, updatedData);
+};
+
 module.exports = {
     createUser,
     getUserById,
-    findUserByUsername
+    findUserByUsername,
+    updateUser
 };

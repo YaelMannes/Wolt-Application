@@ -8,45 +8,62 @@ import { get_products_by_restaurant } from "../services/products_service";
 import { add_to_cart } from "../services/cart_service";
 import "./RestaurantPage.css";
 
-// RestaurantPage: Displays detailed restaurant info and menu with consistent Home Page design.
 function RestaurantPage() {
     const { id } = useParams();
     const navigate = useNavigate();
     const [restaurant, set_restaurant] = useState(null);
     const [menu_items, set_menu_items] = useState([]);
+    const user = JSON.parse(localStorage.getItem("user") || "{}");
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        navigate("/login");
+    };
 
     useEffect(() => {
+        async function load_data() {
+            try {
+                const [r_data, p_data] = await Promise.all([
+                    get_restaurant_by_id(id),
+                    get_products_by_restaurant(id)
+                ]);
+                set_restaurant(r_data);
+                set_menu_items(p_data);
+            } catch (err) {
+                console.error("Error loading data:", err);
+            }
+        }
+
         load_data();
     }, [id]);
 
-    async function load_data() {
-        try {
-            const [r_data, p_data] = await Promise.all([
-                get_restaurant_by_id(id),
-                get_products_by_restaurant(id)
-            ]);
-            set_restaurant(r_data);
-            set_menu_items(p_data);
-        } catch (err) {
-            console.error("Error loading data:", err);
-        }
+    function handle_product_deleted(productId) {
+        set_menu_items(prevItems => prevItems.filter(item => String(item.id) !== String(productId)));
     }
+
+    const isOwner = user.role === "restaurant_owner" && 
+                    restaurant && 
+                    String(restaurant.ownerId) === String(user.id);
 
     if (!restaurant) return <div className="page">Loading...</div>;
 
     return (
         <>
-            <Navbar user={localStorage.getItem("token") ? { display_name: "User" } : null} />
+            <Navbar 
+                user={localStorage.getItem("token") ? { display_name: "User" } : null} 
+                on_logout={handleLogout} 
+            />
 
             <main className="page">
-                {/* Home Page Hero Section */}
+                {/* Original Hero Section Kept */}
                 <section className="home-hero">
                     <h1 className="home-hero-title">Food delivered near you</h1>
                     <p className="home-hero-text">Discover restaurants, dishes, and quick delivery options.</p>
                     <SearchBar />
                 </section>
 
-                {/* Restaurant Detail Card */}
+                {/* Upgraded Restaurant Card Section */}
                 <section className="wolt-restaurant-card">
                     <div className="card-image-container">
                         <img src={restaurant.imageUrl} alt={restaurant.name} />
@@ -70,19 +87,16 @@ function RestaurantPage() {
 
                 <h2 className="section-title">Menu</h2>
                 
-                {/* Identical Add Product Button using Home Page classes */}
-                {localStorage.getItem("token") && (
+                {isOwner && (
                     <div className="restaurant-card-wrapper" style={{ marginBottom: "20px" }}>
-                        <div className="add-card restaurant-card" onClick={() => navigate(`/add-product/${id}`)}>
+                        <div className="add-card restaurant-card" onClick={() => navigate(`/restaurants/${id}/add-product`)}>
                             <div className="plus-icon">+</div>
                             <p className="restaurant-card-title">Add New Product</p>
                         </div>
                     </div>
                 )}
 
-                <div className="menu-grid">
-                    <MenuList items={menu_items} on_add_to_cart={(item) => add_to_cart(item)} />
-                </div>
+                <MenuList items={menu_items} on_delete={handle_product_deleted} isOwner={isOwner} />
             </main>
         </>
     );

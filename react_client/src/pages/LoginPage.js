@@ -1,3 +1,4 @@
+import Navbar from "../components/common/Navbar";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -15,6 +16,7 @@ function LoginPage() {
     const navigate = useNavigate();
 
 async function handle_login(event) {
+
     // Prevents the browser from refreshing the page.
     event.preventDefault();
 
@@ -33,19 +35,35 @@ async function handle_login(event) {
         return;
     }
 
-    try {
-        // Try to log in with the details the user entered.
-        await login_user(username, password);
+try {
+                const loginResponse = await login_user(username, password);
 
-        // If login succeeded, move the user to the home page.
+        const userResponse = await fetch(`http://localhost:8080/api/users/${loginResponse.user.id}`, {
+            headers: {
+                Authorization: `Bearer ${loginResponse.token}`
+            }
+        });
+
+        if (userResponse.ok) {
+            const fullUser = await userResponse.json();
+            localStorage.setItem("user", JSON.stringify(fullUser));
+        }
+
+        // Navigate to home page
         navigate("/");
     } catch (err) {
-        // Show an error if the server rejected the login.
         set_error("Invalid username or password.");
     }
 }
 
-    return (
+return (
+    <>
+        <Navbar
+            user={null}
+            on_logout={() => {}}
+            on_toggle_theme={() => {}}
+        />
+
         <div className="centered-page">
             <form className="form-container" onSubmit={handle_login}>
                 <div className="auth-logo">Wolt</div>
@@ -64,7 +82,7 @@ async function handle_login(event) {
                 </p>
             </form>
         </div>
-    );
+    </>
+);
 }
-
 export default LoginPage;

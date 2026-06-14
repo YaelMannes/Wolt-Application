@@ -10,4 +10,8 @@ router.route('/')
 router.route('/:id')
     .get(usersController.getUserById)
 
+// Routes for the root path: /api/users/:id/favorites
+router.route('/:id/favorites')
+    .patch(usersController.updateUserFavorites);
+
 module.exports = router;
