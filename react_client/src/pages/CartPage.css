@@ -25,6 +25,15 @@
   color: var(--color-text-muted);
 }
 
+.empty-state {
+  padding: var(--spacing-lg);
+  background-color: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--border-radius-medium);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
 .cart-summary-total {
   display: flex;
   justify-content: space-between;
