@@ -6,25 +6,6 @@
   display: block;
   margin: 0 auto var(--spacing-md);
   border: 3px solid var(--color-primary);
-}
-
-.register-upload-box {
-  border: 1px dashed var(--color-border);
-  border-radius: var(--border-radius-medium);
-  padding: var(--spacing-md);
-  text-align: center;
-  margin-bottom: var(--spacing-md);
-  color: var(--color-text-muted);
-  cursor: pointer;
-}
-
-.register-upload-box:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-/* Adds a smooth animation when the preview image appears */
-.register-image-preview {
   box-shadow: 0 10px 24px rgba(0, 194, 232, 0.22);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -34,31 +15,27 @@
   box-shadow: 0 14px 30px rgba(0, 194, 232, 0.28);
 }
 
-/* Makes the upload area look more polished and clickable */
-.register-upload-box {
-  background-color: rgba(0, 194, 232, 0.04);
-  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
-}
-
-.register-upload-box:hover {
-  background-color: rgba(0, 194, 232, 0.08);
-}
-
-/* Adds small helper text style if you want to add explanation later */
-.register-helper-text {
-  text-align: center;
-  font-size: 13px;
-  color: var(--color-text-muted);
-  margin-top: calc(-1 * var(--spacing-sm));
-  margin-bottom: var(--spacing-md);
-}
-
 .register-upload-box {
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
   font-weight: 800;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--border-radius-medium);
+  padding: var(--spacing-md);
+  text-align: center;
+  margin-bottom: var(--spacing-md);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  background-color: var(--color-surface-secondary);
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.register-upload-box:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background-color: var(--color-primary-light);
 }
 
 .register-upload-icon {
@@ -74,15 +51,25 @@
   line-height: 1;
 }
 
+.register-helper-text {
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin-top: calc(-1 * var(--spacing-sm));
+  margin-bottom: var(--spacing-md);
+}
+
 .app-input {
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    font-size: 16px;
-    outline: none;
-    transition: border-color 0.3s;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius-medium);
+  font-size: 16px;
+  outline: none;
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  transition: border-color 0.3s;
 }
 
 .app-input:focus {
-    border-color: #007bff;
+  border-color: var(--color-primary);
 }
