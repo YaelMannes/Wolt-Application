@@ -1,5 +1,6 @@
+const jwt = require('jsonwebtoken');
 const Token = require('../services/tokens');
-
+const JWT_SECRET = 'exercise4_secret_key';
 // POST /api/tokens
 const createToken = async (req, res) => {
     const { username, password } = req.body;
@@ -18,9 +19,26 @@ const createToken = async (req, res) => {
         });
     }
 
-    res.status(200).json({ 
+    const token = jwt.sign(
+    {
         id: user.id,
         role: user.role
+    },
+    JWT_SECRET,
+    {
+        expiresIn: '2h'
+    }
+    );
+
+    res.status(200).json({
+        token: token,
+        user: {
+            id: user.id,
+            username: user.username,
+            name: user.name,
+            role: user.role,
+            image: user.image
+        }
     });
 };
 
