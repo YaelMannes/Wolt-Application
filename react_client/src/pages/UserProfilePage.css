@@ -42,3 +42,47 @@
 .profile-info-value {
   color: var(--color-text-muted);
 }
+
+.profile-skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-secondary),
+    var(--color-border),
+    var(--color-surface-secondary)
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.3s infinite;
+  border-radius: var(--border-radius-medium);
+  margin: 12px auto;
+}
+
+.profile-skeleton.image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+}
+
+.profile-skeleton.line {
+  height: 18px;
+  width: 180px;
+}
+
+.profile-skeleton.line.large {
+  height: 26px;
+  width: 240px;
+}
+
+.profile-skeleton.row {
+  height: 42px;
+  width: 100%;
+}
+
+@keyframes skeleton-loading {
+  0% {
+    background-position: 200% 0;
+  }
+
+  100% {
+    background-position: -200% 0;
+  }
+}

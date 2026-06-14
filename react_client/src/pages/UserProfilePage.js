@@ -49,7 +49,11 @@ function UserProfilePage() {
             <main className="page">
                 <section className="profile-card">
                     <h1 className="profile-name">User Profile</h1>
-                    <p className="profile-username">Profile data will be loaded here.</p>
+                    <div className="profile-skeleton image"></div>
+                    <div className="profile-skeleton line large"></div>
+                    <div className="profile-skeleton line"></div>
+                    <div className="profile-skeleton row"></div>
+                    <div className="profile-skeleton row"></div>
                     <Button on_click={handle_logout}>Logout</Button>
                 </section>
             </main>
@@ -76,22 +80,22 @@ return (
                 </p>
 
                 <div className="profile-info-row">
-                    <span className="profile-info-label">Phone</span>
+                    <span className="profile-info-label">📞 Phone</span>
                     <span className="profile-info-value">{user.phone}</span>
                 </div>
 
                 <div className="profile-info-row">
-                    <span className="profile-info-label">Address</span>
+                    <span className="profile-info-label">📍 Address</span>
                     <span className="profile-info-value">{user.address}</span>
                 </div>
 
                 <div className="profile-info-row">
-                    <span className="profile-info-label">Email</span>
+                    <span className="profile-info-label">✉️ Email</span>
                     <span className="profile-info-value">{user.email || "Not provided"}</span>
                 </div>
 
                 <div className="profile-info-row">
-                    <span className="profile-info-label">Role</span>
+                    <span className="profile-info-label">👤 Role</span>
                     <span className="profile-info-value">{user.role}</span>
                 </div>
 
