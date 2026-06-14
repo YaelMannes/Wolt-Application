@@ -5,6 +5,7 @@ import SearchBar from "../components/common/SearchBar";
 import MenuList from "../components/menu/MenuList";
 import { get_restaurant_by_id } from "../services/restaurants_service";
 import { get_products_by_restaurant } from "../services/products_service";
+import { add_to_cart } from "../services/cart_service";
 import "./RestaurantPage.css";
 
 // RestaurantPage: Displays detailed restaurant info and menu with consistent Home Page design.
@@ -80,7 +81,7 @@ function RestaurantPage() {
                 )}
 
                 <div className="menu-grid">
-                    <MenuList items={menu_items} />
+                    <MenuList items={menu_items} on_add_to_cart={(item) => add_to_cart(item)} />
                 </div>
             </main>
         </>

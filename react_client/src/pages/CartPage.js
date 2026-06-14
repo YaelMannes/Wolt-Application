@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import Button from "../components/common/Button";
 import CartItem from "../components/orders/CartItem";
 import { create_order } from "../services/orders_service";
+import { load_cart, update_quantity, remove_from_cart, clear_cart } from "../services/cart_service";
 import "./CartPage.css";
 
 // Displays the shopping cart screen.
@@ -11,16 +12,29 @@ function CartPage() {
     const [error, set_error] = useState("");
     const [success, set_success] = useState("");
 
+    useEffect(() => {
+        set_cart_items(load_cart());
+    }, []);
+
     function increase_quantity(item_id) {
-        // TODO: Increase item quantity.
+        const item = cart_items.find((item) => item.id === item_id);
+        if (!item) return;
+
+        const next_items = update_quantity(item_id, item.quantity + 1);
+        set_cart_items(next_items);
     }
 
     function decrease_quantity(item_id) {
-        // TODO: Decrease item quantity.
+        const item = cart_items.find((item) => item.id === item_id);
+        if (!item || item.quantity <= 1) return;
+
+        const next_items = update_quantity(item_id, item.quantity - 1);
+        set_cart_items(next_items);
     }
 
     function remove_item(item_id) {
-        // TODO: Remove item from cart.
+        const next_items = remove_from_cart(item_id);
+        set_cart_items(next_items);
     }
 
     function calculate_total() {
@@ -28,13 +42,20 @@ function CartPage() {
     }
 
     async function handle_checkout() {
-        // TODO: Match order body to your server.
+        if (cart_items.length === 0) {
+            set_error("Your cart is empty.");
+            return;
+        }
+
         try {
             await create_order({ items: cart_items, total_price: calculate_total() });
             set_success("Order placed successfully.");
+            set_error("");
+            clear_cart();
             set_cart_items([]);
         } catch (err) {
             set_error("Failed to place order.");
+            set_success("");
         }
     }
 
