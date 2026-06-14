@@ -1,3 +1,4 @@
+import Navbar from "../components/common/Navbar";
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -35,22 +36,17 @@ async function handle_login(event) {
     }
 
 try {
-        // Authenticate to get the token and user ID
-        const loginResponse = await login_user(username, password);
-        localStorage.setItem("token", loginResponse.token);
+                const loginResponse = await login_user(username, password);
 
-        // Fetch the full user object from the server
-        const userResponse = await fetch(`http://localhost:8080/api/users/${loginResponse.id}`);
-        
+        const userResponse = await fetch(`http://localhost:8080/api/users/${loginResponse.user.id}`, {
+            headers: {
+                Authorization: `Bearer ${loginResponse.token}`
+            }
+        });
+
         if (userResponse.ok) {
             const fullUser = await userResponse.json();
-
-            // Store the full user object
             localStorage.setItem("user", JSON.stringify(fullUser));
-        } else {
-
-            //  Store only the basic response if GET fails
-            localStorage.setItem("user", JSON.stringify(loginResponse));
         }
 
         // Navigate to home page
@@ -60,7 +56,14 @@ try {
     }
 }
 
-    return (
+return (
+    <>
+        <Navbar
+            user={null}
+            on_logout={() => {}}
+            on_toggle_theme={() => {}}
+        />
+
         <div className="centered-page">
             <form className="form-container" onSubmit={handle_login}>
                 <div className="auth-logo">Wolt</div>
@@ -79,7 +82,7 @@ try {
                 </p>
             </form>
         </div>
-    );
+    </>
+);
 }
-
 export default LoginPage;

@@ -8,22 +8,13 @@ const restaurantsRoutes = require('./src/routes/restaurants');
 const productsRoutes = require('./src/routes/products');
 const ordersRoutes = require('./src/routes/orders');
 const searchRoutes = require('./src/routes/search');
+const authenticateUser = require('./src/middlewares/auth');
 
 const app = express();
 app.use(cors());
 app.use(express.json());
 
-app.use((req, res, next) => {
-    const userId = req.headers['userid'];
-
-    if (typeof userId === 'string' && userId.trim()) {
-        req.user = { id: userId.trim() };
-    } else {
-        req.user = null;
-    }
-
-    next();
-});
+app.use(authenticateUser);
 
 app.use('/api/users', usersRoutes);
 app.use('/api/tokens', tokensRoutes);

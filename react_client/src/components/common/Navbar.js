@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import "./Navbar.css";
 import { useTheme } from "../../theme/ThemeContext";
@@ -6,7 +7,8 @@ import { useTheme } from "../../theme/ThemeContext";
 function Navbar({ user, on_logout, on_toggle_theme }) {
     const is_logged_in = Boolean(user);
     const { theme, toggleTheme } = useTheme();
-
+    const [showLogoutModal, setShowLogoutModal] = useState(false);
+    
     return (
         <nav className="navbar">
             <Link to="/" className="navbar-logo">
@@ -54,11 +56,35 @@ function Navbar({ user, on_logout, on_toggle_theme }) {
 
                     <span>{user.display_name || user.username}</span>
 
-                    <button className="logout-button" onClick={on_logout}>
+                    <button className="logout-button" onClick={() => setShowLogoutModal(true)}>
                         Logout
                     </button>
                 </div>
             )}
+            {showLogoutModal && (
+    <div className="logout-modal-overlay">
+        <div className="logout-modal">
+            <h3>Log out?</h3>
+            <p>Are you sure you want to log out?</p>
+
+            <div className="logout-modal-actions">
+                <button
+                    className="modal-cancel-button"
+                    onClick={() => setShowLogoutModal(false)}
+                >
+                    Cancel
+                </button>
+
+                <button
+                    className="modal-logout-button"
+                    onClick={on_logout}
+                >
+                    Logout
+                </button>
+            </div>
+        </div>
+    </div>
+)}
         </nav>
     );
 }

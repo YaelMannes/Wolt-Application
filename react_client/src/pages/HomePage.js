@@ -77,7 +77,7 @@ function HomePage() {
     return (
         <>
             <Navbar
-                user={localStorage.getItem("token") ? { display_name: "User" } : null}
+                user={JSON.parse(localStorage.getItem("user"))}
                 on_logout={() => {
                     localStorage.removeItem("token");
                     localStorage.removeItem("user");
