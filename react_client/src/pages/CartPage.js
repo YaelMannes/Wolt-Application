@@ -27,8 +27,8 @@ function CartPage() {
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
-        clear_cart(); // ניקוי העגלה
-        setUser(null); // זה יגרום ל-Navbar להתעדכן מיידית ולהציג Login
+        clear_cart();
+        setUser(null);
         navigate("/login");
     };
 

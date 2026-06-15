@@ -18,9 +18,8 @@ function Navbar({ user, on_logout, on_toggle_theme }) {
         set_cart_count(total);
     };
 
-    // האזנה לאירוע הוספת מוצר לסל
     useEffect(() => {
-        update_badge(); // עדכון ראשוני בטעינה
+        update_badge();
 
         window.addEventListener("cartUpdated", update_badge);
         return () => window.removeEventListener("cartUpdated", update_badge);
