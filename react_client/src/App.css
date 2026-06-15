@@ -1,20 +1,31 @@
+/* Global variables for theme management */
+:root {
+  --bg-color: #ffffff;      
+  --text-color: #282c34;    
+  --header-bg: #282c34;     
+  --link-color: #61dafb;
+  --color-surface: #ffffff;
+  --color-border: #e0e0e0;
+}
+
+/* Dark mode configuration */
+[data-theme="dark"] {
+  --bg-color: #121212;      
+  --text-color: #f0f0f0;    
+  --header-bg: #1f1f1f;     
+  --color-surface: #1e1e1e;
+  --color-border: #333333;
+}
+
 .App {
   text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
 }
 
 .App-header {
-  background-color: #282c34;
+  background-color: var(--header-bg);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
@@ -25,14 +36,5 @@
 }
 
 .App-link {
-  color: #61dafb;
-}
-
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+  color: var(--link-color);
 }

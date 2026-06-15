@@ -49,14 +49,28 @@ function HomePage() {
 
     // Handle search functionality
     async function handle_search() {
+        set_loading(true);
         try {
             const data = await search_items(search_value);
-            set_restaurants(data.restaurants || data);
+
+            set_restaurants(data.restaurants || []); 
             set_selectedCategory("All");
+            set_error("");
         } catch (err) {
+            console.error("Search error:", err);
             set_error("Search failed.");
+            set_restaurants([]);
+        } finally {
+            set_loading(false);
         }
     }
+
+    // clear search
+    async function handle_clear_search() {
+    set_search_value("");
+    set_selectedCategory("All");
+    await load_restaurants();
+}
 
     // Update state after removing a restaurant
     async function handleRemoveRestaurant(id) {
@@ -93,6 +107,8 @@ function HomePage() {
                         value={search_value}
                         on_change={(e) => set_search_value(e.target.value)}
                         on_search={handle_search}
+                        on_clear={handle_clear_search}
+                        placeholder="Search restaurants"
                     />
                 </section>
 

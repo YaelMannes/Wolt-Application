@@ -1,4 +1,4 @@
-/* Container styling */
+/* --- Restaurant Card Wrapper --- */
 .restaurant-card-wrapper {
   position: relative;
   display: flex;
@@ -32,7 +32,7 @@
   opacity: 0.8;
 }
 
-/* Action buttons at the top right */
+/* --- Action buttons --- */
 .card-actions {
   position: absolute;
   top: 10px;
@@ -43,8 +43,8 @@
 }
 
 .action-button {
-  background-color: white;
-  border: 1px solid #eee;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 50%;
   width: 32px;
   height: 32px;
@@ -52,15 +52,16 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow-card);
   transition: transform 0.2s ease;
+  color: var(--color-text);
 }
 
 .action-button:hover {
   transform: scale(1.2);
 }
 
-/* Status badge */
+/* --- Status badges --- */
 .status-badge {
   position: absolute;
   top: 10px;
@@ -75,7 +76,7 @@
   box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
-.status-badge.open {
+.status-badge.open { 
   background-color: #4caf50;
 }
 
@@ -83,7 +84,6 @@
   background-color: #f44336;
 }
 
-/* Image styling */
 .restaurant-card-image {
   width: 100%;
   height: 180px;
@@ -91,7 +91,6 @@
   display: block;
 }
 
-/* Card content and inner elements */
 .restaurant-card-content {
   padding: 15px;
   flex-grow: 1;
@@ -103,6 +102,7 @@
   font-size: 18px;
   font-weight: 900;
   margin: 0 0 6px;
+  color: var(--color-text);
 }
 
 .restaurant-card-description {
@@ -125,12 +125,12 @@
 }
 
 .tag {
-  background-color: #f0f0f0;
+  background-color: var(--color-surface-secondary);
   padding: 4px 8px;
   border-radius: 12px;
   font-size: 11px;
-  color: #333;
-  border: 1px solid #ddd;
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
 }
 
 .restaurant-card-meta {
@@ -141,7 +141,7 @@
   color: var(--color-text-muted);
   font-size: 13px;
   padding-top: 10px;
-  border-top: 1px solid #eee;
+  border-top: 1px solid var(--color-border);
 }
 
 .meta-row {
@@ -155,38 +155,37 @@
   font-weight: 500;
 }
 
-.phone-text,
-.opening-hours {
-  color: #555;
+.phone-text, .opening-hours {
+  color: var(--color-text-muted);
   font-weight: 500;
   font-size: 13px;
 }
 
 .cuisine-badge {
-    display: inline-flex;
-    width: fit-content;
-    background-color: #e1f5fe;
-    color: #0277bd;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 12px;
-    margin-bottom: 8px;
-    text-transform: uppercase;
-    align-items: center;
+  display: inline-flex;
+  width: fit-content;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  align-items: center;
 }
 
 .category1-badge {
-    display: inline-flex;
-    width: fit-content;
-    background-color: #fff3e0;
-    color: #e65100;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 12px;
-    border: 1px solid #ffe0b2;
-    margin: 2px;
-    text-transform: uppercase;
-    align-items: center;
+  display: inline-flex;
+  width: fit-content;
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--color-primary-light);
+  margin: 2px;
+  text-transform: uppercase;
+  align-items: center;
 }

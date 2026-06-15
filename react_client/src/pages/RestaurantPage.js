@@ -13,6 +13,7 @@ function RestaurantPage() {
     const navigate = useNavigate();
     const [restaurant, set_restaurant] = useState(null);
     const [menu_items, set_menu_items] = useState([]);
+    const [search_value, set_search_value] = useState("");
     const user = JSON.parse(localStorage.getItem("user") || "{}");
 
     const handleLogout = () => {
@@ -42,6 +43,10 @@ function RestaurantPage() {
         set_menu_items(prevItems => prevItems.filter(item => String(item.id) !== String(productId)));
     }
 
+    const filtered_menu = menu_items.filter(item => 
+        item.name.toLowerCase().includes(search_value.toLowerCase())
+    );
+
     const isOwner = user.role === "restaurant_owner" && 
                     restaurant && 
                     String(restaurant.ownerId) === String(user.id);
@@ -60,7 +65,16 @@ function RestaurantPage() {
                 <section className="home-hero">
                     <h1 className="home-hero-title">Food delivered near you</h1>
                     <p className="home-hero-text">Discover restaurants, dishes, and quick delivery options.</p>
-                    <SearchBar />
+                    
+                    <div style={{ marginBottom: "20px" }}>
+                        <SearchBar 
+                            value={search_value}
+                            on_change={(e) => set_search_value(e.target.value)}
+                            on_clear={() => set_search_value("")}
+                            placeholder="Search dishes in this restaurant..."
+                        />
+                    </div>
+
                 </section>
 
                 {/* Upgraded Restaurant Card Section */}
@@ -96,7 +110,11 @@ function RestaurantPage() {
                     </div>
                 )}
 
-                <MenuList items={menu_items} on_delete={handle_product_deleted} isOwner={isOwner} />
+                <MenuList 
+                    items={filtered_menu} // כאן השינוי - השתמש ברשימה המסוננת
+                    on_delete={handle_product_deleted} 
+                    isOwner={isOwner} 
+                />
             </main>
         </>
     );

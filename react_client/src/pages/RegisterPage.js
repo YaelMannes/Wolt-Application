@@ -80,6 +80,12 @@ async function handle_register(event) {
         return;
     }
 
+    // Validate email field.
+    if (!email.trim()) {
+        set_error("Email is required.");
+        return;
+    }
+
     // If email was entered, validate its format.
     if (email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
         set_error("Email is not valid.");

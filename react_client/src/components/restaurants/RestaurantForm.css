@@ -1,17 +1,37 @@
 .restaurant-form {
     display: flex;
     flex-direction: column;
-    gap: 15px;
-    padding: 10px;
+    gap: var(--spacing-md);
+    padding: var(--spacing-sm);
+    background-color: var(--color-surface);
+    border-radius: var(--border-radius-large);
 }
 
 .restaurant-form h3 {
     margin-top: 0;
-    color: var(--color-text-primary);
+    color: var(--color-text);
+    font-weight: 800;
 }
 
 .error-text {
     color: var(--color-error);
     font-size: 14px;
     margin: 0;
+    font-weight: 600;
+}
+
+.restaurant-form input,
+.restaurant-form textarea,
+.restaurant-form select {
+    padding: 10px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius-medium);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: var(--font-main);
+}
+
+.restaurant-form input:focus {
+    border-color: var(--color-primary);
+    outline: none;
 }
