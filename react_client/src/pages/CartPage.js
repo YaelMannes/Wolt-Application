@@ -41,6 +41,14 @@ function CartPage() {
         return cart_items.reduce((total, item) => total + item.price * item.quantity, 0);
     }
 
+    function format_price(value) {
+        return value.toLocaleString("he-IL", {
+            style: "currency",
+            currency: "ILS",
+            minimumFractionDigits: 2,
+        });
+    }
+
     async function handle_checkout() {
         if (cart_items.length === 0) {
             set_error("Your cart is empty.");
@@ -85,9 +93,11 @@ function CartPage() {
                     <h2 className="cart-summary-title">Order Summary</h2>
                     <div className="cart-summary-total">
                         <span>Total</span>
-                        <span>₪{calculate_total()}</span>
+                        <span>{format_price(calculate_total())}</span>
                     </div>
-                    <Button full_width={true} on_click={handle_checkout}>Checkout</Button>
+                    <Button full_width={true} on_click={handle_checkout} disabled={cart_items.length === 0}>
+                        Checkout
+                    </Button>
                 </aside>
             </div>
         </main>
