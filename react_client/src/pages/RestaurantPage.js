@@ -68,7 +68,9 @@ function RestaurantPage() {
     return (
         <>
             <Navbar 
-                user={user} on_logout={handleLogout} /> 
+                user={localStorage.getItem("token") ? { display_name: "User" } : null} 
+                on_logout={handleLogout} 
+            />
 
             {added_alert && (
                 <div style={{

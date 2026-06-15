@@ -18,9 +18,19 @@ function CartPage() {
     const [delivery_address, set_delivery_address] = useState("");
     const [notes, set_notes] = useState("");
 
+    const [user, setUser] = useState(JSON.parse(localStorage.getItem("user") || "null"));
+
     useEffect(() => {
         set_cart_items(load_cart());
     }, []);
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        clear_cart(); // ניקוי העגלה
+        setUser(null); // זה יגרום ל-Navbar להתעדכן מיידית ולהציג Login
+        navigate("/login");
+    };
 
     function increase_quantity(item_id) {
         const item = cart_items.find((item) => item.id === item_id);
@@ -66,7 +76,10 @@ function CartPage() {
 
     return (
         <>
-            <Navbar />
+            <Navbar 
+                user={user} 
+                on_logout={handleLogout} 
+            />
         <main className="page">
             <h1 className="page-title">Shopping Cart</h1>
 
