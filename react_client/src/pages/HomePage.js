@@ -86,7 +86,7 @@ function HomePage() {
     const displayedRestaurants =
         selectedCategory === "All"
             ? restaurants
-            : restaurants.filter((r) => normalize(r.category) === normalize(selectedCategory));
+            : restaurants.filter((r) => normalize(r.cuisine) === normalize(selectedCategory));
 
     return (
         <>

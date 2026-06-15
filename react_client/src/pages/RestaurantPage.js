@@ -25,6 +25,7 @@ function RestaurantPage() {
     useEffect(() => {
         async function load_data() {
             try {
+                if (id) localStorage.setItem("current_restaurant_id", id);
                 const [r_data, p_data] = await Promise.all([
                     get_restaurant_by_id(id),
                     get_products_by_restaurant(id)
@@ -111,7 +112,8 @@ function RestaurantPage() {
                 )}
 
                 <MenuList 
-                    items={filtered_menu} // כאן השינוי - השתמש ברשימה המסוננת
+                    items={filtered_menu}
+                    on_add_to_cart={(item) => add_to_cart({ ...item, restaurantId: id })}
                     on_delete={handle_product_deleted} 
                     isOwner={isOwner} 
                 />
