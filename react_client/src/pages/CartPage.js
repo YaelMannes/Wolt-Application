@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 
 import Button from "../components/common/Button";
 import CartItem from "../components/orders/CartItem";
+import Navbar from "../components/common/Navbar";
 import { create_order } from "../services/orders_service";
 import { load_cart, update_quantity, remove_from_cart, clear_cart } from "../services/cart_service";
 import "./CartPage.css";
@@ -10,7 +11,6 @@ import { useNavigate } from "react-router-dom";
 // Displays the shopping cart screen.
 function CartPage() {
     const navigate = useNavigate();
-
     const [cart_items, set_cart_items] = useState([]);
     const [error, set_error] = useState("");
     const [success, set_success] = useState("");
@@ -65,6 +65,8 @@ function CartPage() {
     }
 
     return (
+        <>
+            <Navbar />
         <main className="page">
             <h1 className="page-title">Shopping Cart</h1>
 
@@ -98,6 +100,7 @@ function CartPage() {
                 </aside>
             </div>
         </main>
+        </>
     );
 }
 

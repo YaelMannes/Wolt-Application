@@ -1,14 +1,31 @@
-import { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Navbar.css";
 import { useTheme } from "../../theme/ThemeContext";
+import { load_cart } from "../../services/cart_service";
 
 // Renders the main navigation bar.
 function Navbar({ user, on_logout, on_toggle_theme }) {
     const is_logged_in = Boolean(user);
     const { theme, toggleTheme } = useTheme();
     const [showLogoutModal, setShowLogoutModal] = useState(false);
-    
+
+    const [cart_count, set_cart_count] = useState(0);
+
+    const update_badge = () => {
+        const cart = load_cart() || [];
+        const total = cart.reduce((sum, item) => sum + item.quantity, 0);
+        set_cart_count(total);
+    };
+
+    // האזנה לאירוע הוספת מוצר לסל
+    useEffect(() => {
+        update_badge(); // עדכון ראשוני בטעינה
+
+        window.addEventListener("cartUpdated", update_badge);
+        return () => window.removeEventListener("cartUpdated", update_badge);
+    }, []);
+
     return (
         <nav className="navbar">
             <Link to="/" className="navbar-logo">
@@ -20,7 +37,18 @@ function Navbar({ user, on_logout, on_toggle_theme }) {
 
                 {is_logged_in && (
                     <>
-                        <Link to="/cart" className="navbar-link">Cart</Link>
+                        <Link to="/cart" className="navbar-link" style={{ position: "relative" }}>
+                            Cart
+                            {cart_count > 0 && (
+                                <span style={{
+                                    position: "absolute", top: "-5px", right: "-10px",
+                                    backgroundColor: "red", color: "white", borderRadius: "50%",
+                                    padding: "2px 6px", fontSize: "10px"
+                                }}>
+                                    {cart_count}
+                                </span>
+                            )}
+                        </Link>
                         <Link to="/orders" className="navbar-link">Orders</Link>
                         <Link to="/profile" className="navbar-link">Profile</Link>
                     </>
@@ -77,7 +105,6 @@ function Navbar({ user, on_logout, on_toggle_theme }) {
 
                 <button
                     className="modal-logout-button"
-                    onClick={on_logout}
                 >
                     Logout
                 </button>

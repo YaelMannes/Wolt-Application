@@ -16,6 +16,8 @@ function RestaurantPage() {
     const [search_value, set_search_value] = useState("");
     const user = JSON.parse(localStorage.getItem("user") || "{}");
 
+    const [added_alert, set_added_alert] = useState("");
+
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
@@ -40,6 +42,15 @@ function RestaurantPage() {
         load_data();
     }, [id]);
 
+    function handle_add_item(item) {
+        add_to_cart({ ...item, restaurantId: id });
+        
+        window.dispatchEvent(new Event("cartUpdated"));
+        
+        set_added_alert(`✔ ${item.name} added to cart!`);
+        setTimeout(() => set_added_alert(""), 2000);
+    }
+
     function handle_product_deleted(productId) {
         set_menu_items(prevItems => prevItems.filter(item => String(item.id) !== String(productId)));
     }
@@ -57,9 +68,24 @@ function RestaurantPage() {
     return (
         <>
             <Navbar 
-                user={localStorage.getItem("token") ? { display_name: "User" } : null} 
-                on_logout={handleLogout} 
-            />
+                user={user} on_logout={handleLogout} /> 
+
+            {added_alert && (
+                <div style={{
+                    position: "fixed",
+                    top: "80px",
+                    right: "20px",
+                    backgroundColor: "#2ec4b6",
+                    color: "white",
+                    padding: "12px 24px",
+                    borderRadius: "8px",
+                    boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                    zIndex: 1000,
+                    fontWeight: "bold"
+                }}>
+                    {added_alert}
+                </div>
+            )}
 
             <main className="page">
                 {/* Original Hero Section Kept */}
