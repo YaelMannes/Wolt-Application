@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import "./Navbar.css";
 import { useTheme } from "../../theme/ThemeContext";
-import { load_cart } from "../../services/cart_service";
+import { load_cart, clear_cart } from "../../services/cart_service";
 
 // Renders the main navigation bar.
 function Navbar({ user, on_logout, on_toggle_theme }) {
@@ -105,6 +105,11 @@ function Navbar({ user, on_logout, on_toggle_theme }) {
 
                 <button
                     className="modal-logout-button"
+                    onClick={() => {
+                        clear_cart();
+                        on_logout();
+                        setShowLogoutModal(false);
+                    }}
                 >
                     Logout
                 </button>
