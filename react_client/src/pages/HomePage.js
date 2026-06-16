@@ -11,11 +11,13 @@ import "./HomePage.css";
 function HomePage() {
     const [restaurants, set_restaurants] = useState([]);
     const [search_value, set_search_value] = useState("");
-    const [selectedCategory, set_selectedCategory] = useState("All");
     const [loading, set_loading] = useState(false);
     const [userLocation, setUserLocation] = useState(null);
     const [error, set_error] = useState("");
     const navigate = useNavigate();
+
+    const [selectedCuisine, setSelectedCuisine] = useState("All"); // בחירה אחת
+    const [selectedDietary, setSelectedDietary] = useState([]);
     
     // Parse the user object from localStorage to access roles and ID
     const user = JSON.parse(localStorage.getItem("user") || "{}");
@@ -54,7 +56,8 @@ function HomePage() {
             const data = await search_items(search_value);
 
             set_restaurants(data.restaurants || []); 
-            set_selectedCategory("All");
+            setSelectedCuisine("All");
+            setSelectedDietary([]);
             set_error("");
         } catch (err) {
             console.error("Search error:", err);
@@ -68,7 +71,8 @@ function HomePage() {
     // clear search
     async function handle_clear_search() {
         set_search_value("");
-        set_selectedCategory("All");
+        setSelectedCuisine("All");
+        setSelectedDietary([]);
         await load_restaurants();
 }
 
@@ -77,24 +81,20 @@ function HomePage() {
         set_restaurants((prev) => prev.filter((r) => r.id !== id));
     }
 
-    const categories = [
-        "All", 
-        // Cuisine Types
-        "Italian", "Asian", "Burger", "Mexican", "Middle Eastern", "Fast Food", "Fine Dining", "Cafe", "Pub",
-        // Dietary Options
-        "Kosher", "Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free"
-    ];
+    const cuisines = ["All", "Italian", "Asian", "Burger", "Mexican", "Middle Eastern", "Fast Food", "Fine Dining", "Cafe", "Pub"];
+    const dietaryOptions = ["Kosher", "Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free"];
 
     const normalize = (s) => (s || "").toString().toLowerCase().replace(/[^a-z0-9]/g, "");
 
-    const displayedRestaurants =
-        selectedCategory === "All"
-            ? restaurants
-            : restaurants.filter((r) => {
-                const cuisineMatch = normalize(r.cuisine) === normalize(selectedCategory);
-                const categoriesMatch = r.categories?.includes(selectedCategory);
-                return cuisineMatch || categoriesMatch;
-            });
+    const displayedRestaurants = restaurants.filter((r) => {
+    // 1. סינון מטבח: אם נבחר "All" או שהמטבח תואם
+    const matchesCuisine = selectedCuisine === "All" || normalize(r.cuisine) === normalize(selectedCuisine);
+    
+    // 2. סינון תזונה: כל התגיות הנבחרות חייבות להופיע במסעדה
+    const matchesDietary = selectedDietary.every(diet => r.categories?.includes(diet));
+    
+    return matchesCuisine && matchesDietary;
+});
 
     return (
         <>
@@ -123,22 +123,33 @@ function HomePage() {
                 {error && <p className="error-text">{error}</p>}
                 {loading && <div className="empty-state">Loading restaurants...</div>}
 
-                <div className="category-row" aria-label="Categories">
-                    {categories.map((c) => (
-                        <div
-                            key={c}
-                            className={`category-pill ${c === selectedCategory ? "active" : ""}`}
-                            onClick={() => set_selectedCategory(c)}
-                            role="button"
-                            tabIndex={0}
-                            onKeyDown={(e) => {
-                                if (e.key === "Enter" || e.key === " ") set_selectedCategory(c);
-                            }}
-                        >
-                            {c}
-                        </div>
+                <div className="category-row">
+                    {cuisines.map(c => (
+                        <div key={c} className={`category-pill ${selectedCuisine === c ? "active" : ""}`} 
+                             onClick={() => setSelectedCuisine(c)}>{c}</div>
                     ))}
                 </div>
+
+                <div className="main-content-wrapper" style={{ display: 'flex', gap: '20px', marginTop: '20px' }}>
+        
+        <h3 className="filter-label"></h3>
+    <div className="dietary-row">
+        {dietaryOptions.map(d => (
+            <div key={d} className={`dietary-pill-small ${selectedDietary.includes(d) ? "active" : ""}`} 
+                 onClick={() => {
+                     setSelectedDietary(prev => 
+                         prev.includes(d) ? prev.filter(i => i !== d) : [...prev, d]
+                     );
+                 }}>{d}</div>
+        ))}
+    </div>
+
+        {/* רשימת המסעדות */}
+        <section className="restaurants-section">
+            
+            
+        </section>
+    </div>
 
                 <h2 className="section-title">Popular restaurants</h2>
 
