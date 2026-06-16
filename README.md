@@ -1,38 +1,43 @@
-# Wolt API Server
+# Wolt Web Application
 
 ## About the Project:
-This project is a RESTful server inspired by Wolt.  
-The server is built using Node.js and Express and follows the MVC (Model-View-Controller) architecture.
 
-The system manages users, restaurants, products, orders, and search functionality through HTTP API endpoints.  
-The project is organized using MVC architecture and separation between system components.  
-This design improves readability, modularity, and future extensibility.
+This project is a full-stack web application inspired by Wolt.
+The system consists of a React client application (Exercise 4) and a Node.js + Express server (Exercise 3), following the MVC (Model-View-Controller) architecture.
+The application allows users to register, log in, browse restaurants, search for food, view restaurant menus, place orders, and manage restaurants.
+The goal of the project was to create an application as close as possible to the real Wolt experience, both visually and functionally.
+
 
 The system allows:
-- User registration and login
-- Managing restaurants
-- Managing restaurant products
-- Creating and managing orders
-- Searching restaurants and products
-- Receiving product recommendations through integration with Exercise 2 server
-- Communication through REST API endpoints
+
+* User registration and login with JWT authentication
+* Restaurant management for restaurant owners
+* Creating and managing restaurant menus and products
+* Browsing nearby restaurants and restaurant menus
+* Searching restaurants and products
+* Creating and managing food orders
+* Switching between Dark Mode and Light Mode
+* Protected routes for authenticated users
+* Real-time interaction with the server for users, restaurants, menus, and orders
 
 
 ## Main Components
 
-### Web API Server
-- Express Server - handles incoming HTTP requests.
-- Routes - define the available API endpoints.
-- Controllers - handle incoming requests and responses.
-- Services - handle the main operations of the system.
-- Models - manage the application data.
+### React Client Application
 
-### Recommendation Server from Exercise 2
-- C++ TCP Server - manages recommendation-related requests.
-- RecommendationEngine - handles the recommendation logic.
-- ProductRepository - stores user-product data for recommendations.
-- FileStorage - loads and saves recommendation data.
-- Python Client - was used in Exercise 2 to communicate with the TCP server.
+* React components - build the application screens and reusable UI parts.
+* Pages - display the main application screens such as Login, Register, Home, Restaurant, Cart, Checkout, and User Profile.
+* Services - communicate with the server using HTTP requests.
+* Router - enables navigation between pages without reloading the application.
+* State management - uses React hooks such as useState and useRef.
+
+### Web API Server
+
+* Express Server - handles incoming HTTP requests from the React client.
+* Routes - define the available API endpoints.
+* Controllers - handle incoming requests and responses.
+* Services - handle the main operations of the system.
+* Models - manage the application data.
 
 ### API Endpoints
 - `/api/users` - user registration and retrieval.
