@@ -29,15 +29,6 @@ function RegisterPage() {
     const image_input_ref = useRef(null);
     const navigate = useNavigate();
 
-    useEffect(() => {
-        if (navigator.geolocation) {
-            navigator.geolocation.getCurrentPosition(
-                (pos) => set_geolocation({ lat: pos.coords.latitude, lng: pos.coords.longitude }),
-                (err) => console.error(err)
-            );
-        }
-    }, []);
-
     function handle_image_change(event) {
         const file = event.target.files?.[0];
 
