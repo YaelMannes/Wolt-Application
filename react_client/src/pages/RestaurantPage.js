@@ -48,21 +48,27 @@ const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Fre
         load_data();
     }, [id]);
 
+    // Calculate if the restaurant is currently open based on openingHours string
     function checkIsRestaurantOpen(hoursString) {
-    if (!hoursString) return false;
-    
-    const [openTime, closeTime] = hoursString.split("-").map(time => time.trim());
-    const now = new Date();
-    const currentTime = now.getHours() * 60 + now.getMinutes();
+        if (!hoursString || !hoursString.includes(" - ")) return false;
+        
+        const [openStr, closeStr] = hoursString.split(" - ");
+        const toMinutes = (timeStr) => {
+            const [h, m] = timeStr.split(":").map(Number);
+            return h * 60 + m;
+        };
 
-    const [openH, openM] = openTime.split(":").map(Number);
-    const [closeH, closeM] = closeTime.split(":").map(Number);
-    
-    const openInMinutes = openH * 60 + openM;
-    const closeInMinutes = closeH * 60 + closeM;
+        const now = new Date();
+        const currentMinutes = now.getHours() * 60 + now.getMinutes();
+        const openMinutes = toMinutes(openStr);
+        const closeMinutes = toMinutes(closeStr);
 
-    return currentTime >= openInMinutes && currentTime <= closeInMinutes;
-}
+        if (openMinutes > closeMinutes) {
+            return currentMinutes >= openMinutes || currentMinutes <= closeMinutes;
+        }
+        return currentMinutes >= openMinutes && currentMinutes <= closeMinutes;
+    }
+
 
     function handle_add_item(item) {
         add_to_cart({ ...item, restaurantId: id });
