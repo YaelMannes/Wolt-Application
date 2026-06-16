@@ -4,7 +4,7 @@
 
 This project is a full-stack web application inspired by Wolt.
 The system consists of a React client application (Exercise 4) and a Node.js + Express server (Exercise 3), following the MVC (Model-View-Controller) architecture.
-The application allows users to register, log in, browse restaurants, search for food, view restaurant menus, place orders, and manage restaurants.
+The application allows users to register, log in, browse restaurants, search for food, view restaurant menus, place orders, and allows restaurant owners to manage restaurants and products.
 The goal of the project was to create an application as close as possible to the real Wolt experience, both visually and functionally.
 
 
@@ -17,8 +17,8 @@ The system allows:
 * Searching restaurants and products
 * Creating and managing food orders
 * Switching between Dark Mode and Light Mode
-* Protected routes for authenticated users
-* Real-time interaction with the server for users, restaurants, menus, and orders
+* Protected functionality for authenticated users
+* Dynamic interaction with the server for users, restaurants, menus, and orders
 
 
 ## Main Components
@@ -49,7 +49,7 @@ The system allows:
 * After successful registration, the user is automatically redirected to the Login page.
 * After successful login, the user is redirected to the Home page.
 * Logged-in users can safely log out of the application.
-* After logging out, protected pages are no longer accessible until the user logs in again.
+* After logging out, user-related functionality becomes unavailable until the user logs in again.
 * Returning users can log in again using their registered username and password.
 
 
@@ -79,9 +79,11 @@ A restaurant owner can perform all actions available to a regular user, and in a
 
 ### Protected Actions
 
-* Users must be logged in to place orders or access user-related features.
-* Protected pages are only accessible to authenticated users.
-* Unauthorized access redirects the user to the Login page.
+* User-related features are only available after login.
+* Non-authenticated users cannot access protected functionality such as orders, cart, checkout, profile, or restaurant management features.
+* Navigation options change dynamically based on the user's authentication status and role.
+
+
 ### Products and Menus
 
 * Restaurant products are displayed dynamically from the server.
