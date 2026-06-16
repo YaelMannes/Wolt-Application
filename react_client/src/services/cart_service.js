@@ -71,3 +71,4 @@ function clear_cart() {
 }
 
 export { load_cart, save_cart, add_to_cart, update_quantity, remove_from_cart, clear_cart };
+export const DELIVERY_FEE = 15;

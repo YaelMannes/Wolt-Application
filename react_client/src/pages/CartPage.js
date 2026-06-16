@@ -4,7 +4,7 @@ import Button from "../components/common/Button";
 import CartItem from "../components/orders/CartItem";
 import Navbar from "../components/common/Navbar";
 import { create_order } from "../services/orders_service";
-import { load_cart, update_quantity, remove_from_cart, clear_cart } from "../services/cart_service";
+import { load_cart, update_quantity, remove_from_cart, clear_cart, DELIVERY_FEE } from "../services/cart_service";
 import "./CartPage.css";
 import { useNavigate } from "react-router-dom";
 
@@ -53,8 +53,12 @@ function CartPage() {
         set_cart_items(next_items);
     }
 
-    function calculate_total() {
+    function calculate_subtotal() {
         return cart_items.reduce((total, item) => total + item.price * item.quantity, 0);
+    }
+
+    function calculate_total() {
+        return calculate_subtotal() + DELIVERY_FEE;
     }
 
     function format_price(value) {
@@ -103,6 +107,14 @@ function CartPage() {
 
                 <aside className="cart-summary">
                     <h2 className="cart-summary-title">Order Summary</h2>
+                    <div className="cart-summary-row">
+            <span>Subtotal</span>
+            <span>{format_price(calculate_subtotal())}</span>
+        </div>
+        <div className="cart-summary-row">
+            <span>Delivery Fee</span>
+            <span>{format_price(DELIVERY_FEE)}</span>
+        </div>
                     <div className="cart-summary-total">
                         <span>Total</span>
                         <span>{format_price(calculate_total())}</span>

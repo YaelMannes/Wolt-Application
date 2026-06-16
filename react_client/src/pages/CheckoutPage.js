@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/common/Button";
-import { load_cart, clear_cart } from "../services/cart_service";
+import { load_cart, clear_cart, DELIVERY_FEE } from "../services/cart_service";
 
 function CheckoutPage() {
     const navigate = useNavigate();
     const [cart_items, set_cart_items] = useState([]);
     const [error, set_error] = useState("");
     const [success, set_success] = useState("");
+    const [id_number, set_id_number] = useState("");
 
     const [delivery_address, set_delivery_address] = useState("");
     const [notes, set_notes] = useState("");
@@ -26,7 +27,8 @@ function CheckoutPage() {
     }, [navigate]);
 
     function calculate_total() {
-        return cart_items.reduce((total, item) => total + item.price * item.quantity, 0);
+        const subtotal = cart_items.reduce((total, item) => total + item.price * item.quantity, 0);
+        return subtotal + DELIVERY_FEE;
     }
 
     const months = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
@@ -38,6 +40,11 @@ function CheckoutPage() {
 
         if (!delivery_address.trim()) {
             set_error("Please enter a delivery address.");
+            return;
+        }
+
+        if (id_number.length < 9) {
+            set_error("Please enter a valid 9-digit ID number.");
             return;
         }
 
@@ -127,11 +134,20 @@ function CheckoutPage() {
 
             <form onSubmit={handle_submit_order} style={{ display: "flex", flexDirection: "column", gap: "16px", textAlign: "left" }}>
                 
-                {/* פרטי משלוח */}
+                <Button 
+                    type="button" 
+                    variant="secondary" 
+                    full_width={true} 
+                    variant="light-blue"
+                    on_click={() => navigate("/cart")}
+                >
+                    ← Back to Cart
+                </Button>
+
                 <fieldset style={{ border: "1px solid #ccc", padding: "15px", borderRadius: "8px" }}>
                     <legend style={{ fontWeight: "bold", padding: "0 5px" }}>Delivery Details</legend>
                     <div style={{ display: "flex", flexDirection: "column", marginBottom: "10px" }}>
-                        <label style={{ marginBottom: "4px", fontWeight: "bold" }}>Delivery Address *</label>
+                        <label style={{ marginBottom: "4px", fontWeight: "bold" }}>Delivery Address <span style={{ color: "red" }}>*</span></label>
                         <input 
                             type="text" 
                             placeholder="Street, City, Apartment..." 
@@ -156,12 +172,33 @@ function CheckoutPage() {
                 <fieldset style={{ border: "1px solid #ccc", padding: "15px", borderRadius: "8px" }}>
                     <legend style={{ fontWeight: "bold", padding: "0 5px" }}>Payment Method</legend>
                     <div style={{ display: "flex", flexDirection: "column", marginBottom: "10px" }}>
-                        <label style={{ marginBottom: "4px", fontWeight: "bold" }}>Card Number</label>
+                        <label style={{ marginBottom: "4px", fontWeight: "bold" }}>ID Number (Cardholder) <span style={{ color: "red" }}>*</span></label>
+                        <input 
+                            type="text" 
+                            placeholder="012345678" 
+                            value={id_number}
+                            onChange={(e) => {
+                                const val = e.target.value.replace(/[^0-9]/g, "");
+                                if (val.length <= 9) set_id_number(val);
+                            }}
+                            style={{ padding: "8px", borderRadius: "4px", border: "1px solid #ccc" }}
+                            required
+                        />
+                    </div>
+                    <div style={{ display: "flex", flexDirection: "column", marginBottom: "10px" }}>
+                        <label style={{ marginBottom: "4px", fontWeight: "bold" }}>Card Number <span style={{ color: "red" }}>*</span></label>
                         <input 
                             type="text" 
                             placeholder="1234 5678 1234 5678" 
                             value={card_number}
-                            onChange={(e) => set_card_number(e.target.value)}
+                            onChange={(e) => {
+                                let value = e.target.value.replace(/\D/g, "");
+                                if (value.length > 16) value = value.slice(0, 16);
+                                const parts = value.match(/.{1,4}/g);
+                                const formatted = parts ? parts.join(" ") : "";
+                                set_card_number(formatted);
+                            }}
+                            maxLength="19"
                             style={{ padding: "8px", borderRadius: "4px", border: "1px solid #ccc" }}
                             required
                         />
@@ -169,7 +206,7 @@ function CheckoutPage() {
                     <div style={{ display: "flex", gap: "10px" }}>
                         
                         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                            <label style={{ marginBottom: "4px", fontWeight: "bold" }}>Expiry Date *</label>
+                            <label style={{ marginBottom: "4px", fontWeight: "bold" }}>Expiry Date <span style={{ color: "red" }}>*</span></label>
                             <div style={{ display: "flex", gap: "8px" }}>
                                 
                                 <select 
@@ -196,7 +233,7 @@ function CheckoutPage() {
                         </div>
 
                         <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-                            <label style={{ marginBottom: "4px", fontWeight: "bold" }}>CVV</label>
+                            <label style={{ marginBottom: "4px", fontWeight: "bold" }}>CVV <span style={{ color: "red" }}>*</span></label>
                             <input 
                                 type="password" 
                                 placeholder="123" 

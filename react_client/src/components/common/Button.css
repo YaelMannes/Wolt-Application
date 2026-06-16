@@ -37,3 +37,13 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.app-button.light-blue {
+  background-color: rgba(25, 118, 210, 0.15); 
+  color: var(--color-primary);
+  border: none;
+}
+
+.app-button.light-blue:hover {
+  background-color: rgba(25, 118, 210, 0.25);
+}
