@@ -16,7 +16,7 @@ function HomePage() {
     const [error, set_error] = useState("");
     const navigate = useNavigate();
 
-    const [selectedCuisine, setSelectedCuisine] = useState("All"); // בחירה אחת
+    const [selectedCuisine, setSelectedCuisine] = useState("All");
     const [selectedDietary, setSelectedDietary] = useState([]);
     
     // Parse the user object from localStorage to access roles and ID
