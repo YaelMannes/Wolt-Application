@@ -73,3 +73,23 @@
 .app-input:focus {
   border-color: var(--color-primary);
 }
+
+.back-home-link {
+    display: block;
+    margin-bottom: 16px;
+    color: #009de0;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: left;
+}
+
+.back-home-link:hover {
+    text-decoration: underline;
+}
+
+.register-top-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
