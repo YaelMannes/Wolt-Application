@@ -118,11 +118,36 @@ http://localhost:3000
 The React application communicates with the server automatically.
 
 ## Screenshots
-The following screenshots demonstrate the main application pages and functionality.### Server Startup
-![Server Startup](images/server_startup.png)
-### Create User and Get User
-![Create User and Get User](images/1_create_user_and_get_user.png)
-### Invalid User Registration
-![Invalid User Registration](images/2_invalid_user_registration.png)
-### Invalid Login
-![Invalid Login](images/3_invalid_login.png)
+
+### 1. Docker Compose Startup
+![Docker Compose Startup](images/docker_startup.png)
+
+### 2. Home Page Before Login
+![Home Page Before Login](images/home_page_guest.png)
+
+### 3. Register Page
+![Register Page](images/register_page_empty.png)
+
+### 4. Register Form Example
+![Register Form Example](images/register_page_filled.png)
+
+### 5. Login Page
+![Login Page](images/login_page.png)
+
+### 6. Home Page After Login
+![Home Page After Login](images/home_page_logged_in.png)
+
+### 7. Restaurant Menu Page
+![Restaurant Menu Page](images/restaurant_page.png)
+
+### 8. Shopping Cart
+![Shopping Cart](images/shopping_cart_page.png)
+
+### 9. Checkout Page
+![Checkout Page](images/checkout_page.png)
+
+### 10. Previous Orders
+![Previous Orders](images/previous_orders_page.png)
+
+### 11. User Profile
+![User Profile](images/user_profile_page.png)
