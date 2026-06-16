@@ -170,7 +170,14 @@ function CheckoutPage() {
                             type="text" 
                             placeholder="1234 5678 1234 5678" 
                             value={card_number}
-                            onChange={(e) => set_card_number(e.target.value)}
+                            onChange={(e) => {
+                                let value = e.target.value.replace(/\D/g, "");
+                                if (value.length > 16) value = value.slice(0, 16);
+                                const parts = value.match(/.{1,4}/g);
+                                const formatted = parts ? parts.join(" ") : "";
+                                set_card_number(formatted);
+                            }}
+                            maxLength="19"
                             style={{ padding: "8px", borderRadius: "4px", border: "1px solid #ccc" }}
                             required
                         />
