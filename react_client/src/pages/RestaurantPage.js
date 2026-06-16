@@ -42,6 +42,23 @@ function RestaurantPage() {
         load_data();
     }, [id]);
 
+    function checkIsRestaurantOpen(hoursString) {
+    if (!hoursString) return false;
+    
+    // הנחה: הפורמט הוא "HH:MM-HH:MM"
+    const [openTime, closeTime] = hoursString.split("-").map(time => time.trim());
+    const now = new Date();
+    const currentTime = now.getHours() * 60 + now.getMinutes(); // המרה לדקות מהבוקר
+
+    const [openH, openM] = openTime.split(":").map(Number);
+    const [closeH, closeM] = closeTime.split(":").map(Number);
+    
+    const openInMinutes = openH * 60 + openM;
+    const closeInMinutes = closeH * 60 + closeM;
+
+    return currentTime >= openInMinutes && currentTime <= closeInMinutes;
+}
+
     function handle_add_item(item) {
         add_to_cart({ ...item, restaurantId: id });
         
@@ -58,6 +75,10 @@ function RestaurantPage() {
     const filtered_menu = menu_items.filter(item => 
         item.name.toLowerCase().includes(search_value.toLowerCase())
     );
+
+    if (!restaurant) return <div className="page">Loading...</div>;
+
+    const isRestaurantOpen = checkIsRestaurantOpen(restaurant.openingHours);
 
     const isOwner = user.role === "restaurant_owner" && 
                     restaurant && 
@@ -144,6 +165,7 @@ function RestaurantPage() {
                     on_add_to_cart={(item) => add_to_cart({ ...item, restaurantId: id })}
                     on_delete={handle_product_deleted} 
                     isOwner={isOwner} 
+                    isRestaurantOpen={isRestaurantOpen}
                 />
             </main>
         </>

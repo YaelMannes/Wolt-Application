@@ -4,7 +4,7 @@ import { delete_product } from "../../services/products_service";
 import Button from "../common/Button";
 import "./MenuItemCard.css";
 
-function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner }) {
+function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner, isRestaurantOpen }) {
     const navigate = useNavigate();
 
     // Retrieve user and login status from localStorage
@@ -135,7 +135,7 @@ function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner }) {
                     </div>
                     <div className="menu-item-footer">
                         <span className="menu-item-price">₪{item.price}</span>
-                        {item.isAvailable && isLoggedIn && (
+                        {item.isAvailable && isLoggedIn && isRestaurantOpen &&(
                             <Button on_click={() => on_add_to_cart(item)}>Add</Button>
                         )}
                     </div>
