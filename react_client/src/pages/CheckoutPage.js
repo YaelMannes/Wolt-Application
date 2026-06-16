@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/common/Button";
-import { load_cart, clear_cart } from "../services/cart_service";
+import { load_cart, clear_cart, DELIVERY_FEE } from "../services/cart_service";
 
 function CheckoutPage() {
     const navigate = useNavigate();
@@ -27,7 +27,8 @@ function CheckoutPage() {
     }, [navigate]);
 
     function calculate_total() {
-        return cart_items.reduce((total, item) => total + item.price * item.quantity, 0);
+        const subtotal = cart_items.reduce((total, item) => total + item.price * item.quantity, 0);
+        return subtotal + DELIVERY_FEE;
     }
 
     const months = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0"));
