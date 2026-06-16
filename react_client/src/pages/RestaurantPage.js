@@ -18,6 +18,12 @@ function RestaurantPage() {
 
     const [added_alert, set_added_alert] = useState("");
 
+    const [selectedCategory, setSelectedCategory] = useState("All");
+const [selectedDietary, setSelectedDietary] = useState([]);
+
+const CATEGORIES = ["All", "Appetizers", "Breakfast", "Main Course", "Soups", "Dessert", "Salads", "Drinks", "Alcoholic Beverages", "Sushi", "Combo"];
+const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free", "Special"];
+
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
@@ -45,10 +51,9 @@ function RestaurantPage() {
     function checkIsRestaurantOpen(hoursString) {
     if (!hoursString) return false;
     
-    // הנחה: הפורמט הוא "HH:MM-HH:MM"
     const [openTime, closeTime] = hoursString.split("-").map(time => time.trim());
     const now = new Date();
-    const currentTime = now.getHours() * 60 + now.getMinutes(); // המרה לדקות מהבוקר
+    const currentTime = now.getHours() * 60 + now.getMinutes();
 
     const [openH, openM] = openTime.split(":").map(Number);
     const [closeH, closeM] = closeTime.split(":").map(Number);
@@ -72,9 +77,14 @@ function RestaurantPage() {
         set_menu_items(prevItems => prevItems.filter(item => String(item.id) !== String(productId)));
     }
 
-    const filtered_menu = menu_items.filter(item => 
-        item.name.toLowerCase().includes(search_value.toLowerCase())
-    );
+    const filtered_menu = menu_items.filter(item => {
+        const matchesSearch = item.name.toLowerCase().includes(search_value.toLowerCase());
+        const matchesCategory = selectedCategory === "All" || item.category === selectedCategory;
+        const matchesDietary = selectedDietary.length === 0 || 
+                           selectedDietary.every(diet => item.dietaryInfo?.includes(diet));
+    
+        return matchesSearch && matchesCategory && matchesDietary;
+    });
 
     if (!restaurant) return <div className="page">Loading...</div>;
 
@@ -148,6 +158,23 @@ function RestaurantPage() {
                         </div>
                     </div>
                 </section>
+
+                <div className="filter-section" style={{ marginTop: "20px" }}>
+                    <div className="category-row">
+                        {CATEGORIES.map(c => (
+                            <div key={c} className={`category-pill ${selectedCategory === c ? "active" : ""}`} 
+                                 onClick={() => setSelectedCategory(selectedCategory === c ? "All" : c)}>{c}</div>
+                        ))}
+                    </div>
+
+                    <div className="dietary-row">
+                        {DIETARY_OPTIONS.map(d => (
+                            <div key={d} className={`dietary-pill-small ${selectedDietary.includes(d) ? "active" : ""}`} 
+                                 onClick={() => setSelectedDietary(prev => prev.includes(d) ? prev.filter(i => i !== d) : [...prev, d])}>{d}</div>
+                        ))}
+                    </div>
+                </div>
+
 
                 <h2 className="section-title">Menu</h2>
                 

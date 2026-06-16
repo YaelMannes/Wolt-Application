@@ -87,10 +87,8 @@ function HomePage() {
     const normalize = (s) => (s || "").toString().toLowerCase().replace(/[^a-z0-9]/g, "");
 
     const displayedRestaurants = restaurants.filter((r) => {
-    // 1. סינון מטבח: אם נבחר "All" או שהמטבח תואם
     const matchesCuisine = selectedCuisine === "All" || normalize(r.cuisine) === normalize(selectedCuisine);
     
-    // 2. סינון תזונה: כל התגיות הנבחרות חייבות להופיע במסעדה
     const matchesDietary = selectedDietary.every(diet => r.categories?.includes(diet));
     
     return matchesCuisine && matchesDietary;
@@ -126,30 +124,34 @@ function HomePage() {
                 <div className="category-row">
                     {cuisines.map(c => (
                         <div key={c} className={`category-pill ${selectedCuisine === c ? "active" : ""}`} 
-                             onClick={() => setSelectedCuisine(c)}>{c}</div>
-                    ))}
+                             onClick={() => {
+                                if (selectedCuisine === c) {
+                                    setSelectedCuisine("All"); 
+                                } else {
+                                    setSelectedCuisine(c);
+                                }
+                                }}>{c}</div>
+                        ))}
                 </div>
 
                 <div className="main-content-wrapper" style={{ display: 'flex', gap: '20px', marginTop: '20px' }}>
         
-        <h3 className="filter-label"></h3>
-    <div className="dietary-row">
-        {dietaryOptions.map(d => (
-            <div key={d} className={`dietary-pill-small ${selectedDietary.includes(d) ? "active" : ""}`} 
-                 onClick={() => {
-                     setSelectedDietary(prev => 
-                         prev.includes(d) ? prev.filter(i => i !== d) : [...prev, d]
-                     );
-                 }}>{d}</div>
-        ))}
-    </div>
-
-        {/* רשימת המסעדות */}
-        <section className="restaurants-section">
+                <h3 className="filter-label"></h3>
+                    <div className="dietary-row">
+                        {dietaryOptions.map(d => (
+                            <div key={d} className={`dietary-pill-small ${selectedDietary.includes(d) ? "active" : ""}`} 
+                                onClick={() => {
+                                    setSelectedDietary(prev => 
+                                        prev.includes(d) ? prev.filter(i => i !== d) : [...prev, d]
+                                    );
+                                }}>{d}</div>
+                        ))}
+                    </div>
+                    <section className="restaurants-section">
             
             
-        </section>
-    </div>
+                    </section>
+                </div>
 
                 <h2 className="section-title">Popular restaurants</h2>
 
