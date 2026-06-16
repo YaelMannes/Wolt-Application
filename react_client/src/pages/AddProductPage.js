@@ -38,7 +38,15 @@ function AddProductPage() {
 
     function handle_image_change(event) {
         const file = event.target.files?.[0];
-        if (file) set_image_preview(URL.createObjectURL(file));
+        if (file) {
+            const reader = new FileReader();
+            
+            reader.onloadend = () => {
+                set_image_preview(reader.result); 
+            };
+            
+            reader.readAsDataURL(file); 
+        }
     }
 
     async function handle_submit(event) {
