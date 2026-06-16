@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
-
+import { useNavigate } from "react-router-dom";
+import Navbar from "../components/common/Navbar";
 import OrderCard from "../components/orders/OrderCard";
 import { get_orders } from "../services/orders_service";
+import { clear_cart } from "../services/cart_service";
 import "./OrdersPage.css";
 
 // Displays previous user orders.
 function OrdersPage() {
+    const navigate = useNavigate();
     const [orders, set_orders] = useState([]);
     const [error, set_error] = useState("");
+    const [user, setUser] = useState(JSON.parse(localStorage.getItem("user") || "null"));
 
     useEffect(() => {
         load_orders();
@@ -22,7 +26,17 @@ function OrdersPage() {
         }
     }
 
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        clear_cart();
+        setUser(null);
+        navigate("/login");
+    };
+
     return (
+        <>
+            <Navbar user={user} on_logout={handleLogout} />
         <main className="page">
             <h1 className="page-title">Previous Orders</h1>
 
@@ -33,6 +47,7 @@ function OrdersPage() {
                 <OrderCard key={order.id} order={order} />
             ))}
         </main>
+        </>
     );
 }
 

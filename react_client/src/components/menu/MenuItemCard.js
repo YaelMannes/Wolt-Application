@@ -135,7 +135,9 @@ function MenuItemCard({ item, on_add_to_cart, on_delete, isOwner }) {
                     </div>
                     <div className="menu-item-footer">
                         <span className="menu-item-price">₪{item.price}</span>
-                        {item.isAvailable && <Button on_click={() => on_add_to_cart(item)}>Add</Button>}
+                        {item.isAvailable && isLoggedIn && (
+                            <Button on_click={() => on_add_to_cart(item)}>Add</Button>
+                        )}
                     </div>
                 </div>
             </div>

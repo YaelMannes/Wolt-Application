@@ -67,9 +67,9 @@ function HomePage() {
 
     // clear search
     async function handle_clear_search() {
-    set_search_value("");
-    set_selectedCategory("All");
-    await load_restaurants();
+        set_search_value("");
+        set_selectedCategory("All");
+        await load_restaurants();
 }
 
     // Update state after removing a restaurant
@@ -78,7 +78,11 @@ function HomePage() {
     }
 
     const categories = [
-        "All", "Kosher", "Vegetarian", "Asian", "Mexican", "Italian", "Gluten Free",
+        "All", 
+        // Cuisine Types
+        "Italian", "Asian", "Burger", "Mexican", "Middle Eastern", "Fast Food", "Fine Dining", "Cafe", "Pub",
+        // Dietary Options
+        "Kosher", "Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free"
     ];
 
     const normalize = (s) => (s || "").toString().toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -86,7 +90,11 @@ function HomePage() {
     const displayedRestaurants =
         selectedCategory === "All"
             ? restaurants
-            : restaurants.filter((r) => normalize(r.category) === normalize(selectedCategory));
+            : restaurants.filter((r) => {
+                const cuisineMatch = normalize(r.cuisine) === normalize(selectedCategory);
+                const categoriesMatch = r.categories?.includes(selectedCategory);
+                return cuisineMatch || categoriesMatch;
+            });
 
     return (
         <>

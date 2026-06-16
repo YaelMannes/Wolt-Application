@@ -18,6 +18,10 @@ function save_cart(cart_items) {
     }
 }
 
+function triggerCartUpdate() {
+    window.dispatchEvent(new Event("cartUpdated"));
+}
+
 function add_to_cart(product) {
     const cart_items = load_cart();
     const existing = cart_items.find((item) => item.id === product.id);
@@ -34,6 +38,7 @@ function add_to_cart(product) {
     }
 
     save_cart(cart_items);
+    triggerCartUpdate();
     return cart_items;
 }
 
@@ -48,6 +53,7 @@ function update_quantity(item_id, quantity) {
         .filter((item) => item.quantity > 0);
 
     save_cart(next_items);
+    triggerCartUpdate();
     return next_items;
 }
 
@@ -55,11 +61,13 @@ function remove_from_cart(item_id) {
     const cart_items = load_cart();
     const next_items = cart_items.filter((item) => item.id !== item_id);
     save_cart(next_items);
+    triggerCartUpdate();
     return next_items;
 }
 
 function clear_cart() {
     save_cart([]);
+    triggerCartUpdate();
 }
 
 export { load_cart, save_cart, add_to_cart, update_quantity, remove_from_cart, clear_cart };

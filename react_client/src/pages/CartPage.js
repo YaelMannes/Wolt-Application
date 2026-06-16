@@ -2,19 +2,35 @@ import { useEffect, useState } from "react";
 
 import Button from "../components/common/Button";
 import CartItem from "../components/orders/CartItem";
+import Navbar from "../components/common/Navbar";
 import { create_order } from "../services/orders_service";
 import { load_cart, update_quantity, remove_from_cart, clear_cart } from "../services/cart_service";
 import "./CartPage.css";
+import { useNavigate } from "react-router-dom";
 
 // Displays the shopping cart screen.
 function CartPage() {
+    const navigate = useNavigate();
     const [cart_items, set_cart_items] = useState([]);
     const [error, set_error] = useState("");
     const [success, set_success] = useState("");
 
+    const [delivery_address, set_delivery_address] = useState("");
+    const [notes, set_notes] = useState("");
+
+    const [user, setUser] = useState(JSON.parse(localStorage.getItem("user") || "null"));
+
     useEffect(() => {
         set_cart_items(load_cart());
     }, []);
+
+    const handleLogout = () => {
+        localStorage.removeItem("token");
+        localStorage.removeItem("user");
+        clear_cart();
+        setUser(null);
+        navigate("/login");
+    };
 
     function increase_quantity(item_id) {
         const item = cart_items.find((item) => item.id === item_id);
@@ -55,19 +71,15 @@ function CartPage() {
             return;
         }
 
-        try {
-            await create_order({ items: cart_items, total_price: calculate_total() });
-            set_success("Order placed successfully.");
-            set_error("");
-            clear_cart();
-            set_cart_items([]);
-        } catch (err) {
-            set_error("Failed to place order.");
-            set_success("");
-        }
+        navigate("/checkout");
     }
 
     return (
+        <>
+            <Navbar 
+                user={user} 
+                on_logout={handleLogout} 
+            />
         <main className="page">
             <h1 className="page-title">Shopping Cart</h1>
 
@@ -101,6 +113,7 @@ function CartPage() {
                 </aside>
             </div>
         </main>
+        </>
     );
 }
 

@@ -16,6 +16,8 @@ function RestaurantPage() {
     const [search_value, set_search_value] = useState("");
     const user = JSON.parse(localStorage.getItem("user") || "{}");
 
+    const [added_alert, set_added_alert] = useState("");
+
     const handleLogout = () => {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
@@ -25,6 +27,7 @@ function RestaurantPage() {
     useEffect(() => {
         async function load_data() {
             try {
+                if (id) localStorage.setItem("current_restaurant_id", id);
                 const [r_data, p_data] = await Promise.all([
                     get_restaurant_by_id(id),
                     get_products_by_restaurant(id)
@@ -38,6 +41,15 @@ function RestaurantPage() {
 
         load_data();
     }, [id]);
+
+    function handle_add_item(item) {
+        add_to_cart({ ...item, restaurantId: id });
+        
+        window.dispatchEvent(new Event("cartUpdated"));
+        
+        set_added_alert(`✔ ${item.name} added to cart!`);
+        setTimeout(() => set_added_alert(""), 2000);
+    }
 
     function handle_product_deleted(productId) {
         set_menu_items(prevItems => prevItems.filter(item => String(item.id) !== String(productId)));
@@ -59,6 +71,23 @@ function RestaurantPage() {
                 user={localStorage.getItem("token") ? { display_name: "User" } : null} 
                 on_logout={handleLogout} 
             />
+
+            {added_alert && (
+                <div style={{
+                    position: "fixed",
+                    top: "80px",
+                    right: "20px",
+                    backgroundColor: "#2ec4b6",
+                    color: "white",
+                    padding: "12px 24px",
+                    borderRadius: "8px",
+                    boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
+                    zIndex: 1000,
+                    fontWeight: "bold"
+                }}>
+                    {added_alert}
+                </div>
+            )}
 
             <main className="page">
                 {/* Original Hero Section Kept */}
@@ -111,7 +140,8 @@ function RestaurantPage() {
                 )}
 
                 <MenuList 
-                    items={filtered_menu} // כאן השינוי - השתמש ברשימה המסוננת
+                    items={filtered_menu}
+                    on_add_to_cart={(item) => add_to_cart({ ...item, restaurantId: id })}
                     on_delete={handle_product_deleted} 
                     isOwner={isOwner} 
                 />
