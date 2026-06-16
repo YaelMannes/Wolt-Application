@@ -127,7 +127,16 @@ function CheckoutPage() {
 
             <form onSubmit={handle_submit_order} style={{ display: "flex", flexDirection: "column", gap: "16px", textAlign: "left" }}>
                 
-                {/* פרטי משלוח */}
+                <Button 
+                    type="button" 
+                    variant="secondary" 
+                    full_width={true} 
+                    variant="light-blue"
+                    on_click={() => navigate("/cart")}
+                >
+                    ← Back to Cart
+                </Button>
+
                 <fieldset style={{ border: "1px solid #ccc", padding: "15px", borderRadius: "8px" }}>
                     <legend style={{ fontWeight: "bold", padding: "0 5px" }}>Delivery Details</legend>
                     <div style={{ display: "flex", flexDirection: "column", marginBottom: "10px" }}>
