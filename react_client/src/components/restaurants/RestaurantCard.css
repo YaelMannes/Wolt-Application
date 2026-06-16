@@ -178,13 +178,13 @@
 .category1-badge {
   display: inline-flex;
   width: fit-content;
-  background-color: var(--color-primary-light);
-  color: var(--color-primary-dark);
+  background-color: #fff4e5; 
+  color: #e67e22; 
   font-size: 11px;
   font-weight: 600;
   padding: 3px 10px;
   border-radius: 12px;
-  border: 1px solid var(--color-primary-light);
+  border: 1px solid #ffd8a8; 
   margin: 2px;
   text-transform: uppercase;
   align-items: center;
