@@ -26,7 +26,7 @@ class RestaurantModel extends IRestaurantModel {
                 openingHours: "11:00 - 23:00", 
                 phone: "052-9988776", 
                 rating: 4, 
-                categories: ["IGluten-Free", "Kosher"],
+                categories: ["Gluten-Free", "Kosher"],
                 imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800",
                 geolocation: { lat: 32.7940, lng: 34.9896 }
             },
