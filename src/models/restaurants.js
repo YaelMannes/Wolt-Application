@@ -14,7 +14,7 @@ class RestaurantModel extends IRestaurantModel {
                 openingHours: "12:00 - 00:00", 
                 phone: "050-1234567", 
                 rating: 4, 
-                categories: ["Fine Dining", "Meat"], 
+                categories: ["Kosher", "Meat"],
                 imageUrl: "https://images.unsplash.com/photo-1544025162-d76694265947?w=800",
                 geolocation: { lat: 32.0667, lng: 34.7733 }
             },
@@ -26,7 +26,7 @@ class RestaurantModel extends IRestaurantModel {
                 openingHours: "11:00 - 23:00", 
                 phone: "052-9988776", 
                 rating: 4, 
-                categories: ["Italian"], 
+                categories: ["Italian", "Kosher"],
                 imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800",
                 geolocation: { lat: 32.7940, lng: 34.9896 }
             },
@@ -50,7 +50,7 @@ class RestaurantModel extends IRestaurantModel {
                 openingHours: "07:00 - 18:00", 
                 phone: "058-5554433", 
                 rating: 3, 
-                categories: ["Cafe"], 
+                categories: ["Cafe", "Kosher"],
                 imageUrl: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800",
                 geolocation: { lat: 31.7683, lng: 35.2137 }
             }

@@ -24,13 +24,18 @@ function triggerCartUpdate() {
 
 function add_to_cart(product) {
     const cart_items = load_cart();
-    const existing = cart_items.find((item) => item.id === product.id);
+
+    const existing = cart_items.find(
+        (item) => item.id === product.id
+    );
 
     if (existing) {
         existing.quantity = (existing.quantity || 1) + 1;
     } else {
         cart_items.push({
             id: product.id,
+            restaurantId: product.restaurantId,
+            restaurantName: product.restaurantName,
             name: product.name,
             price: Number(product.price) || 0,
             quantity: 1,

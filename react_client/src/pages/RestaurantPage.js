@@ -5,7 +5,8 @@ import SearchBar from "../components/common/SearchBar";
 import MenuList from "../components/menu/MenuList";
 import { get_restaurant_by_id } from "../services/restaurants_service";
 import { get_products_by_restaurant } from "../services/products_service";
-import { add_to_cart } from "../services/cart_service";
+import Button from "../components/common/Button";
+import { add_to_cart, clear_cart } from "../services/cart_service";
 import "./RestaurantPage.css";
 
 function RestaurantPage() {
@@ -17,6 +18,7 @@ function RestaurantPage() {
     const user = JSON.parse(localStorage.getItem("user") || "{}");
 
     const [added_alert, set_added_alert] = useState("");
+    const [pending_item, set_pending_item] = useState(null);
 
     const [selectedCategory, setSelectedCategory] = useState("All");
 const [selectedDietary, setSelectedDietary] = useState([]);
@@ -71,10 +73,18 @@ const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Fre
 
 
     function handle_add_item(item) {
+        const cart_items = JSON.parse(localStorage.getItem("cart_items") || "[]");
+
+        if (
+            cart_items.length > 0 &&
+            String(cart_items[0].restaurantId) !== String(id)
+        ) {
+            set_pending_item(item);
+            return;
+        }
+
         add_to_cart({ ...item, restaurantId: id });
-        
-        window.dispatchEvent(new Event("cartUpdated"));
-        
+
         set_added_alert(`✔ ${item.name} added to cart!`);
         setTimeout(() => set_added_alert(""), 2000);
     }
@@ -104,27 +114,46 @@ const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Fre
 
     return (
         <>
-            <Navbar 
-                user={localStorage.getItem("token") ? { display_name: "User" } : null} 
-                on_logout={handleLogout} 
-            />
+        {pending_item && (
+    <div className="cart-modal-overlay">
+        <div className="cart-modal-box">
+            <h2>Start a new order?</h2>
 
-            {added_alert && (
-                <div style={{
-                    position: "fixed",
-                    top: "80px",
-                    right: "20px",
-                    backgroundColor: "#2ec4b6",
-                    color: "white",
-                    padding: "12px 24px",
-                    borderRadius: "8px",
-                    boxShadow: "0 4px 12px rgba(0,0,0,0.15)",
-                    zIndex: 1000,
-                    fontWeight: "bold"
-                }}>
-                    {added_alert}
-                </div>
-            )}
+            <p>
+                Your cart contains items from another restaurant.
+                Do you want to clear the cart and add this item instead?
+            </p>
+
+            <div className="cart-modal-actions">
+                <Button variant="secondary" on_click={() => set_pending_item(null)}>
+                    Cancel
+                </Button>
+
+                <Button
+                    on_click={() => {
+                        clear_cart();
+                        add_to_cart({ ...pending_item, restaurantId: id });
+                        set_added_alert(`✔ ${pending_item.name} added to cart!`);
+                        set_pending_item(null);
+                        setTimeout(() => set_added_alert(""), 2000);
+                    }}
+                >
+                    Clear cart
+                </Button>
+            </div>
+        </div>
+    </div>
+)}
+
+{added_alert && (
+    <div className="added-alert">
+        {added_alert}
+    </div>
+)}
+        <Navbar
+            user={JSON.parse(localStorage.getItem("user"))}
+            on_logout={handleLogout}
+        />
 
             <main className="page">
                 {/* Original Hero Section Kept */}
@@ -195,7 +224,7 @@ const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Fre
 
                 <MenuList 
                     items={filtered_menu}
-                    on_add_to_cart={(item) => add_to_cart({ ...item, restaurantId: id })}
+                    on_add_to_cart={handle_add_item}
                     on_delete={handle_product_deleted} 
                     isOwner={isOwner} 
                     isRestaurantOpen={isRestaurantOpen}
