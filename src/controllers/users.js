@@ -38,8 +38,9 @@ const getUserById = async (req, res) => {
         return res.status(404).json({ error: "User not found" });
     }
 
-    const { password, ...safeUser } = user;
-
+    const safeUser = user.toJSON();
+    delete safeUser.password;
+    
     res.status(200).json(safeUser);
 };
 
@@ -58,7 +59,8 @@ const updateUserFavorites = async (req, res) => {
         return res.status(404).json({ error: "User not found" });
     }
 
-    const { password, ...safeUser } = updatedUser;
+    const safeUser = updatedUser.toJSON();
+    delete safeUser.password;
     res.status(200).json(safeUser);
 };
 
