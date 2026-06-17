@@ -134,22 +134,22 @@ The React application communicates with the server automatically.
 ![Register Form Example](images/register_for_example.png)
 
 ### 5. Login Page
-![Login Page](images/login_page.png)
+![Login Page](images/Login_page.png)
 
 ### 6. Home Page After Login
 ![Home Page After Login](images/Home_page_after_login.png)
 
 ### 7. Restaurant Menu Page
-![Restaurant Menu Page](images/restaurant_page.png)
+![Restaurant Menu Page](images/Restaurant_page.png)
 
 ### 8. Shopping Cart
-![Shopping Cart](images/shopping_cart_page.png)
+![Shopping Cart](images/Shopping_cart_page.png)
 
 ### 9. Checkout Page
-![Checkout Page](images/checkout_page.png)
+![Checkout Page](images/Checkout_page.png)
 
 ### 10. Previous Orders
-![Previous Orders](images/previous_orders_page.png)
+![Previous Orders](images/Previous_orders_page.png)
 
 ### 11. User Profile
-![User Profile](images/profile_page.png)
+![User Profile](images/Profile_page.png)
