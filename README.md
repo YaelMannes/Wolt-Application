@@ -91,6 +91,9 @@ A restaurant owner can perform all actions available to a regular user, and in a
 * Restaurant owners can add new products to restaurants they manage.
 * Restaurant owners can update product details such as name, price, description, image, and availability.
 * Products that are marked as out of stock cannot be added to the cart.
+* The cart supports products from one restaurant at a time.
+* When a user tries to add a product from another restaurant, the application displays a confirmation message.
+* The user can either replace the current cart with the new restaurant product or cancel the action and keep the existing cart unchanged.
 
 ### Orders
 
