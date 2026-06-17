@@ -125,10 +125,10 @@ The React application communicates with the server automatically.
 ![Docker Compose Startup](images/docker_startup.png)
 
 ### 2. Home Page Before Login
-![Home Page Before Login](images/home_page_guest.png)
+![Home Page Before Login](images/Home page before login.png)
 
 ### 3. Register Page
-![Register Page](images/register_page_empty.png)
+![Register Page](images/Register page.png)
 
 ### 4. Register Form Example
 ![Register Form Example](images/register_page_filled.png)
