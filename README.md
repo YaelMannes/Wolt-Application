@@ -125,19 +125,19 @@ The React application communicates with the server automatically.
 ![Docker Compose Startup](images/docker_startup.png)
 
 ### 2. Home Page Before Login
-![Home Page Before Login](images/Home page before login.png)
+![Home Page Before Login](images/Home_page_before_login.png)
 
 ### 3. Register Page
-![Register Page](images/Register page.png)
+![Register Page](images/Register_page.png)
 
 ### 4. Register Form Example
-![Register Form Example](images/register_page_filled.png)
+![Register Form Example](images/register_for_example.png)
 
 ### 5. Login Page
 ![Login Page](images/login_page.png)
 
 ### 6. Home Page After Login
-![Home Page After Login](images/home_page_logged_in.png)
+![Home Page After Login](images/Home_page_after_login.png)
 
 ### 7. Restaurant Menu Page
 ![Restaurant Menu Page](images/restaurant_page.png)
@@ -152,4 +152,4 @@ The React application communicates with the server automatically.
 ![Previous Orders](images/previous_orders_page.png)
 
 ### 11. User Profile
-![User Profile](images/user_profile_page.png)
+![User Profile](images/profile_page.png)
