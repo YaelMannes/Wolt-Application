@@ -87,3 +87,63 @@
     box-shadow: var(--shadow-hover);
     transition: box-shadow 0.3s ease;
 }
+
+.cart-modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.35);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.cart-modal-box {
+    background-color: white;
+    padding: 24px;
+    border-radius: 12px;
+    max-width: 420px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.cart-modal-box h2 {
+    margin-bottom: 12px;
+}
+
+.cart-modal-box p {
+    margin-bottom: 20px;
+    color: var(--color-text-muted);
+}
+
+.cart-modal-actions {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+.added-alert {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background-color: #009de0;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    font-weight: bold;
+    animation: slideIn 0.25s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

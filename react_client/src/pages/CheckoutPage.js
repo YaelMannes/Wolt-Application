@@ -2,9 +2,11 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Button from "../components/common/Button";
 import { load_cart, clear_cart, DELIVERY_FEE } from "../services/cart_service";
+import { useTheme } from "../theme/ThemeContext";
 
 function CheckoutPage() {
     const navigate = useNavigate();
+    const { theme, toggleTheme } = useTheme();
     const [cart_items, set_cart_items] = useState([]);
     const [error, set_error] = useState("");
     const [success, set_success] = useState("");
@@ -134,15 +136,26 @@ function CheckoutPage() {
 
             <form onSubmit={handle_submit_order} style={{ display: "flex", flexDirection: "column", gap: "16px", textAlign: "left" }}>
                 
+            <div className="register-top-actions">
                 <Button 
                     type="button" 
                     variant="secondary" 
-                    full_width={true} 
+                    full_width={false}
                     variant="light-blue"
                     on_click={() => navigate("/cart")}
                 >
                     ← Back to Cart
                 </Button>
+
+                <button
+                    type="button"
+                    className="theme-button"
+                    onClick={toggleTheme}
+                >
+                    {theme === "dark" ? "Dark" : "Light"}
+                </button>
+            </div>
+
 
                 <fieldset style={{ border: "1px solid #ccc", padding: "15px", borderRadius: "8px" }}>
                     <legend style={{ fontWeight: "bold", padding: "0 5px" }}>Delivery Details</legend>
@@ -252,7 +265,7 @@ function CheckoutPage() {
                     <span>₪{calculate_total().toFixed(2)}</span>
                 </div>
 
-                <Button type="submit" full_width={true}>
+                <Button type="submit" full_width={false}>
                     Pay & Place Order
                 </Button>
             </form>
