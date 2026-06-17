@@ -1,5 +1,6 @@
 import { useRef, useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { useTheme } from "../theme/ThemeContext";
 
 import Button from "../components/common/Button";
 import Input from "../components/common/Input";
@@ -28,6 +29,7 @@ function RegisterPage() {
 
     const image_input_ref = useRef(null);
     const navigate = useNavigate();
+    const { theme, toggleTheme } = useTheme();
 
     function handle_image_change(event) {
         const file = event.target.files?.[0];
@@ -36,8 +38,13 @@ function RegisterPage() {
             return;
         }
 
-        const image_url = URL.createObjectURL(file);
-        set_image_preview(image_url);
+        const reader = new FileReader();
+
+        reader.onloadend = () => {
+            set_image_preview(reader.result);
+        };
+
+        reader.readAsDataURL(file);
     }
 
 async function handle_register(event) {
@@ -157,8 +164,21 @@ async function handle_register(event) {
 }
 
     return (
-        <div className="centered-page">
-            <form className="form-container" onSubmit={handle_register}>
+    <div className="centered-page">
+        <form className="form-container" onSubmit={handle_register}>
+            <div className="register-top-actions">
+                <Link to="/" className="back-home-link">
+                    ← Back to Home
+                </Link>
+
+                <button
+                    type="button"
+                    className="theme-button"
+                    onClick={toggleTheme}
+                >
+                    {theme === "dark" ? "Dark" : "Light"}
+                </button>
+            </div>
                 <div className="auth-logo">Wolt</div>
                 <h1 className="auth-title">Create account</h1>
 

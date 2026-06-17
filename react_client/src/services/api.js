@@ -18,11 +18,17 @@ async function api_request(path, options = {}) {
         headers
     });
 
-// Read the response body as text first.
+// Read response as text first.
 const text = await response.text();
 
-// Convert to JSON only if the response body is not empty.
-const data = text ? JSON.parse(text) : null;
+let data = null;
+
+try {
+    data = text ? JSON.parse(text) : null;
+} catch {
+    console.error("Server returned non-JSON response:", text);
+    throw new Error("Server error. Please try again.");
+}
 
 if (!response.ok) {
     throw new Error(data?.error || "API request failed");
