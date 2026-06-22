@@ -1,4 +1,12 @@
 services:
+  mongodb:
+    image: mongo:7
+    container_name: wolt_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
   backend:
     build: 
       context: .
@@ -8,6 +16,10 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/wolt_ex5
+    depends_on:
+      - mongodb
 
   frontend:
     build: 
@@ -23,3 +35,6 @@ services:
       - WATCHPACK_POLLING=true
     depends_on:
       - backend
+
+volumes:
+  mongo_data:
