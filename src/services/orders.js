@@ -7,6 +7,7 @@ const productsModel = require('../models/products');
 const reportToRecommendationServer = (message) => {
     const host = process.env.RECOMMENDATION_HOST || 'localhost';
     const port = Number(process.env.RECOMMENDATION_PORT) || 5050;
+
     const client = net.createConnection({ port, host }, () => {
         client.write(message + '\n');
     });
@@ -21,13 +22,15 @@ const reportToRecommendationServer = (message) => {
     });
 };
 
-// Validates whether the provided user ID corresponds to an existing authenticated user.
-const validateAuthenticatedUser = (userId) => {
+// Validates whether the provided user ID belongs to an existing user
+const validateAuthenticatedUser = async (userId) => {
     if (typeof userId !== 'string' || !userId.trim()) {
         return { success: false, status: 400, error: 'Bad Request' };
     }
 
-    const user = usersModel.getUserById(userId);
+    // MongoDB call - must use await
+    const user = await usersModel.getUserById(userId);
+
     if (!user) {
         return { success: false, status: 404, error: 'User not found' };
     }
@@ -35,39 +38,54 @@ const validateAuthenticatedUser = (userId) => {
     return { success: true, user };
 };
 
-// Validates order products payloads, verifies product availability, and computes pricing totals.
-const validateOrderProducts = (restaurantId, products) => {
-    // Ensure the products block is a non empty array
+// Validates order products and calculates the total price
+const validateOrderProducts = async (restaurantId, products) => {
+    // Products must be a non-empty array
     if (!Array.isArray(products) || products.length === 0) {
         return { success: false, status: 400, error: 'Bad Request' };
     }
 
     const normalizedProducts = [];
     let totalPrice = 0;
-    // Iterate through each product payload for structure, product existence, and quantity checks
+
+    // Validate each product in the order
     for (const productEntry of products) {
-        if (!productEntry || typeof productEntry.productId === 'undefined' || typeof productEntry.quantity === 'undefined') {
+        if (
+            !productEntry ||
+            typeof productEntry.productId === 'undefined' ||
+            typeof productEntry.quantity === 'undefined'
+        ) {
             return { success: false, status: 400, error: 'Bad Request' };
         }
 
-        // Verify the product exists under the specified restaurant scope
         const productId = String(productEntry.productId);
-        const product = productsModel.getProductById(restaurantId, productId);
+
+        // MongoDB call - must use await
+        const product = await productsModel.getProductById(
+            restaurantId,
+            productId
+        );
+
         if (!product) {
-            return { success: false, status: 404, error: `Product not found` };
+            return { success: false, status: 404, error: 'Product not found' };
         }
 
         const quantity = parseInt(productEntry.quantity);
-        // Quantities must be numbers greater than zero
+
+        // Quantity must be a positive number
         if (Number.isNaN(quantity) || quantity <= 0) {
-            return { success: false, status: 400, error: 'Quantity must be a positive number' };
+            return {
+                success: false,
+                status: 400,
+                error: 'Quantity must be a positive number'
+            };
         }
 
-        // Calculate line item totals and aggregate into overall order price
+        // Calculate total price for this product line
         const lineTotal = product.price * quantity;
         totalPrice += lineTotal;
 
-        // Push parsed snapshot to prevent side effects from structural mutations downstream
+        // Save a snapshot of the product inside the order
         normalizedProducts.push({
             productId: product.id,
             name: product.name,
@@ -80,36 +98,50 @@ const validateOrderProducts = (restaurantId, products) => {
     return { success: true, normalizedProducts, totalPrice };
 };
 
-// Handles business workflows for generating a new order record.
-const createOrder = (userId, orderData) => {
-    // Authenticate user integrity
-    const authResult = validateAuthenticatedUser(userId);
-    if (!authResult.success) return authResult;
+// Creates a new order
+const createOrder = async (userId, orderData) => {
+    // Validate authenticated user
+    const authResult = await validateAuthenticatedUser(userId);
 
+    if (!authResult.success) {
+        return authResult;
+    }
+
+    // Validate required order fields
     if (
-        !orderData || 
-        !orderData.restaurantId || 
-        !orderData.products || 
-        !orderData.deliveryAddress || 
+        !orderData ||
+        !orderData.restaurantId ||
+        !orderData.products ||
+        !orderData.deliveryAddress ||
         !orderData.notes
     ) {
-        return { 
-            success: false, 
-            status: 400, 
-            error: 'restaurantId, products, deliveryAddress, and notes are required' 
+        return {
+            success: false,
+            status: 400,
+            error: 'restaurantId, products, deliveryAddress, and notes are required'
         };
     }
 
-    // Verify target restaurant legitimacy
-    const restaurant = restaurantsModel.getRestaurantById(orderData.restaurantId);
+    // MongoDB call - must use await
+    const restaurant = await restaurantsModel.getRestaurantById(
+        orderData.restaurantId
+    );
+
     if (!restaurant) {
         return { success: false, status: 404, error: 'Restaurant not found' };
     }
-    // Sanitize and validate requested products menu catalog
-    const productsValidation = validateOrderProducts(orderData.restaurantId, orderData.products);
-    if (!productsValidation.success) return productsValidation;
 
-    // Construct order entity schema blueprint
+    // Validate products and calculate total price
+    const productsValidation = await validateOrderProducts(
+        orderData.restaurantId,
+        orderData.products
+    );
+
+    if (!productsValidation.success) {
+        return productsValidation;
+    }
+
+    // Build the order object that will be saved to MongoDB
     const order = {
         userId: authResult.user.id,
         restaurantId: restaurant.id,
@@ -121,8 +153,8 @@ const createOrder = (userId, orderData) => {
         notes: orderData.notes
     };
 
-    // Commit to data store layer
-    const createdOrder = ordersModel.createOrder(order);
+    // MongoDB call - must use await
+    const createdOrder = await ordersModel.createOrder(order);
 
     const commandMessage = `ORDER ${authResult.user.id} ${restaurant.id}`;
     reportToRecommendationServer(commandMessage);
@@ -130,25 +162,36 @@ const createOrder = (userId, orderData) => {
     return { success: true, order: createdOrder };
 };
 
-// Obtains all history orders assigned to a valid account profile.
-const getUserOrders = (userId) => {
-    const authResult = validateAuthenticatedUser(userId);
-    if (!authResult.success) return authResult;
+// Returns all orders that belong to the authenticated user
+const getUserOrders = async (userId) => {
+    const authResult = await validateAuthenticatedUser(userId);
 
-    const orders = ordersModel.getOrderByUserId(authResult.user.id);
+    if (!authResult.success) {
+        return authResult;
+    }
+
+    // MongoDB call - must use await
+    const orders = await ordersModel.getOrderByUserId(authResult.user.id);
+
     return { success: true, orders };
 };
 
-// Fetches an individual order while enforcing strict ownership guard permissions.
-const getOrderById = (id, userId) => {
-    const authResult = validateAuthenticatedUser(userId);
-    if (!authResult.success) return authResult;
+// Returns one order by id, only if it belongs to the authenticated user
+const getOrderById = async (id, userId) => {
+    const authResult = await validateAuthenticatedUser(userId);
 
-    const order = ordersModel.getOrderById(id);
+    if (!authResult.success) {
+        return authResult;
+    }
+
+    // MongoDB call - must use await
+    const order = await ordersModel.getOrderById(id);
+
     if (!order) {
         return { success: false, status: 404, error: 'Order not found' };
     }
-    // Prevent resource extraction if it doesn't belong to the requesting caller
+
+    // Prevent users from accessing orders that do not belong to them
     if (order.userId !== authResult.user.id) {
         return { success: false, status: 404, error: 'Order not found' };
     }
@@ -156,65 +199,87 @@ const getOrderById = (id, userId) => {
     return { success: true, order };
 };
 
-// Processes mutations and edits on fields within existing orders.
-const updateOrder = (id, userId, data) => {
-    const authResult = validateAuthenticatedUser(userId);
-    if (!authResult.success) return authResult;
+// Updates an existing order
+const updateOrder = async (id, userId, data) => {
+    const authResult = await validateAuthenticatedUser(userId);
 
-    const order = ordersModel.getOrderById(id);
+    if (!authResult.success) {
+        return authResult;
+    }
+
+    // MongoDB call - must use await
+    const order = await ordersModel.getOrderById(id);
+
     if (!order) {
         return { success: false, status: 404, error: 'Order not found' };
     }
-    // Access control validation check to ensure only the owner can modify their order
+
+    // Prevent users from updating orders that do not belong to them
     if (order.userId !== authResult.user.id) {
         return { success: false, status: 404, error: 'Order not found' };
     }
 
     const updateData = {};
 
-    // Selectively map provided patch data parameters
+    // Update status if provided
     if (data.status) {
         updateData.status = data.status;
     }
 
-    // If modifications include product changes, recompute prices and validate structural bounds
+    // If products were updated, validate them and recalculate total price
     if (data.products) {
-        const productsValidation = validateOrderProducts(order.restaurantId, data.products);
-        if (!productsValidation.success) return productsValidation;
+        const productsValidation = await validateOrderProducts(
+            order.restaurantId,
+            data.products
+        );
+
+        if (!productsValidation.success) {
+            return productsValidation;
+        }
 
         updateData.products = productsValidation.normalizedProducts;
         updateData.totalPrice = productsValidation.totalPrice;
     }
 
+    // Update delivery address if provided
     if (data.deliveryAddress) {
         updateData.deliveryAddress = data.deliveryAddress;
     }
 
-    if (data.notes) {
+    // Update notes if provided
+    if (typeof data.notes !== 'undefined') {
         updateData.notes = data.notes;
     }
 
-    // Push selective changes to model repository layer
-    const updatedOrder = ordersModel.updateOrder(id, updateData);
+    // MongoDB call - must use await
+    const updatedOrder = await ordersModel.updateOrder(id, updateData);
+
     return { success: true, order: updatedOrder };
 };
 
-// Eliminates an order reference tracking entity.
-const deleteOrder = (id, userId) => {
-    const authResult = validateAuthenticatedUser(userId);
-    if (!authResult.success) return authResult;
+// Deletes an existing order
+const deleteOrder = async (id, userId) => {
+    const authResult = await validateAuthenticatedUser(userId);
 
-    const order = ordersModel.getOrderById(id);
+    if (!authResult.success) {
+        return authResult;
+    }
+
+    // MongoDB call - must use await
+    const order = await ordersModel.getOrderById(id);
+
     if (!order) {
         return { success: false, status: 404, error: 'Order not found' };
     }
-    // Ownership assertion check to prevent unauthorized deletions of orders
+
+    // Prevent users from deleting orders that do not belong to them
     if (order.userId !== authResult.user.id) {
         return { success: false, status: 404, error: 'Order not found' };
     }
 
-    const deleted = ordersModel.deleteOrder(id);
-    // Handle database or internal repository failures gracefully
+    // MongoDB call - must use await
+    const deleted = await ordersModel.deleteOrder(id);
+
     if (!deleted) {
         return { success: false, status: 404, error: 'Not Found' };
     }
@@ -222,7 +287,6 @@ const deleteOrder = (id, userId) => {
     return { success: true };
 };
 
-// Export business logic wrappers
 module.exports = {
     createOrder,
     getUserOrders,
