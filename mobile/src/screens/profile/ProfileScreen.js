@@ -1,23 +1,22 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text, Image } from "react-native";
 import AppButton from "../../components/common/AppButton";
 import { useAuth } from "../../context/AuthContext";
+import styles from "./ProfileScreen.styles";
 
 export default function ProfileScreen() {
     const { user, logout } = useAuth();
 
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Profile</Text>
-            <Text>Username: {user?.username}</Text>
-            <Text>Name: {user?.name}</Text>
-            <Text>Role: {user?.role}</Text>
-            <AppButton title="Logout" onPress={logout} />
+            <View style={styles.card}>
+                {user?.image ? <Image source={{ uri: user.image }} style={styles.image} /> : null}
+                <Text style={styles.title}>Profile</Text>
+                <Text style={styles.row}>Username: {user?.username}</Text>
+                <Text style={styles.row}>Name: {user?.name}</Text>
+                <Text style={styles.row}>Role: {user?.role}</Text>
+                <AppButton title="Logout" onPress={logout} />
+            </View>
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: { flex: 1, padding: 20, backgroundColor: "#f7f7f7" },
-    title: { fontSize: 24, fontWeight: "700", marginBottom: 16 }
-});

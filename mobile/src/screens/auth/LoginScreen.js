@@ -1,9 +1,10 @@
 import React, { useState } from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text } from "react-native";
 import AppInput from "../../components/common/AppInput";
 import AppButton from "../../components/common/AppButton";
 import { login_user } from "../../services/auth_service";
 import { useAuth } from "../../context/AuthContext";
+import styles from "./LoginScreen.styles";
 
 export default function LoginScreen({ navigation }) {
     const [username, set_username] = useState("");
@@ -29,18 +30,19 @@ export default function LoginScreen({ navigation }) {
 
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Login</Text>
-            <AppInput placeholder="Username" value={username} onChangeText={set_username} />
-            <AppInput placeholder="Password" value={password} onChangeText={set_password} secureTextEntry />
-            {error ? <Text style={styles.error}>{error}</Text> : null}
-            <AppButton title="Login" onPress={handle_login} />
-            <AppButton title="Create Account" onPress={() => navigation.navigate("Register")} />
+            <View style={styles.hero}>
+                <Text style={styles.logo}>Wolt</Text>
+                <Text style={styles.title}>Welcome back</Text>
+                <Text style={styles.subtitle}>Log in to continue ordering your favorite food.</Text>
+            </View>
+
+            <View style={styles.card}>
+                <AppInput placeholder="Username" value={username} onChangeText={set_username} />
+                <AppInput placeholder="Password" value={password} onChangeText={set_password} secureTextEntry />
+                {error ? <Text style={styles.error}>{error}</Text> : null}
+                <AppButton title="Login" onPress={handle_login} />
+                <AppButton title="Create Account" variant="secondary" onPress={() => navigation.navigate("Register")} />
+            </View>
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: { flex: 1, padding: 20, justifyContent: "center", backgroundColor: "#f7f7f7" },
-    title: { fontSize: 28, fontWeight: "700", marginBottom: 16 },
-    error: { color: "red", marginVertical: 8 }
-});

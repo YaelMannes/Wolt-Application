@@ -1,23 +1,13 @@
 import React from "react";
-import { TextInput, StyleSheet } from "react-native";
+import { TextInput } from "react-native";
+import styles from "./AppInput.styles";
 
-export default function AppInput(props) {
+export default function AppInput({ style, ...props }) {
     return (
         <TextInput
-            style={styles.input}
-            placeholderTextColor="#888"
+            style={[styles.input, style]}
+            placeholderTextColor="#98a2b3"
             {...props}
         />
     );
 }
-
-const styles = StyleSheet.create({
-    input: {
-        borderWidth: 1,
-        borderColor: "#ddd",
-        borderRadius: 12,
-        padding: 12,
-        marginVertical: 8,
-        backgroundColor: "white"
-    }
-});

@@ -1,16 +1,17 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text } from "react-native";
+import styles from "./ProductsScreen.styles";
 
 export default function ProductsScreen() {
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Menu</Text>
-            <Text>TODO: Build this screen according to Exercise 5 requirements.</Text>
+            <View style={styles.header}>
+                <Text style={styles.title}>Menu</Text>
+                <Text style={styles.subtitle}>Choose dishes and add them to your cart.</Text>
+            </View>
+            <View style={styles.todo_card}>
+                <Text style={styles.todo_text}>TODO: Build this screen according to Exercise 5 requirements.</Text>
+            </View>
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: { flex: 1, padding: 20, backgroundColor: "#f7f7f7" },
-    title: { fontSize: 24, fontWeight: "700", marginBottom: 16 }
-});

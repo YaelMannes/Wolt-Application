@@ -1,16 +1,18 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text } from "react-native";
+import styles from "./CartScreen.styles";
 
 export default function CartScreen() {
     return (
         <View style={styles.container}>
-            <Text style={styles.title}>Cart</Text>
-            <Text>TODO: Build this screen according to Exercise 5 requirements.</Text>
+            <View style={styles.header}>
+                <Text style={styles.title}>Cart</Text>
+                <Text style={styles.subtitle}>Review your items before checkout.</Text>
+            </View>
+            <View style={styles.empty_card}>
+                <Text style={styles.empty_title}>Your cart is empty</Text>
+                <Text style={styles.empty_text}>TODO: Build this screen according to Exercise 5 requirements.</Text>
+            </View>
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: { flex: 1, padding: 20, backgroundColor: "#f7f7f7" },
-    title: { fontSize: 24, fontWeight: "700", marginBottom: 16 }
-});

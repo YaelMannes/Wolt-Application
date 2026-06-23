@@ -1,24 +1,23 @@
 import React from "react";
-import { Pressable, Text, StyleSheet } from "react-native";
+import { Pressable, Text } from "react-native";
+import styles from "./AppButton.styles";
 
-export default function AppButton({ title, onPress }) {
+export default function AppButton({ title, onPress, disabled = false, variant = "primary" }) {
+    const button_styles = [
+        styles.button,
+        variant === "secondary" && styles.secondary_button,
+        disabled && styles.disabled_button
+    ];
+
+    const text_styles = [
+        styles.text,
+        variant === "secondary" && styles.secondary_text,
+        disabled && styles.disabled_text
+    ];
+
     return (
-        <Pressable style={styles.button} onPress={onPress}>
-            <Text style={styles.text}>{title}</Text>
+        <Pressable style={button_styles} onPress={onPress} disabled={disabled}>
+            <Text style={text_styles}>{title}</Text>
         </Pressable>
     );
 }
-
-const styles = StyleSheet.create({
-    button: {
-        backgroundColor: "#00c2e8",
-        padding: 14,
-        borderRadius: 12,
-        alignItems: "center",
-        marginVertical: 8
-    },
-    text: {
-        color: "white",
-        fontWeight: "700"
-    }
-});

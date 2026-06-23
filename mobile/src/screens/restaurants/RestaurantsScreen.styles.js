@@ -1,0 +1,35 @@
+import { StyleSheet } from "react-native";
+import { colors, radius, spacing, typography, shadows } from "../../styles/theme";
+
+const styles = StyleSheet.create({
+    container: {
+        flex: 1,
+        padding: spacing.xl,
+        backgroundColor: colors.background
+    },
+    title: {
+        fontSize: typography.title,
+        fontWeight: "900",
+        color: colors.text,
+        marginBottom: spacing.xs
+    },
+    subtitle: {
+        color: colors.text_muted,
+        fontSize: typography.body,
+        marginBottom: spacing.lg
+    },
+    todo_card: {
+        backgroundColor: colors.surface,
+        borderRadius: radius.xl,
+        padding: spacing.xl,
+        borderWidth: 1,
+        borderColor: colors.border,
+        ...shadows.card
+    },
+    todo_text: {
+        color: colors.text_muted,
+        lineHeight: 21
+    }
+});
+
+export default styles;

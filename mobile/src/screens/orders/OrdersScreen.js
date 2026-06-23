@@ -1,16 +1,15 @@
 import React from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { View, Text } from "react-native";
+import styles from "./OrdersScreen.styles";
 
 export default function OrdersScreen() {
     return (
         <View style={styles.container}>
             <Text style={styles.title}>Orders</Text>
-            <Text>TODO: Build this screen according to Exercise 5 requirements.</Text>
+            <View style={styles.card}>
+                <Text style={styles.card_title}>No orders yet</Text>
+                <Text style={styles.card_text}>TODO: Build this screen according to Exercise 5 requirements.</Text>
+            </View>
         </View>
     );
 }
-
-const styles = StyleSheet.create({
-    container: { flex: 1, padding: 20, backgroundColor: "#f7f7f7" },
-    title: { fontSize: 24, fontWeight: "700", marginBottom: 16 }
-});
