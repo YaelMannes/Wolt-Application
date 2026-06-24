@@ -1,9 +1,40 @@
 import api_request from "./api";
 
-export function get_restaurants() {
+// Fetches all restaurants from the server.
+export async function get_restaurants() {
     return api_request("/restaurants");
 }
 
-export function get_restaurant(id) {
-    return api_request(`/restaurants/${id}`);
+// Fetches one restaurant by ID.
+export async function get_restaurant_by_id(restaurant_id) {
+    return api_request(`/restaurants/${restaurant_id}`);
+}
+
+// Creates a restaurant if supported by the server.
+export async function create_restaurant(restaurant_data) {
+    return api_request("/restaurants", {
+        method: "POST",
+        body: JSON.stringify(restaurant_data),
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    });
+}
+
+// Updates a restaurant if supported by the server.
+export async function update_restaurant(restaurant_id, restaurant_data) {
+    return api_request(`/restaurants/${restaurant_id}`, {
+        method: "PATCH",
+        body: JSON.stringify(restaurant_data),
+        headers: {
+            'Content-Type': 'application/json'
+        }
+    });
+}
+
+// Deletes a restaurant if supported by the server.
+export async function delete_restaurant(restaurant_id) {
+    return api_request(`/restaurants/${restaurant_id}`, {
+        method: "DELETE"
+    });
 }

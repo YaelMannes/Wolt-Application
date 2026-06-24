@@ -10,5 +10,4 @@ COPY . .
 
 EXPOSE 19000 19001 19002 8081
 
-RUN npm install -g @expo/ngrok
 CMD ["npx", "expo", "start", "--host", "tunnel"]
