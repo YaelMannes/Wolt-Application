@@ -4,6 +4,7 @@ import { useRoute } from "@react-navigation/native";
 import { get_restaurant_by_id } from "../../services/restaurants_service";
 import { get_products_by_restaurant } from "../../services/products_service";
 import ProductCard from "../../components/products/ProductCard";
+import SearchBar from "../../components/common/SearchBar";
 import styles from "./RestaurantDetailsScreen.styles";
 
 export default function RestaurantPage() {
@@ -13,6 +14,8 @@ export default function RestaurantPage() {
     const [restaurant, set_restaurant] = useState(null);
     const [menu_items, set_menu_items] = useState([]);
     const [loading, set_loading] = useState(true);
+    const [searchText, setSearchText] = useState("");
+    const [filteredMenu, setFilteredMenu] = useState([]);
 
     useEffect(() => {
         async function load_data() {
@@ -24,6 +27,7 @@ export default function RestaurantPage() {
 
                 set_restaurant(r_data);
                 set_menu_items(Array.isArray(p_data) ? p_data : []);
+                setFilteredMenu(Array.isArray(p_data) ? p_data : []);
             } catch (err) {
                 console.error("Error loading data:", err);
             } finally {
@@ -32,6 +36,14 @@ export default function RestaurantPage() {
         }
         if (id) load_data();
     }, [id]);
+
+    const handleMenuSearch = (text) => {
+        setSearchText(text);
+        const filtered = menu_items.filter(item => 
+            item.name.toLowerCase().includes(text.toLowerCase())
+        );
+        setFilteredMenu(filtered);
+    };
 
     if (loading) {
         return <ActivityIndicator size="large" color="#009de0" style={{flex: 1}} />;
@@ -74,10 +86,17 @@ export default function RestaurantPage() {
                 </View>
             </View>
 
+            <SearchBar 
+                placeholder="Search menu products" 
+                value={searchText}
+                on_change={handleMenuSearch}
+                on_search={() => {}} 
+            />
+
             <Text style={styles.sectionTitle}>Menu</Text>
 
-            {menu_items && menu_items.length > 0 ? (
-                menu_items.map((item) => (
+            {filteredMenu && filteredMenu.length > 0 ? (
+                filteredMenu.map((item) => (
                     <ProductCard
                         key={item._id || item.id} 
                         item={item} 
@@ -85,7 +104,7 @@ export default function RestaurantPage() {
                     />
                 ))
             ) : (
-                <Text style={{ textAlign: 'center', padding: 20 }}>No items in menu.</Text>
+                <Text style={{ textAlign: 'center', padding: 20 }}>No items found.</Text>
             )}
         </ScrollView>
     );
