@@ -47,7 +47,7 @@ export default function RestaurantCard({
 
     const handlePress = () => {
         navigation.navigate("RestaurantDetails", {
-            restaurantId: restaurant.id
+            id: restaurant.id || restaurant._id
         });
     };
 
