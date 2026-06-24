@@ -1,98 +1,85 @@
+const mongoose = require('mongoose');
 const { randomUUID } = require('crypto');
 const IRestaurantModel = require('../interfaces/IRestaurantModel');
 
+// Defines the structure of a restaurant document in MongoDB
+const restaurantSchema = new mongoose.Schema({
+    id: { type: String, required: true, unique: true },
+
+    name: { type: String, required: true },
+
+    cuisine: { type: String, required: true },
+
+    address: { type: String, required: true },
+
+    openingHours: { type: String, required: true },
+
+    phone: { type: String, required: true },
+
+    rating: { type: Number, required: true },
+
+    // Array of category names, for example: ["Kosher", "Gluten-Free"]
+    categories: { type: [String], default: [] },
+
+    imageUrl: { type: String, required: true },
+
+    // Restaurant location coordinates
+    geolocation: {
+        lat: Number,
+        lng: Number
+    },
+
+    // The user id of the restaurant owner
+    ownerId: { type: String },
+
+    // Products that belong to this restaurant
+    products: { type: Array, default: [] }
+});
+
+// Creates the MongoDB collection model.
+// Mongoose will use the collection name "restaurants".
+const Restaurant = mongoose.model('Restaurant', restaurantSchema);
+
 class RestaurantModel extends IRestaurantModel {
-    constructor() {
-        super();
-        this.restaurants = [];
-        this.restaurants = [
-            { 
-                id: "1", 
-                name: "Steak House", 
-                cuisine: "Fine Dining", 
-                address: "Herzl 10, Tel Aviv", 
-                openingHours: "12:00 - 00:00", 
-                phone: "050-1234567", 
-                rating: 4, 
-                categories: ["Kosher"],
-                imageUrl: "https://images.unsplash.com/photo-1544025162-d76694265947?w=800",
-                geolocation: { lat: 32.0667, lng: 34.7733 }
-            },
-            { 
-                id: "2", 
-                name: "Pizza Italiano", 
-                cuisine: "Italian", 
-                address: "Weizmann 5, Haifa", 
-                openingHours: "11:00 - 23:00", 
-                phone: "052-9988776", 
-                rating: 4, 
-                categories: ["Gluten-Free", "Kosher"],
-                imageUrl: "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=800",
-                geolocation: { lat: 32.7940, lng: 34.9896 }
-            },
-            { 
-                id: "3", 
-                name: "Sushi Master", 
-                cuisine: "Asian", 
-                address: "HaNamal 2, Eilat", 
-                openingHours: "12:00 - 22:00", 
-                phone: "054-6655443", 
-                rating: 5, 
-                categories: ["Spicy"], 
-                imageUrl: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=800",
-                geolocation: { lat: 29.5577, lng: 34.9519 }
-            },
-            { 
-                id: "4", 
-                name: "Healthy Bagel", 
-                cuisine: "Cafe", 
-                address: "HaShalom 8, Jerusalem", 
-                openingHours: "07:00 - 18:00", 
-                phone: "058-5554433", 
-                rating: 3, 
-                categories: ["Lactose-Free", "Kosher"],
-                imageUrl: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=800",
-                geolocation: { lat: 31.7683, lng: 35.2137 }
-            }
-        ];
+
+    // Returns all restaurants from MongoDB
+    async getAllRestaurants() {
+        return Restaurant.find({});
     }
 
-    // Returns the entire list of restaurants
-    getAllRestaurants = () => this.restaurants
+    // Finds one restaurant by its custom id field
+    async getRestaurantById(id) {
+        return Restaurant.findOne({ id: String(id) });
+    }
 
-    // Find a restaurant by unique Id
-    getRestaurantById = (id) => this.restaurants.find(r => r.id === String(id))
+    // Searches restaurants by text inside several fields
+    async searchRestaurants(query) {
+        const normalizedQuery = String(query).trim();
 
-    // Search restaurants by query inside searchable restaurant fields
-    searchRestaurants(query) {
-        const normalizedQuery = String(query).trim().toLowerCase();
-
+        // If the query is empty, return an empty array
         if (!normalizedQuery) {
             return [];
         }
 
-        return this.restaurants.filter((restaurant) => {
-            const searchableFields = [
-                restaurant.name,
-                restaurant.cuisine,
-                restaurant.address,
-                restaurant.openingHours,
-                ...(restaurant.categories || [])
-            ];
-
-            return searchableFields.some(field =>
-                typeof field === 'string' && field.toLowerCase().includes(normalizedQuery)
-            );
+        // Searches in name, cuisine, address, opening hours and categories
+        return Restaurant.find({
+            $or: [
+                { name: { $regex: normalizedQuery, $options: 'i' } },
+                { cuisine: { $regex: normalizedQuery, $options: 'i' } },
+                { address: { $regex: normalizedQuery, $options: 'i' } },
+                { openingHours: { $regex: normalizedQuery, $options: 'i' } },
+                { categories: { $regex: normalizedQuery, $options: 'i' } }
+            ]
         });
     }
 
-    // Creates a new restaurant and adds to the restaurant's list
-    createRestaurant({ name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating, phone, ownerId }) {
-        const newRestaurant = { 
-            id: randomUUID(), 
-            name, 
-            cuisine, 
-            address, 
+    // Creates a new restaurant in MongoDB
+    async createRestaurant({ name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating, phone, ownerId }) {
+        const newRestaurant = new Restaurant({
+            id: randomUUID(),
+            name,
+            cuisine,
+            address,
             openingHours,
             imageUrl,
             geolocation,
@@ -100,45 +87,42 @@ class RestaurantModel extends IRestaurantModel {
             rating,
             phone,
             ownerId,
-            products: [] 
-        };
+            products: []
+        });
 
-        this.restaurants.push(newRestaurant);
-        return newRestaurant;
+        return newRestaurant.save();
     }
 
-    // Update existing restaurant details - FIXED PARAMETERS
-    updateRestaurant(id, { name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating, phone, ownerId }) {
-        const restaurant = this.restaurants.find(r => r.id === String(id));
-        
-        if (restaurant) {
-            restaurant.name = name || restaurant.name;
-            restaurant.cuisine = cuisine || restaurant.cuisine;
-            restaurant.address = address || restaurant.address;
-            restaurant.openingHours = openingHours || restaurant.openingHours;
-            restaurant.imageUrl = imageUrl || restaurant.imageUrl;
-            restaurant.geolocation = geolocation || restaurant.geolocation;
-            restaurant.categories = categories || restaurant.categories;
-            restaurant.rating = rating !== undefined ? rating : restaurant.rating;
-            restaurant.phone = phone || restaurant.phone;
-            restaurant.ownerId = ownerId || restaurant.ownerId;
-            
-            return restaurant;
-        }
+    // Updates an existing restaurant by id
+    async updateRestaurant(id, { name, cuisine, address, openingHours, imageUrl, geolocation, categories, rating, phone, ownerId }) {
+        return Restaurant.findOneAndUpdate(
+            { id: String(id) },
 
-        return null;
+            // Updates only the fields that were actually sent in the request
+            {
+                ...(name && { name }),
+                ...(cuisine && { cuisine }),
+                ...(address && { address }),
+                ...(openingHours && { openingHours }),
+                ...(imageUrl && { imageUrl }),
+                ...(geolocation && { geolocation }),
+                ...(categories && { categories }),
+                ...(rating !== undefined && { rating }),
+                ...(phone && { phone }),
+                ...(ownerId && { ownerId })
+            },
+
+            // Returns the updated restaurant instead of the old one
+            { new: true }
+        );
     }
 
-    // Remove restaurant from the list by Id
-    deleteRestaurant = (id) => {
-        const index = this.restaurants.findIndex(r => r.id === String(id));
-    
-        if (index !== -1) {
-            this.restaurants.splice(index, 1);
-            return true;
-        }
+    // Deletes a restaurant from MongoDB by id
+    async deleteRestaurant(id) {
+        const result = await Restaurant.deleteOne({ id: String(id) });
 
-        return false;
+        // Returns true if a document was deleted, otherwise false
+        return result.deletedCount > 0;
     }
 }
 

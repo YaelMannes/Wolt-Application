@@ -1,0 +1,27 @@
+import React from "react";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { useAuth } from "../context/AuthContext";
+import styles from "./AppNavigator.styles";
+
+import LoginScreen from "../screens/auth/LoginScreen";
+import RegisterScreen from "../screens/auth/RegisterScreen";
+import MainTabs from "./MainTabs";
+
+const Stack = createNativeStackNavigator();
+
+export default function AppNavigator() {
+    const { user } = useAuth();
+
+    return (
+        <Stack.Navigator screenOptions={styles.screen_options}>
+            {user ? (
+                <Stack.Screen name="Main" component={MainTabs} options={styles.hidden_header} />
+            ) : (
+                <>
+                    <Stack.Screen name="Login" component={LoginScreen} options={styles.login_header} />
+                    <Stack.Screen name="Register" component={RegisterScreen} options={styles.register_header} />
+                </>
+            )}
+        </Stack.Navigator>
+    );
+}

@@ -1,4 +1,12 @@
 services:
+  mongodb:
+    image: mongo:7
+    container_name: wolt_mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
   backend:
     build: 
       context: .
@@ -8,6 +16,10 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
+    environment:
+      - MONGO_URI=mongodb://mongodb:27017/wolt_ex5
+    depends_on:
+      - mongodb
 
   frontend:
     build: 
@@ -23,3 +35,24 @@ services:
       - WATCHPACK_POLLING=true
     depends_on:
       - backend
+
+  mobile:
+    build:
+      context: ./mobile
+      dockerfile: Dockerfile
+    ports:
+      - "19000:19000"
+      - "19001:19001"
+      - "19002:19002"
+      - "8081:8081"
+    volumes:
+      - ./mobile:/app
+      - /app/node_modules
+    environment:
+      - EXPO_DEVTOOLS_LISTEN_ADDRESS=0.0.0.0
+      - REACT_NATIVE_PACKAGER_HOSTNAME=0.0.0.0
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:

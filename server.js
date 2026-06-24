@@ -1,6 +1,13 @@
-// Starts the Express server and listens on the configured port.
+// Starts the Express server only after MongoDB connection is ready.
 const app = require('./app');
+const connect_db = require('./src/config/db');
 
-const PORT = 8080;
+const PORT = process.env.PORT || 8080;
 
-app.listen(PORT);
+connect_db()
+    .then(() => {
+        app.listen(PORT);
+    })
+    .catch(() => {
+        process.exit(1);
+    });

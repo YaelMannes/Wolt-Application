@@ -8,13 +8,12 @@ const getAllProductsByRestaurantId = async (restaurantId) => {
 
 // Retrieve a single product by Id
 const getProductById = async (restaurantId, productId, userId = null) => {
-    const product = productModel.getProductById(restaurantId, productId);
+    const product = await productModel.getProductById(restaurantId, productId);
 
     if (product && userId) {
         try {
             await recommendationClient.sendProductView(userId, productId);
         } catch (error) {
-            // Fail silently for recommendation tracking so product lookup still succeeds.
             console.warn('Recommendation server tracking failed:', error.message);
         }
     }
