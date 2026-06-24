@@ -32,8 +32,7 @@ export default function HomeScreen() {
                 <Text style={styles.title}>What would you like to eat?</Text>
                 <AppInput placeholder="Search restaurants or dishes" />
             </View>
-
-            <View style={styles.section}>
+            <View style={[styles.section, { flex: 1, paddingBottom: 100 }]}>
                 <Text style={styles.section_title}>Popular near you</Text>
                 
                 {loading ? (
