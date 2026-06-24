@@ -1,0 +1,27 @@
+# node_modules
+node_modules/
+
+# Expo and React Native build folders
+.expo/
+dist/
+build/
+web-build/
+
+# Logs and system files
+*.log
+*.lock
+.DS_Store
+Thumbs.db
+
+# Environment variables - Never commit sensitive API keys or credentials
+.env
+.env.local
+.env.*.local
+
+# IDE/Editor settings
+.vscode/
+.idea/
+
+# Platform specific folders
+ios/
+android/
