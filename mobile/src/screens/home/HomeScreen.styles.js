@@ -5,7 +5,8 @@ const styles = StyleSheet.create({
     container: {
         flex: 1,
         padding: spacing.xl,
-        backgroundColor: colors.background
+        backgroundColor: colors.background,
+        paddingTop: 20
     },
     header_card: {
         backgroundColor: colors.surface,
@@ -13,7 +14,8 @@ const styles = StyleSheet.create({
         padding: spacing.xl,
         borderWidth: 1,
         borderColor: colors.border,
-        ...shadows.card
+        ...shadows.card,
+        marginTop: 20
     },
     greeting: {
         color: colors.primary_dark,

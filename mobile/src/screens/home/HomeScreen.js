@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, ActivityIndicator } from "react-native";
+import { View, Text, ActivityIndicator, StatusBar } from "react-native";
 import SearchBar from "../../components/common/SearchBar";
 import RestaurantList from "../../components/restaurants/RestaurantList";
 import { get_restaurants } from "../../services/restaurants_service";
@@ -53,6 +53,7 @@ export default function HomeScreen() {
                     on_search={() => console.log("Searching...")}
                 />          
             </View>
+            <StatusBar barStyle="dark-content" />
             <View style={[styles.section, { flex: 1, paddingBottom: 100 }]}>
                 <Text style={styles.section_title}>Popular near you</Text>
                 
