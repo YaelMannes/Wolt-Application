@@ -1,39 +1,94 @@
 import { StyleSheet } from "react-native";
-import { colors, radius, spacing, shadows } from "../../styles/theme";
 
-const styles = StyleSheet.create({
+export default StyleSheet.create({
     card: {
-        backgroundColor: colors.surface,
-        padding: spacing.lg,
-        borderRadius: radius.lg,
-        marginBottom: spacing.md,
-        borderWidth: 1,
-        borderColor: colors.border,
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "space-between",
-        ...shadows.card
+        backgroundColor: "#fff",
+        borderRadius: 16,
+        marginHorizontal: 16,
+        marginVertical: 8,
+        elevation: 3,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.1,
+        shadowRadius: 4,
+        overflow: "hidden",
     },
-    details: {
-        flex: 1,
-        paddingRight: spacing.md
+    unavailable: {
+        opacity: 0.7,
+    },
+    image: {
+        width: "100%",
+        height: 150,
+    },
+    content: {
+        padding: 16,
     },
     title: {
-        fontSize: 17,
-        fontWeight: "800",
-        color: colors.text,
-        marginBottom: spacing.xs
+        fontSize: 18,
+        fontWeight: "900",
+        marginBottom: 4,
+    },
+    category: {
+        fontSize: 11,
+        color: "#0277bd",
+        fontWeight: "bold",
+        textTransform: "uppercase",
+        marginBottom: 8,
     },
     description: {
+        color: "#666",
         fontSize: 14,
-        lineHeight: 20,
-        color: colors.text_muted
+        marginBottom: 12,
+    },
+    dietaryContainer: {
+        flexDirection: "row",
+        marginBottom: 8,
+    },
+    dietaryTag: {
+        backgroundColor: "#fff3e0",
+        paddingHorizontal: 8,
+        paddingVertical: 2,
+        borderRadius: 12,
+        marginRight: 6,
+    },
+    dietaryText: {
+        fontSize: 10,
+        color: "#e65100",
+        fontWeight: "600",
+    },
+    footer: {
+        flexDirection: "row",
+        justifyContent: "space-between",
+        alignItems: "center",
     },
     price: {
-        fontSize: 16,
-        fontWeight: "800",
-        color: colors.text
-    }
+        fontSize: 17,
+        fontWeight: "900",
+    },
+    addButton: {
+        backgroundColor: "#009de0",
+        paddingHorizontal: 20,
+        paddingVertical: 8,
+        borderRadius: 20,
+    },
+    addButtonText: {
+        color: "#fff",
+        fontWeight: "bold",
+    },
+    badge: {
+        position: "absolute",
+        top: 10,
+        left: 10,
+        zIndex: 1,
+        paddingHorizontal: 8,
+        paddingVertical: 4,
+        borderRadius: 4,
+    },
+    badgeText: {
+        color: "#fff",
+        fontSize: 10,
+        fontWeight: "bold",
+    },
+    open: { backgroundColor: "#4caf50" },
+    closed: { backgroundColor: "#f44336" }
 });
-
-export default styles;

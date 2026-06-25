@@ -6,6 +6,7 @@ import styles from "./AppNavigator.styles";
 import LoginScreen from "../screens/auth/LoginScreen";
 import RegisterScreen from "../screens/auth/RegisterScreen";
 import MainTabs from "./MainTabs";
+import RestaurantDetailsScreen from "../screens/restaurants/RestaurantDetailsScreen";
 
 const Stack = createNativeStackNavigator();
 
@@ -15,7 +16,10 @@ export default function AppNavigator() {
     return (
         <Stack.Navigator screenOptions={styles.screen_options}>
             {user ? (
-                <Stack.Screen name="Main" component={MainTabs} options={styles.hidden_header} />
+                <>
+                    <Stack.Screen name="Main" component={MainTabs} options={styles.hidden_header} />
+                    <Stack.Screen name="RestaurantDetails" component={RestaurantDetailsScreen} />
+                </>
             ) : (
                 <>
                     <Stack.Screen name="Login" component={LoginScreen} options={styles.login_header} />
