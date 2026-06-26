@@ -50,6 +50,10 @@ export default function RestaurantPage() {
         }
     };
 
+    const handleEditProduct = (product) => {
+        navigation.navigate("EditProduct", { product: product });
+    };
+
     useFocusEffect(
         useCallback(() => {
             fetchRestaurantProducts();
@@ -175,7 +179,7 @@ export default function RestaurantPage() {
                         isRestaurantOpen={isRestaurantOpen}
                         restaurantOwnerId={restaurant?.ownerId}
                         on_add_to_cart={(product) => console.log("Added:", product)}
-                        onEdit={(product) => navigation.navigate("EditProduct", { product })}
+                        onEdit={handleEditProduct}
                         onDelete={handleDeleteProduct}
                     />
                 ))

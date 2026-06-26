@@ -112,4 +112,14 @@ export default StyleSheet.create({
     actionText: {
         fontSize: 16,
     },
+    grayscaleCard: {
+        opacity: 0.7,
+        backgroundColor: '#f5f5f5',
+    },
+    grayscaleImage: {
+        opacity: 0.6,
+    },
+    grayscaleContent: {
+        opacity: 0.8,
+    },
 });

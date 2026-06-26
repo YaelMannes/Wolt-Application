@@ -21,7 +21,7 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
     };
 
     return (
-        <View style={[styles.card, !item.isAvailable && styles.unavailable]}>
+        <View style={[styles.card, !item.isAvailable && styles.grayscaleCard]}>           
             <View style={[styles.badge, item.isAvailable ? styles.open : styles.closed]}>
                 <Text style={styles.badgeText}>
                     {item.isAvailable ? "AVAILABLE" : "OUT OF STOCK"}
@@ -37,11 +37,14 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
                     </TouchableOpacity>
                 </View>
             )}
-            {item.imageUrl && !item.imageUrl.startsWith('blob:') && (
-                <Image source={{ uri: item.imageUrl }} style={styles.image} />
+            {item.imageUrl && (
+                <Image 
+                    source={{ uri: item.imageUrl }} 
+                    style={[styles.image, !item.isAvailable && styles.grayscaleImage]}
+                    onError={(e) => console.log("Image load error:", e.nativeEvent.error)}
+                />
             )}
-            <View style={styles.content}>
-                <Text style={styles.title}>{item.name}</Text>
+            <View style={[styles.content, !item.isAvailable && styles.grayscaleContent]}>                <Text style={styles.title}>{item.name}</Text>
                 {item.category && <Text style={styles.category}>{item.category}</Text>}
                 {item.dietaryInfo?.length > 0 && (
                     <View style={styles.dietaryContainer}>
