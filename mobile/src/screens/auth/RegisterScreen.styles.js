@@ -64,6 +64,68 @@ const styles = StyleSheet.create({
         color: colors.danger,
         fontWeight: "700",
         marginVertical: spacing.sm
+    },
+
+    input_label: {
+    fontSize: 14,
+    fontWeight: "600",
+    marginBottom: 6
+    },
+
+    selection_container: {
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: 8,
+    marginBottom: 16
+    },
+
+    selection_button: {
+        paddingVertical: 10,
+        paddingHorizontal: 14,
+        borderRadius: 14,
+        borderWidth: 1,
+        borderColor: "#ddd",
+        backgroundColor: "#fff",
+        minWidth: 72,
+        alignItems: "center"
+    },
+    selection_button_active: {
+        borderColor: "#00c2e8"
+    },
+
+    selection_button_text: {
+        fontWeight: "600"
+    },
+
+    selection_button_text_active: {
+        color: "#00c2e8"
+    },
+
+    phone_row: {
+        flexDirection: "row",
+        gap: 8,
+        alignItems: "center"
+    },
+
+    phone_prefix_box: {
+        width: 110,
+        borderWidth: 1,
+        borderColor: "#ddd",
+        borderRadius: 10,
+        overflow: "hidden"
+    },
+
+    phone_number_box: {
+        flex: 1
+    },
+
+    location_row: {
+        flexDirection: "row",
+        gap: 8
+    },
+
+    location_box: {
+        flex: 1
     }
 });
 

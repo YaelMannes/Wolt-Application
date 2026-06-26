@@ -6,7 +6,8 @@ const PORT = process.env.PORT || 8080;
 
 connect_db()
     .then(() => {
-        app.listen(PORT);
+app.listen(PORT, "0.0.0.0", () => {
+});
     })
     .catch(() => {
         process.exit(1);
