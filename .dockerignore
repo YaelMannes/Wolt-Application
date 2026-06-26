@@ -7,3 +7,12 @@ node_modules
 npm-debug.log
 .git
 .env
+
+react_client/
+mobile/
+client/
+python_client/
+data/
+images/
+node_modules/
+.git/
