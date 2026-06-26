@@ -1,4 +1,4 @@
-const API_BASE_URL = "https://curvy-tigers-sort.loca.lt/api";
+const API_BASE_URL = "http://192.168.1.185:8080/api";
 
 async function api_request(path, options = {}) {
     const response = await fetch(`${API_BASE_URL}${path}`, {
