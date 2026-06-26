@@ -123,5 +123,29 @@ export default StyleSheet.create({
     activePillText: {
         color: "#ffffff",
         fontWeight: "bold",
-    }
+    },
+    addCard: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'center',
+        marginHorizontal: 20,
+        marginVertical: 10,
+        padding: 20,
+        borderWidth: 2,
+        borderColor: colors.primary,
+        borderStyle: 'dashed',
+        borderRadius: radius.lg,
+        backgroundColor: '#e0f7fa',
+    },
+    plusIcon: {
+        fontSize: 24,
+        fontWeight: "bold",
+        color: colors.primary,
+        marginRight: 10,
+    },
+    addCardText: {
+        fontSize: 16,
+        fontWeight: "bold",
+        color: colors.primary,
+    },
 });

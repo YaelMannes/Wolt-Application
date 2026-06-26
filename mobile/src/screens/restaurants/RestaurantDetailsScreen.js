@@ -6,7 +6,6 @@ import { get_products_by_restaurant } from "../../services/products_service";
 import ProductCard from "../../components/products/ProductCard";
 import SearchBar from "../../components/common/SearchBar";
 import { useAuth } from "../../context/AuthContext";
-import { colors } from "../../styles/theme";
 import styles from "./RestaurantDetailsScreen.styles";
 
 export default function RestaurantPage() {
@@ -95,7 +94,7 @@ export default function RestaurantPage() {
     };
 
     if (loading) {
-        return <ActivityIndicator size="large" color=colors.primary style={{flex: 1}} />;
+        return <ActivityIndicator size="large" color="#00c2e8" style={{flex: 1}} />;
     }
 
     if (!restaurant) {
@@ -169,6 +168,17 @@ export default function RestaurantPage() {
         </View>
 
             <Text style={styles.sectionTitle}>Menu</Text>
+
+            {/* Add new product (only for restaurant owners*/}
+            {user?.role === "restaurant_owner" && user?.id === restaurant?.ownerId && (
+                <TouchableOpacity 
+                    style={styles.addCard} 
+                    onPress={() => navigation.navigate("AddProduct", { restaurantId: id })}
+                >
+                    <Text style={styles.plusIcon}>+</Text>
+                    <Text style={styles.addCardText}>Add New Product</Text>
+                </TouchableOpacity>
+            )}
 
             {filteredMenu && filteredMenu.length > 0 ? (
                 filteredMenu.map((item) => (
