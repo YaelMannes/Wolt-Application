@@ -138,8 +138,17 @@ export default function EditRestaurantScreen({ navigation, route }) {
                 <Text style={styles.input_label}>Dietary Options</Text>
                 <View style={styles.selection_container}>
                     {DIETARY_OPTIONS.map(opt => (
-                        <Pressable key={opt} style={[styles.selection_button, selected_dietary.includes(opt) && styles.selection_button_active]} onPress={() => toggle_dietary(opt)}>
-                            <Text style={selected_dietary.includes(opt) ? styles.selection_button_text_active : styles.selection_button_text}>{opt}</Text>
+                        <Pressable 
+                            key={opt} 
+                            style={[
+                                styles.selection_button, 
+                                selected_dietary.includes(opt) && styles.dietary_button_active
+                            ]} 
+                            onPress={() => toggle_dietary(opt)}
+                        >
+                            <Text style={selected_dietary.includes(opt) ? styles.dietary_button_text_active : styles.selection_button_text}>
+                                {opt}
+                            </Text>
                         </Pressable>
                     ))}
                 </View>

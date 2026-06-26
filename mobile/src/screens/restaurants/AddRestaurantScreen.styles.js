@@ -199,4 +199,12 @@ export default StyleSheet.create({
     fontSize: 10,
     color: colors.text,
   },
+  dietary_button_active: {
+    borderColor: '#FF8C00',
+    backgroundColor: '#FF8C0020',
+  },
+  dietary_button_text_active: {
+    color: '#FF8C00',
+    fontWeight: "700",
+  },
 });
