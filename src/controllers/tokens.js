@@ -30,16 +30,19 @@ const createToken = async (req, res) => {
     }
     );
 
-    res.status(200).json({
-        token: token,
-        user: {
-            id: user.id,
-            username: user.username,
-            name: user.name,
-            role: user.role,
-            image: user.image
-        }
-    });
+res.status(200).json({
+    token: token,
+    user: {
+        id: user.id,
+        username: user.username,
+        name: user.name,
+        phone: user.phone,
+        address: user.address,
+        email: user.email,
+        role: user.role,
+        image: user.image
+    }
+});
 };
 
 module.exports = {
