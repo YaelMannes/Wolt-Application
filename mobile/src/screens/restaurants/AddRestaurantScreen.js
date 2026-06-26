@@ -106,14 +106,45 @@ export default function AddRestaurantScreen({ navigation, route }) {
                 
                 <Text style={styles.input_label}>Phone Number</Text>
                 <View style={styles.phone_row}>
-                    <Pressable style={styles.prefix_button} onPress={() => set_is_prefix_modal_open(true)}><Text style={styles.prefix_option_text}>{phonePrefix} ▼</Text></Pressable>
-                    <View style={{flex: 1}}><AppInput placeholder="XXXXXXX" value={phoneNumber} onChangeText={(v) => set_phoneNumber(v.replace(/\D/g, "").slice(0, 7))} keyboardType="number-pad" /></View>
+                    <Pressable 
+                        style={[styles.prefix_button, { padding: 10, borderWidth: 1, borderColor: '#ccc', borderRadius: 5 }]} 
+                        onPress={() => set_is_prefix_modal_open(true)}
+                        hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
+                    >
+                        <Text style={styles.prefix_option_text}>{phonePrefix} ▼</Text>
+                    </Pressable>
+                    
+                    <View style={{flex: 1, marginLeft: 10}}>
+                        <AppInput 
+                            placeholder="XXXXXXX" 
+                            value={phoneNumber} 
+                            onChangeText={(v) => set_phoneNumber(v.replace(/\D/g, "").slice(0, 7))} 
+                            keyboardType="number-pad" 
+                        />
+                    </View>
                 </View>
 
                 <Text style={styles.input_label}>Opening Hours</Text>
                 <View style={styles.row}>
-                    <Pressable style={styles.col} onPress={() => set_time_modal({ open: true, field: 'open' })}><AppInput editable={false} value={openTime} /></Pressable>
-                    <Pressable style={styles.col} onPress={() => set_time_modal({ open: true, field: 'close' })}><AppInput editable={false} value={closeTime} /></Pressable>
+                    <Pressable 
+                        style={styles.col} 
+                        onPress={() => set_time_modal({ open: true, field: 'open', tempHour: "09", tempMinute: "00" })}
+                        hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
+                    >
+                        <View pointerEvents="none">
+                            <AppInput editable={false} value={openTime} />
+                        </View>
+                    </Pressable>
+                    
+                    <Pressable 
+                        style={styles.col} 
+                        onPress={() => set_time_modal({ open: true, field: 'close', tempHour: "22", tempMinute: "00" })}
+                        hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
+                    >
+                        <View pointerEvents="none">
+                            <AppInput editable={false} value={closeTime} />
+                        </View>
+                    </Pressable>
                 </View>
 
                 <Text style={styles.input_label}>Dietary Options</Text>
@@ -148,9 +179,24 @@ export default function AddRestaurantScreen({ navigation, route }) {
             </View>
 
             {/* Prefix Modal */}
-            <Modal visible={is_prefix_modal_open} transparent animationType="fade">
+            <Modal visible={is_prefix_modal_open} transparent animationType="slide">
                 <Pressable style={styles.modal_overlay} onPress={() => set_is_prefix_modal_open(false)}>
-                    <View style={styles.prefix_modal}>{PHONE_PREFIXES.map(p => <Pressable key={p} onPress={() => {set_phonePrefix(p); set_is_prefix_modal_open(false)}}><Text style={styles.prefix_option_text}>{p}</Text></Pressable>)}</View>
+                    <View style={[styles.prefix_modal, { backgroundColor: 'white', padding: 20, borderRadius: 10, width: '80%', maxHeight: '60%' }]}>
+                        <ScrollView>
+                            {PHONE_PREFIXES.map(p => (
+                                <Pressable 
+                                    key={p} 
+                                    onPress={() => {
+                                        set_phonePrefix(p); 
+                                        set_is_prefix_modal_open(false);
+                                    }}
+                                    style={{ paddingVertical: 15, borderBottomWidth: 1, borderBottomColor: '#eee' }}
+                                >
+                                    <Text style={{ fontSize: 18, textAlign: 'center' }}>{p}</Text>
+                                </Pressable>
+                            ))}
+                        </ScrollView>
+                    </View>
                 </Pressable>
             </Modal>
 
