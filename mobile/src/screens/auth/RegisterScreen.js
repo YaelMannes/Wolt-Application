@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, Image, ScrollView, Pressable, Modal } from "react-native";
+import { View, Text, Image, ScrollView, Pressable, Modal, Alert } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 
 import AppInput from "../../components/common/AppInput";
@@ -59,24 +59,69 @@ export default function RegisterScreen({ navigation }) {
     });
 }
 
-    async function pick_image() {
-        const result = await ImagePicker.launchImageLibraryAsync({
-            allowsEditing: true,
-            quality: 0.5,
-            base64: true
-        });
+function pick_image() {
+    Alert.alert(
+        "Choose profile image",
+        "Where do you want to choose the image from?",
+        [
+            {
+                text: "Gallery",
+                onPress: pick_image_from_gallery
+            },
+            {
+                text: "Camera",
+                onPress: pick_image_from_camera
+            },
+            {
+                text: "Cancel",
+                style: "cancel"
+            }
+        ]
+    );
+}
 
-        if (!result.canceled) {
-            const asset = result.assets[0];
-            update_field(
-                "image",
-                asset.base64
-                    ? `data:image/jpeg;base64,${asset.base64}`
-                    : asset.uri
-            );
-        }
+async function pick_image_from_gallery() {
+    const result = await ImagePicker.launchImageLibraryAsync({
+        allowsEditing: true,
+        quality: 0.5,
+        base64: true
+    });
+
+    if (!result.canceled) {
+        const asset = result.assets[0];
+        update_field(
+            "image",
+            asset.base64
+                ? `data:image/jpeg;base64,${asset.base64}`
+                : asset.uri
+        );
+    }
+}
+
+async function pick_image_from_camera() {
+    const permission = await ImagePicker.requestCameraPermissionsAsync();
+
+    if (!permission.granted) {
+        set_error("Camera permission is required.");
+        return;
     }
 
+    const result = await ImagePicker.launchCameraAsync({
+        allowsEditing: true,
+        quality: 0.5,
+        base64: true
+    });
+
+    if (!result.canceled) {
+        const asset = result.assets[0];
+        update_field(
+            "image",
+            asset.base64
+                ? `data:image/jpeg;base64,${asset.base64}`
+                : asset.uri
+        );
+    }
+}
     function validate_form() {
         if (!form.username.trim()) {
             return "Username is required.";
@@ -186,7 +231,11 @@ export default function RegisterScreen({ navigation }) {
                     </View>
                 )}
 
-                <AppButton title="Choose Profile Image" variant="secondary" onPress={pick_image} />
+            <AppButton
+                title="Choose Profile Image"
+                variant="secondary"
+                onPress={pick_image}
+            />
             </View>
 
             <View style={styles.form_card}>
