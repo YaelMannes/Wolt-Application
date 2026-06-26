@@ -1,5 +1,6 @@
 export function is_valid_email(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    return /^[^\s@]+@[^\s@]+\.[A-Za-z]{2,}$/.test(email);
+
 }
 
 export function is_valid_password(password) {
