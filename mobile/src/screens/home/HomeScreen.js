@@ -51,13 +51,13 @@ export default function HomeScreen() {
     return (
         <View style={styles.container}>
             <StatusBar barStyle="light-content" />
-            <View style={styles.header_card}>
-                <Text style={styles.greeting}>Hello 👋</Text>
-                <Text style={styles.title}>Food delivered near you</Text>
-                <SearchBar placeholder="Search restaurants" value={searchText} on_change={setSearchText} />
-            </View>
-
-            <ScrollView showsVerticalScrollIndicator={false}>
+            
+            <View>
+                <View style={styles.header_card}>
+                    <Text style={styles.greeting}>Hello 👋</Text>
+                    <Text style={styles.title}>Food delivered near you</Text>
+                    <SearchBar placeholder="Search restaurants" value={searchText} on_change={setSearchText} />
+                </View>
 
                 {/* Cuisine categories filter */}
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryRow}>
@@ -89,7 +89,8 @@ export default function HomeScreen() {
                         <Text style={styles.addCardText}>Add New Restaurant</Text>
                     </TouchableOpacity>
                 )}
-
+            </View>
+            <View style={{ flex: 1 }}>
                 {loading ? (
                             <ActivityIndicator size="large" /> 
                 ) : (
@@ -99,8 +100,8 @@ export default function HomeScreen() {
                         userLocation={user?.geolocation} 
                         onDelete={load_restaurants}
                     />
-                )}            
-            </ScrollView>
+                )}
+            </View>
         </View>
     );
 }

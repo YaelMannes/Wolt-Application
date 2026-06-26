@@ -44,12 +44,15 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
                     onError={(e) => console.log("Image load error:", e.nativeEvent.error)}
                 />
             )}
-            <View style={[styles.content, !item.isAvailable && styles.grayscaleContent]}>                <Text style={styles.title}>{item.name}</Text>
+            <View style={[styles.content, !item.isAvailable && styles.grayscaleContent]}>
+                <Text style={styles.title}>{item.name}</Text>
+                
                 {item.category && (
                     <View style={styles.categoryBadge}>
                         <Text style={styles.categoryText}>{item.category}</Text>
                     </View>
                 )}
+                
                 {item.dietaryInfo?.length > 0 && (
                     <View style={styles.dietaryContainer}>
                         {item.dietaryInfo.map((info, i) => (
@@ -59,9 +62,12 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
                         ))}
                     </View>
                 )}
+
                 <Text style={styles.description} numberOfLines={2}>{item.description}</Text>
+
                 <View style={styles.footer}>
-                    <Text style={styles.price}>₪{item.price}</Text>
+                    <Text style={styles.price}>{"₪" + item.price}</Text> 
+                    
                     {item.isAvailable && isLoggedIn && isRestaurantOpen && (
                         <TouchableOpacity style={styles.addButton} onPress={() => on_add_to_cart(item)}>
                             <Text style={styles.addButtonText}>Add</Text>

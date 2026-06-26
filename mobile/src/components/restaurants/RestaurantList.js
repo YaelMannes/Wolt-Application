@@ -19,6 +19,11 @@ export default function RestaurantList({ restaurants, onDelete, userLocation, us
         <FlatList
             data={restaurants}
             keyExtractor={(item) => (item._id || item.id).toString()}
+            ListEmptyComponent={() => (
+                <View style={styles.emptyContainer}>
+                    <Text style={styles.emptyText}>No restaurants found.</Text>
+                </View>
+            )}
             renderItem={({ item }) => (
                 <RestaurantCard 
                     restaurant={item}
@@ -27,7 +32,7 @@ export default function RestaurantList({ restaurants, onDelete, userLocation, us
                     user={user}
                 />
             )}
-            contentContainerStyle={styles.listContent}
+            contentContainerStyle={[styles.listContent, { paddingBottom: 100 }]}
         />
     );
 }
