@@ -10,11 +10,19 @@ export default function ProfileScreen() {
     return (
         <View style={styles.container}>
             <View style={styles.card}>
-                {user?.image ? <Image source={{ uri: user.image }} style={styles.image} /> : null}
-                <Text style={styles.title}>Profile</Text>
+                {user?.image ? (
+                    <Image source={{ uri: user.image }} style={styles.image} />
+                ) : null}
+
+                <Text style={styles.title}>{user?.name || "Profile"}</Text>
+
                 <Text style={styles.row}>Username: {user?.username}</Text>
                 <Text style={styles.row}>Name: {user?.name}</Text>
-                <Text style={styles.row}>Role: {user?.role}</Text>
+                <Text style={styles.row}>Phone: {user?.phone || "Not provided"}</Text>
+                <Text style={styles.row}>Address: {user?.address || "Not provided"}</Text>
+                <Text style={styles.row}>Email: {user?.email || "Not provided"}</Text>
+                <Text style={styles.row}>Role: {user?.role || "Not provided"}</Text>
+
                 <AppButton title="Logout" onPress={logout} />
             </View>
         </View>
