@@ -22,7 +22,6 @@ export default function HomeScreen() {
     
     // User object
     const { user } = useAuth(); 
-    const navigation = useNavigation();
 
     useFocusEffect(
         useCallback(() => {
@@ -91,7 +90,16 @@ export default function HomeScreen() {
                     </TouchableOpacity>
                 )}
 
-                {loading ? <ActivityIndicator size="large" /> : <RestaurantList restaurants={displayedRestaurants} />}
+                {loading ? (
+                            <ActivityIndicator size="large" /> 
+                ) : (
+                    <RestaurantList 
+                        restaurants={displayedRestaurants} 
+                        user={user}
+                        userLocation={user?.geolocation} 
+                        onDelete={load_restaurants}
+                    />
+                )}            
             </ScrollView>
         </View>
     );
