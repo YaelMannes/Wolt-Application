@@ -45,7 +45,11 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
                 />
             )}
             <View style={[styles.content, !item.isAvailable && styles.grayscaleContent]}>                <Text style={styles.title}>{item.name}</Text>
-                {item.category && <Text style={styles.category}>{item.category}</Text>}
+                {item.category && (
+                    <View style={styles.categoryBadge}>
+                        <Text style={styles.categoryText}>{item.category}</Text>
+                    </View>
+                )}
                 {item.dietaryInfo?.length > 0 && (
                     <View style={styles.dietaryContainer}>
                         {item.dietaryInfo.map((info, i) => (

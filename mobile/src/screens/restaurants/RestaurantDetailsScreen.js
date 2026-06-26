@@ -129,10 +129,14 @@ export default function RestaurantPage() {
                 </View>
                 <View style={styles.cardDetails}>
                     <Text style={styles.title}>{restaurant.name}</Text>
-                    <Text style={styles.cuisineText}>{restaurant.cuisine}</Text>
+                    <View style={styles.tagsContainer}>
+                        <View style={styles.foodTag}>
+                            <Text style={styles.tagText}>{restaurant.cuisine}</Text>
+                        </View>
+                    </View>                    
                     <View style={styles.tagsContainer}>
                         {restaurant.categories?.map((cat, i) => (
-                            <View key={i} style={styles.foodTag}><Text style={styles.tagText}>{cat}</Text></View>
+                            <View key={i} style={styles.orangeTag}><Text style={styles.orangeTagText}>{cat}</Text></View>
                         ))}
                     </View>
                     <View style={styles.metaInfo}>

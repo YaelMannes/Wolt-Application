@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { colors, radius, spacing } from "../../styles/theme";
 
 export default StyleSheet.create({
   cardWrapper: {
@@ -32,7 +33,8 @@ export default StyleSheet.create({
   },
   cuisineBadge: {
     alignSelf: "flex-start",
-    backgroundColor: "#e8f5e9",
+    backgroundColor: "#e1f5fe",
+    borderColor: "#b2ebf2",
     paddingVertical: 4,
     paddingHorizontal: 10,
     borderRadius: 12,
@@ -41,7 +43,7 @@ export default StyleSheet.create({
   cuisineText: {
     fontSize: 11,
     fontWeight: "700",
-    color: "#2e7d32",
+    color:  colors.primary,
     textTransform: "uppercase",
   },
   rating: {

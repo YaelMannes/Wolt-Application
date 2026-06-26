@@ -1,5 +1,4 @@
 import { StyleSheet } from "react-native";
-// ודא שאתה מייבא את קובץ ה-theme המשותף שלך
 import { colors, radius, spacing } from "../../styles/theme";
 
 export default StyleSheet.create({
@@ -147,5 +146,21 @@ export default StyleSheet.create({
         fontSize: 16,
         fontWeight: "bold",
         color: colors.primary,
+    },
+    orangeTag: {
+        backgroundColor: '#fff4e5', // רקע כתום
+        borderColor: '#ffd8a8',     // גבול כתום
+        borderWidth: 1,
+        paddingHorizontal: 12,
+        paddingVertical: 6,
+        borderRadius: 8,
+        marginRight: 8,
+        marginBottom: 8,
+    },
+    orangeTagText: {
+        color: '#e67e22',          // טקסט כתום
+        fontSize: 12,
+        fontWeight: 'bold',
+        textTransform: 'uppercase',
     },
 });

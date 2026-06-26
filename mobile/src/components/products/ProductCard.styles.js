@@ -31,7 +31,7 @@ export default StyleSheet.create({
     },
     category: {
         fontSize: 11,
-        color: "#0277bd",
+        color:  colors.primary,
         fontWeight: "bold",
         textTransform: "uppercase",
         marginBottom: 8,
@@ -121,5 +121,21 @@ export default StyleSheet.create({
     },
     grayscaleContent: {
         opacity: 0.8,
+    },
+    categoryBadge: {
+        alignSelf: "flex-start",
+        backgroundColor: "#e1f5fe",
+        borderColor: "#b2ebf2",
+        borderWidth: 1,
+        paddingVertical: 3,
+        paddingHorizontal: 10,
+        borderRadius: 12,
+        marginBottom: 8,
+    },
+    categoryText: {
+        fontSize: 11,
+        fontWeight: "600",
+        color: colors.primary,
+        textTransform: "uppercase",
     },
 });
