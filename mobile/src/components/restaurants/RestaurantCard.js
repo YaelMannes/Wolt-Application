@@ -13,10 +13,24 @@ export default function RestaurantCard({
 }) {
     const navigation = useNavigation();
 
-    const distance =
-        userLocation && restaurant.geolocation
-            ? calculateDistance(userLocation, restaurant.geolocation)
-            : null;
+    const distance = React.useMemo(() => {
+        if (!userLocation || !restaurant.geolocation) {
+            return null;
+        }
+        
+        const uLoc = { 
+            lat: parseFloat(userLocation.lat || userLocation.latitude), 
+            lng: parseFloat(userLocation.lng || userLocation.longitude) 
+        };
+        const rLoc = { 
+            lat: parseFloat(restaurant.geolocation.lat), 
+            lng: parseFloat(restaurant.geolocation.lng) 
+        };
+
+        if (isNaN(uLoc.lat) || isNaN(rLoc.lat)) return null;
+
+        return calculateDistance(uLoc, rLoc);
+    }, [userLocation, restaurant.geolocation]);
 
     const checkIsOpen = (hours) => {
         if (!hours || !hours.includes(" - ")) return false;

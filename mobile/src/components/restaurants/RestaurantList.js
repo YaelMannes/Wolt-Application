@@ -18,7 +18,6 @@ export default function RestaurantList({ restaurants, onDelete, userLocation, us
     return (
         <FlatList
             data={restaurants}
-            // תיקון: בדיקה אם קיים _id או id
             keyExtractor={(item) => (item._id || item.id).toString()}
             renderItem={({ item }) => (
                 <RestaurantCard 

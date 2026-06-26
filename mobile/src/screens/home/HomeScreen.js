@@ -1,11 +1,14 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback  } from "react";
 import { View, Text, ActivityIndicator, StatusBar, ScrollView, TouchableOpacity } from "react-native";
 import SearchBar from "../../components/common/SearchBar";
 import RestaurantList from "../../components/restaurants/RestaurantList";
 import { get_restaurants } from "../../services/restaurants_service";
+import { useNavigation, useFocusEffect } from "@react-navigation/native";
+import { useAuth } from "../../context/AuthContext";
 import styles from "./HomeScreen.styles";
 
 export default function HomeScreen() {
+    const navigation = useNavigation();
     const [restaurants, set_restaurants] = useState([]);
     const [loading, set_loading] = useState(true);
     const [searchText, setSearchText] = useState("");
@@ -17,12 +20,15 @@ export default function HomeScreen() {
     const cuisines = ["All", "Italian", "Asian", "Burger", "Mexican", "Middle Eastern", "Fast Food", "Fine Dining", "Cafe", "Pub"];
     const dietaryOptions = ["Kosher", "Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free"];
     
-    // Placeholder for user object
-    const user = { role: "restaurant_owner" }; 
+    // User object
+    const { user } = useAuth(); 
+    const navigation = useNavigation();
 
-    useEffect(() => {
-        load_restaurants();
-    }, []);
+    useFocusEffect(
+        useCallback(() => {
+            load_restaurants();
+        }, [])
+    );
 
     async function load_restaurants() {
         try {
@@ -75,10 +81,10 @@ export default function HomeScreen() {
                 </ScrollView>
 
                 {/* Add New Restaurant card (only for owners) */}
-                {user.role === "restaurant_owner" && (
+                {user?.role === "restaurant_owner" && (
                     <TouchableOpacity 
                         style={styles.addCard} 
-                        onPress={() => console.log("Navigate to Add")}
+                        onPress={() => navigation.navigate("AddRestaurant", { ownerId: user.id })}
                     >
                         <Text style={styles.plusIcon}>+</Text>
                         <Text style={styles.addCardText}>Add New Restaurant</Text>
