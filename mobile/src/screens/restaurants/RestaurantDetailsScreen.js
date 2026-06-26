@@ -1,14 +1,15 @@
-import React, { useEffect, useState } from "react";
-import { View, Text, Image, ScrollView, ActivityIndicator, TouchableOpacity } from "react-native";
-import { useRoute } from "@react-navigation/native";
+import React, { useEffect, useState, useCallback } from "react";
+import { View, Text, Image, ScrollView, ActivityIndicator, TouchableOpacity, Alert } from "react-native";
 import { get_restaurant_by_id } from "../../services/restaurants_service";
-import { get_products_by_restaurant } from "../../services/products_service";
+import { get_products_by_restaurant, delete_product } from "../../services/products_service";
 import ProductCard from "../../components/products/ProductCard";
+import { useNavigation, useRoute, useFocusEffect } from "@react-navigation/native";
 import SearchBar from "../../components/common/SearchBar";
 import { useAuth } from "../../context/AuthContext";
 import styles from "./RestaurantDetailsScreen.styles";
 
 export default function RestaurantPage() {
+    const navigation = useNavigation();
     const route = useRoute();
     const { id } = route.params;
 
@@ -27,11 +28,36 @@ export default function RestaurantPage() {
     const { user } = useAuth();
     const isLoggedIn = !!user;
     
-    const checkIsRestaurantOpen = (hours) => {
-        if (!hours || !hours.includes(" - ")) {
-            return false;
+    const fetchRestaurantProducts = async () => {
+        try {
+            const p_data = await get_products_by_restaurant(id);
+            const items = Array.isArray(p_data) ? p_data : [];
+            set_menu_items(items);
+        } catch (error) {
+            console.error("Failed to fetch products:", error);
         }
+    };
 
+    const handleDeleteProduct = async (productId) => {
+        try {
+            await delete_product(id, productId); 
+            
+            set_menu_items(prev => prev.filter(item => (item.id || item._id) !== productId));
+            Alert.alert("Success", "Product deleted");
+        } catch (err) {
+            console.error("Delete error details:", err);
+            Alert.alert("Error", "Could not delete product. Please check server logs.");
+        }
+    };
+
+    useFocusEffect(
+        useCallback(() => {
+            fetchRestaurantProducts();
+        }, [id])
+    );
+
+    const checkIsRestaurantOpen = (hours) => {
+        if (!hours || !hours.includes(" - ")) return false;
         const [openStr, closeStr] = hours.split(" - ");
         const toMinutes = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
         const now = new Date();
@@ -46,15 +72,10 @@ export default function RestaurantPage() {
     useEffect(() => {
         async function load_data() {
             try {
-                const [r_data, p_data] = await Promise.all([
-                    get_restaurant_by_id(id),
-                    get_products_by_restaurant(id)
-                ]);
-
+                const r_data = await get_restaurant_by_id(id);
                 set_restaurant(r_data);
-                set_menu_items(Array.isArray(p_data) ? p_data : []);
             } catch (err) {
-                console.error("Error loading data:", err);
+                console.error("Error loading restaurant:", err);
             } finally {
                 set_loading(false);
             }
@@ -63,13 +84,7 @@ export default function RestaurantPage() {
     }, [id]);
 
     useEffect(() => {
-        if (menu_items.length === 0) {
-            setFilteredMenu([]);
-            return;
-        }
-
         let filtered = [...menu_items];
-
         if (searchText) {
             filtered = filtered.filter(item => item.name?.toLowerCase().includes(searchText.toLowerCase()));
         }
@@ -81,16 +96,11 @@ export default function RestaurantPage() {
                 Array.isArray(item.dietaryInfo) && selectedDietary.every(d => item.dietaryInfo.includes(d))
             );
         }
-
         setFilteredMenu(filtered);
     }, [searchText, selectedCategory, selectedDietary, menu_items]);
 
     const handleMenuSearch = (text) => {
         setSearchText(text);
-        const filtered = menu_items.filter(item => 
-            item.name.toLowerCase().includes(text.toLowerCase())
-        );
-        setFilteredMenu(filtered);
     };
 
     if (loading) {
@@ -113,19 +123,14 @@ export default function RestaurantPage() {
                         <Image source={{ uri: restaurant.imageUrl }} style={styles.cardImage} />
                     )}
                 </View>
-                
                 <View style={styles.cardDetails}>
                     <Text style={styles.title}>{restaurant.name}</Text>
                     <Text style={styles.cuisineText}>{restaurant.cuisine}</Text>
-                    
                     <View style={styles.tagsContainer}>
                         {restaurant.categories?.map((cat, i) => (
-                            <View key={i} style={styles.foodTag}>
-                                <Text style={styles.tagText}>{cat}</Text>
-                            </View>
+                            <View key={i} style={styles.foodTag}><Text style={styles.tagText}>{cat}</Text></View>
                         ))}
                     </View>
-
                     <View style={styles.metaInfo}>
                         <Text style={styles.metaText}>📍 {restaurant.address}</Text>
                         <Text style={styles.metaText}>🕒 {restaurant.openingHours}</Text>
@@ -134,65 +139,48 @@ export default function RestaurantPage() {
                 </View>
             </View>
 
-            <SearchBar 
-                placeholder="Search menu products" 
-                value={searchText}
-                on_change={handleMenuSearch}
-                on_search={() => {}} 
-            />
+            <SearchBar placeholder="Search menu products" value={searchText} on_change={handleMenuSearch} on_search={() => {}} />
 
             <View style={styles.filterSection}>
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryRow}>
-            {CATEGORIES.map(c => (
-                <TouchableOpacity 
-                    key={c} 
-                    style={[styles.categoryPill, selectedCategory === c && styles.activePill]} 
-                    onPress={() => setSelectedCategory(selectedCategory === c ? "All" : c)}
-                >
-                    <Text style={selectedCategory === c ? styles.activePillText : styles.pillText}>{c}</Text>
-                </TouchableOpacity>
-            ))}
-        </ScrollView>
-
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dietaryRow}>
-                {DIETARY_OPTIONS.map(d => (
-                    <TouchableOpacity 
-                        key={d} 
-                        style={[styles.dietaryPill, selectedDietary.includes(d) && styles.activeDietary]} 
-                        onPress={() => setSelectedDietary(prev => prev.includes(d) ? prev.filter(i => i !== d) : [...prev, d])}
-                    >
-                        <Text style={selectedDietary.includes(d) ? styles.activePillText : styles.pillText}>{d}</Text>
-                    </TouchableOpacity>
-                ))}
-            </ScrollView>
-        </View>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryRow}>
+                    {CATEGORIES.map(c => (
+                        <TouchableOpacity key={c} style={[styles.categoryPill, selectedCategory === c && styles.activePill]} onPress={() => setSelectedCategory(selectedCategory === c ? "All" : c)}>
+                            <Text style={selectedCategory === c ? styles.activePillText : styles.pillText}>{c}</Text>
+                        </TouchableOpacity>
+                    ))}
+                </ScrollView>
+                <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dietaryRow}>
+                    {DIETARY_OPTIONS.map(d => (
+                        <TouchableOpacity key={d} style={[styles.dietaryPill, selectedDietary.includes(d) && styles.activeDietary]} onPress={() => setSelectedDietary(prev => prev.includes(d) ? prev.filter(i => i !== d) : [...prev, d])}>
+                            <Text style={selectedDietary.includes(d) ? styles.activePillText : styles.pillText}>{d}</Text>
+                        </TouchableOpacity>
+                    ))}
+                </ScrollView>
+            </View>
 
             <Text style={styles.sectionTitle}>Menu</Text>
 
-            {/* Add new product (only for restaurant owners*/}
             {user?.role === "restaurant_owner" && user?.id === restaurant?.ownerId && (
-                <TouchableOpacity 
-                    style={styles.addCard} 
-                    onPress={() => navigation.navigate("AddProduct", { restaurantId: id })}
-                >
+                <TouchableOpacity style={styles.addCard} onPress={() => navigation.navigate("AddProduct", { restaurantId: id })}>
                     <Text style={styles.plusIcon}>+</Text>
                     <Text style={styles.addCardText}>Add New Product</Text>
                 </TouchableOpacity>
             )}
-
-            {filteredMenu && filteredMenu.length > 0 ? (
-                filteredMenu.map((item) => (
+            {filteredMenu.length > 0 
+                ? filteredMenu.map((item) => (
                     <ProductCard
                         key={item._id || item.id} 
                         item={item} 
-                        on_add_to_cart={(product) => console.log("Added to cart:", product)} 
                         isLoggedIn={isLoggedIn}
                         isRestaurantOpen={isRestaurantOpen}
+                        restaurantOwnerId={restaurant?.ownerId}
+                        on_add_to_cart={(product) => console.log("Added:", product)}
+                        onEdit={(product) => navigation.navigate("EditProduct", { product })}
+                        onDelete={handleDeleteProduct}
                     />
                 ))
-            ) : (
-                <Text style={{ textAlign: 'center', padding: 20 }}>No items found.</Text>
-            )}
+                : <Text style={{ textAlign: 'center', padding: 20 }}>No items found.</Text>
+            }
         </ScrollView>
     );
 }

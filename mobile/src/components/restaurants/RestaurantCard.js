@@ -74,9 +74,14 @@ export default function RestaurantCard({ restaurant, userLocation, onDelete, use
             </View>
 
             {restaurant.imageUrl ? (
-                <Image source={{ uri: restaurant.imageUrl }} style={styles.image} />
+                <Image 
+                    source={{ uri: restaurant.imageUrl }} 
+                    style={[styles.image, !isOpen && styles.grayscaleImage]} 
+                />
             ) : (
-                <View style={styles.imagePlaceholder}><Text style={styles.imageText}>{restaurant.name?.charAt(0) || "W"}</Text></View>
+                <View style={[styles.imagePlaceholder, !isOpen && styles.grayscaleImage]}>
+                    <Text style={styles.imageText}>{restaurant.name?.charAt(0) || "W"}</Text>
+                </View>
             )}
 
             <View style={[styles.content, !isOpen && styles.grayscaleContent]}>

@@ -1,29 +1,48 @@
 import React from "react";
-import { View, Text, Image, TouchableOpacity } from "react-native";
+import { View, Text, Image, TouchableOpacity, Alert } from "react-native";
+import { useAuth } from "../../context/AuthContext";
 import styles from "./ProductCard.styles";
 
-export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestaurantOpen }) {
+export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestaurantOpen, onEdit, onDelete, restaurantOwnerId }) {
+    const { user } = useAuth();
+    const isOwner = user?.role === "restaurant_owner" && user?.id === restaurantOwnerId;
+
+    const handleDelete = () => {
+        Alert.alert("Delete", "Are you sure you want to delete this product?", [
+            { text: "Cancel", style: "cancel" },
+            { 
+                text: "Delete", 
+                style: "destructive", 
+                onPress: async () => {
+                    await onDelete(item.id || item._id); 
+                } 
+            }
+        ]);
+    };
 
     return (
         <View style={[styles.card, !item.isAvailable && styles.unavailable]}>
-            {/* Status Badge */}
             <View style={[styles.badge, item.isAvailable ? styles.open : styles.closed]}>
                 <Text style={styles.badgeText}>
                     {item.isAvailable ? "AVAILABLE" : "OUT OF STOCK"}
                 </Text>
             </View>
-
-            {/* Image */}
-            {item.imageUrl && (
+            {isOwner && (
+                <View style={styles.actions}>
+                    <TouchableOpacity style={styles.actionButton} onPress={handleDelete}>
+                        <Text style={styles.actionText}>🗑️</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity style={styles.actionButton} onPress={() => onEdit(item)}>
+                        <Text style={styles.actionText}>⚙️</Text>
+                    </TouchableOpacity>
+                </View>
+            )}
+            {item.imageUrl && !item.imageUrl.startsWith('blob:') && (
                 <Image source={{ uri: item.imageUrl }} style={styles.image} />
             )}
-            
             <View style={styles.content}>
                 <Text style={styles.title}>{item.name}</Text>
-                
                 {item.category && <Text style={styles.category}>{item.category}</Text>}
-
-                {/* Dietary Tags */}
                 {item.dietaryInfo?.length > 0 && (
                     <View style={styles.dietaryContainer}>
                         {item.dietaryInfo.map((info, i) => (
@@ -33,9 +52,7 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
                         ))}
                     </View>
                 )}
-
                 <Text style={styles.description} numberOfLines={2}>{item.description}</Text>
-                
                 <View style={styles.footer}>
                     <Text style={styles.price}>₪{item.price}</Text>
                     {item.isAvailable && isLoggedIn && isRestaurantOpen && (

@@ -107,4 +107,10 @@ export default StyleSheet.create({
   actionText: {
     fontSize: 18,
   },
+  grayscaleImage: {
+    opacity: 0.5,
+  },
+  grayscaleContent: {
+    opacity: 0.6,
+  },
 });

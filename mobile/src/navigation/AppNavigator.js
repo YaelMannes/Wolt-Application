@@ -9,6 +9,7 @@ import MainTabs from "./MainTabs";
 import RestaurantDetailsScreen from "../screens/restaurants/RestaurantDetailsScreen";
 import AddRestaurantScreen from "../screens/restaurants/AddRestaurantScreen";
 import EditRestaurantScreen from "../screens/restaurants/EditRestaurantScreen";
+import AddProductScreen from "../screens/products/AddProductScreen";
 
 
 const Stack = createNativeStackNavigator();
@@ -31,6 +32,11 @@ export default function AppNavigator() {
                         name="EditRestaurant" 
                         component={EditRestaurantScreen} 
                         options={{ title: 'Edit Restaurant' }} 
+                    />
+                    <Stack.Screen 
+                        name="AddProduct" 
+                        component={AddProductScreen} 
+                        options={{ title: 'Add New Product' }} 
                     />
                 </>
             ) : (

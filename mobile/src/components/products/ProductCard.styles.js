@@ -90,6 +90,26 @@ export default StyleSheet.create({
         fontSize: 10,
         fontWeight: "bold",
     },
-    open: { backgroundColor: "#4caf50" },
-    closed: { backgroundColor: "#f44336" }
+    open: { 
+        backgroundColor: "#4caf50"
+    },
+    closed: {
+        backgroundColor: "#f44336"
+    },
+    actions: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    flexDirection: 'row',
+    zIndex: 1,
+    },
+    actionButton: {
+        backgroundColor: 'rgba(255, 255, 255, 0.8)',
+        padding: 8,
+        borderRadius: 20,
+        marginLeft: 5,
+    },
+    actionText: {
+        fontSize: 16,
+    },
 });
