@@ -41,7 +41,9 @@ res.status(200).json({
         email: user.email,
         role: user.role,
         image: user.image,
-        geolocation: user.geolocation
+        geolocation: user.geolocation,
+        favoriteRestaurants: user.favoriteRestaurants || [], 
+        favoriteProducts: user.favoriteProducts || []
     }
 });
 };

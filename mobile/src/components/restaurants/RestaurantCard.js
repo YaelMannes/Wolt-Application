@@ -3,16 +3,26 @@ import { View, Text, TouchableOpacity, Image, Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { delete_restaurant } from "../../services/restaurants_service";
 import { calculateDistance } from "../../utils/distanceUtils";
+import { useAuth } from "../../context/AuthContext";
+import { toggle_favorite } from "../../services/restaurants_service";
 import styles from "./RestaurantCard.styles";
 
 export default function RestaurantCard({ restaurant, userLocation, onDelete, user }) {
     const navigation = useNavigation();
+    const { updateUser } = useAuth();
 
     const distance = React.useMemo(() => {
-        if (!userLocation || !restaurant.geolocation) return null;
+        if (!userLocation || !restaurant.geolocation) {
+            return null;
+        }
+
         const uLoc = { lat: parseFloat(userLocation.lat || userLocation.latitude), lng: parseFloat(userLocation.lng || userLocation.longitude) };
         const rLoc = { lat: parseFloat(restaurant.geolocation.lat), lng: parseFloat(restaurant.geolocation.lng) };
-        if (isNaN(uLoc.lat) || isNaN(rLoc.lat)) return null;
+        
+        if (isNaN(uLoc.lat) || isNaN(rLoc.lat)) {
+            return null;
+        }
+
         return calculateDistance(uLoc, rLoc);
     }, [userLocation, restaurant.geolocation]);
 
@@ -29,9 +39,42 @@ export default function RestaurantCard({ restaurant, userLocation, onDelete, use
 
     const isOpen = checkIsOpen(restaurant.openingHours);
     const isOwner = user && user.role === "restaurant_owner" && String(restaurant.ownerId) === String(user.id);
-    const restaurantId = restaurant.id || restaurant._id;
+    const restaurantId = React.useMemo(() => restaurant.id || restaurant._id, [restaurant]);
 
     const handlePress = () => navigation.navigate("RestaurantDetails", { id: restaurantId });
+
+    const [isFavorite, setIsFavorite] = React.useState(
+        user?.favoriteRestaurants?.includes(restaurantId) || false
+    );
+
+    React.useEffect(() => {
+        const isFav = user?.favoriteRestaurants?.includes(restaurantId) || false;
+        setIsFavorite(isFav);
+    }, [user?.favoriteRestaurants, restaurantId]);
+
+
+    const toggleFavorite = async () => {
+        if (!user) {
+            Alert.alert("Error", "Please login to save favorites!");
+            return;
+        }
+
+        const newStatus = !isFavorite;
+        setIsFavorite(newStatus);
+
+        try {
+            const newFavorites = newStatus 
+                ? [...(user.favoriteRestaurants || []), restaurantId]
+                : user.favoriteRestaurants.filter(id => id !== restaurantId);
+            
+            const updatedUser = await toggle_favorite(user.id, newFavorites);
+            
+            updateUser(updatedUser);
+        } catch (err) {
+            setIsFavorite(!newStatus);
+            Alert.alert("Error", "Failed to update favorites.");
+        }
+    };
 
     const handleDelete = async () => {
         Alert.alert("Delete", "Are you sure you want to delete this restaurant?", [
@@ -58,6 +101,9 @@ export default function RestaurantCard({ restaurant, userLocation, onDelete, use
             </View>
 
             <View style={styles.actions}>
+                <TouchableOpacity style={styles.actionButton} onPress={toggleFavorite}>
+                    <Text style={styles.actionText}>{isFavorite ? "❤️" : "🤍"}</Text>
+                </TouchableOpacity>
                 {isOwner && (
                     <>
                         <TouchableOpacity style={styles.actionButton} onPress={handleDelete}>
