@@ -3,7 +3,7 @@ import { View, Text, Image, TouchableOpacity } from "react-native";
 import styles from "./ProductCard.styles";
 
 export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestaurantOpen }) {
-    
+
     return (
         <View style={[styles.card, !item.isAvailable && styles.unavailable]}>
             {/* Status Badge */}

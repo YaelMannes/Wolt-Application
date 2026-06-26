@@ -1,9 +1,11 @@
 import { StyleSheet } from "react-native";
+// ודא שאתה מייבא את קובץ ה-theme המשותף שלך
+import { colors, radius, spacing } from "../../styles/theme";
 
 export default StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: "#f9f9f9",
+        backgroundColor: colors.background,
     },
     woltRestaurantCard: {
         backgroundColor: "#ffffff",
@@ -30,7 +32,7 @@ export default StyleSheet.create({
     title: {
         fontSize: 28,
         fontWeight: "800",
-        color: "#333",
+        color: colors.text,
         marginBottom: 8,
     },
     cuisineText: {
@@ -52,7 +54,7 @@ export default StyleSheet.create({
         marginBottom: 8,
     },
     tagText: {
-        color: "#009de0",
+        color: colors.primary,
         fontSize: 12,
         fontWeight: "bold",
         textTransform: "uppercase",
@@ -71,9 +73,55 @@ export default StyleSheet.create({
     },
     sectionTitle: {
         fontSize: 22,
-        fontWeight: "700",
+        fontWeight: "900",
         marginHorizontal: 20,
         marginBottom: 10,
-        color: "#333",
+        color: colors.text,
+    },
+    filterSection: {
+        marginTop: 20,
+        marginBottom: 10,
+    },
+    categoryRow: {
+        paddingHorizontal: 16,
+        marginBottom: 12,
+    },
+    dietaryRow: {
+        paddingHorizontal: 16,
+        marginBottom: 20,
+    },
+    categoryPill: {
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 999,
+        paddingHorizontal: 18,
+        paddingVertical: 10,
+        marginHorizontal: 5,
+    },
+    dietaryPill: {
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.border,
+        borderRadius: 999,
+        paddingHorizontal: 18,
+        paddingVertical: 10,
+        marginHorizontal: 5,
+    },
+    activePill: {
+        backgroundColor: colors.primary,
+        borderColor: colors.primary,
+    },
+    activeDietary: {
+        backgroundColor: "#ff9f1c",
+        borderColor: "#ff9f1c",
+    },
+    pillText: {
+        fontWeight: "800",
+        color: colors.text,
+    },
+    activePillText: {
+        color: "#ffffff",
+        fontWeight: "bold",
     }
 });

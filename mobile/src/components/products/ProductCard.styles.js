@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { colors } from "../../styles/theme";
 
 export default StyleSheet.create({
     card: {
@@ -66,7 +67,7 @@ export default StyleSheet.create({
         fontWeight: "900",
     },
     addButton: {
-        backgroundColor: "#009de0",
+        backgroundColor: colors.primary,
         paddingHorizontal: 20,
         paddingVertical: 8,
         borderRadius: 20,
