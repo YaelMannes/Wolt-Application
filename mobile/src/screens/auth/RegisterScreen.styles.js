@@ -126,7 +126,67 @@ const styles = StyleSheet.create({
 
     location_box: {
         flex: 1
-    }
+    },
+
+    phone_input_box: {
+        flex: 1
+    },
+
+    prefix_button: {
+        width: 95,
+        height: 52,
+        borderRadius: 12,
+        borderWidth: 1,
+        borderColor: colors.border,
+        backgroundColor: colors.background,
+        alignItems: "center",
+        justifyContent: "center",
+        marginBottom: spacing.sm
+    },
+
+    prefix_button_text: {
+        color: colors.text,
+        fontWeight: "700"
+    },
+
+    modal_overlay: {
+        flex: 1,
+        backgroundColor: "rgba(0, 0, 0, 0.35)",
+        justifyContent: "center",
+        alignItems: "center"
+    },
+
+    prefix_modal: {
+        width: 180,
+        backgroundColor: colors.surface,
+        borderRadius: radius.lg,
+        padding: spacing.sm
+    },
+
+    prefix_option: {
+        paddingVertical: spacing.sm,
+        alignItems: "center"
+    },
+
+    prefix_option_text: {
+        color: colors.text,
+        fontSize: typography.body,
+        fontWeight: "700"
+    },
+
+inline_arrows: {
+    position: "absolute",
+    right: 14,
+    top: 13,
+    gap: 3
+},
+
+inline_arrow_text: {
+    color: colors.text_muted,
+    fontSize: 16,
+    fontWeight: "900"
+}
+
 });
 
 export default styles;

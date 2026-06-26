@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, Image, ScrollView, Pressable } from "react-native";
+import { View, Text, Image, ScrollView, Pressable, Modal, Alert } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 
 import AppInput from "../../components/common/AppInput";
@@ -7,6 +7,7 @@ import AppButton from "../../components/common/AppButton";
 import { register_user } from "../../services/auth_service";
 import { is_valid_email, is_valid_password } from "../../utils/validators";
 import styles from "./RegisterScreen.styles";
+
 
 const USER_ROLES = ["regular", "restaurant_owner"];
 const PHONE_PREFIXES = ["050", "052", "053", "054", "055", "056", "057", "058", "059"];
@@ -30,6 +31,7 @@ export default function RegisterScreen({ navigation }) {
     });
 
     const [error, set_error] = useState("");
+    const [is_prefix_modal_open, set_is_prefix_modal_open] = useState(false);
 
     function update_field(field, value) {
         set_form({ ...form, [field]: value });
@@ -45,24 +47,81 @@ export default function RegisterScreen({ navigation }) {
         });
     }
 
-    async function pick_image() {
-        const result = await ImagePicker.launchImageLibraryAsync({
-            allowsEditing: true,
-            quality: 0.5,
-            base64: true
-        });
+    function change_geolocation(field, amount) {
+    const current_value = Number(form.geolocation[field]) || 0;
 
-        if (!result.canceled) {
-            const asset = result.assets[0];
-            update_field(
-                "image",
-                asset.base64
-                    ? `data:image/jpeg;base64,${asset.base64}`
-                    : asset.uri
-            );
+    set_form({
+        ...form,
+        geolocation: {
+            ...form.geolocation,
+            [field]: String(current_value + amount)
         }
+    });
+}
+
+function pick_image() {
+    Alert.alert(
+        "Choose profile image",
+        "Where do you want to choose the image from?",
+        [
+            {
+                text: "Gallery",
+                onPress: pick_image_from_gallery
+            },
+            {
+                text: "Camera",
+                onPress: pick_image_from_camera
+            },
+            {
+                text: "Cancel",
+                style: "cancel"
+            }
+        ]
+    );
+}
+
+async function pick_image_from_gallery() {
+    const result = await ImagePicker.launchImageLibraryAsync({
+        allowsEditing: true,
+        quality: 0.5,
+        base64: true
+    });
+
+    if (!result.canceled) {
+        const asset = result.assets[0];
+        update_field(
+            "image",
+            asset.base64
+                ? `data:image/jpeg;base64,${asset.base64}`
+                : asset.uri
+        );
+    }
+}
+
+async function pick_image_from_camera() {
+    const permission = await ImagePicker.requestCameraPermissionsAsync();
+
+    if (!permission.granted) {
+        set_error("Camera permission is required.");
+        return;
     }
 
+    const result = await ImagePicker.launchCameraAsync({
+        allowsEditing: true,
+        quality: 0.5,
+        base64: true
+    });
+
+    if (!result.canceled) {
+        const asset = result.assets[0];
+        update_field(
+            "image",
+            asset.base64
+                ? `data:image/jpeg;base64,${asset.base64}`
+                : asset.uri
+        );
+    }
+}
     function validate_form() {
         if (!form.username.trim()) {
             return "Username is required.";
@@ -172,7 +231,11 @@ export default function RegisterScreen({ navigation }) {
                     </View>
                 )}
 
-                <AppButton title="Choose Profile Image" variant="secondary" onPress={pick_image} />
+            <AppButton
+                title="Choose Profile Image"
+                variant="secondary"
+                onPress={pick_image}
+            />
             </View>
 
             <View style={styles.form_card}>
@@ -213,43 +276,55 @@ export default function RegisterScreen({ navigation }) {
                     ))}
                 </View>
 
-                <Text style={styles.input_label}>Phone Number</Text>
 
-                <Text style={styles.input_label}>Phone Prefix</Text>
+            <Text style={styles.input_label}>Phone Number</Text>
 
-                <View style={styles.selection_container}>
-                    {PHONE_PREFIXES.map((prefix) => (
-                        <Pressable
-                            key={prefix}
-                            style={[
-                                styles.selection_button,
-                                form.phone_prefix === prefix && styles.selection_button_active
-                            ]}
-                            onPress={() => update_field("phone_prefix", prefix)}
-                        >
-                            <Text
-                                style={[
-                                    styles.selection_button_text,
-                                    form.phone_prefix === prefix && styles.selection_button_text_active
-                                ]}
-                            >
-                                {prefix}
-                            </Text>
-                        </Pressable>
-                    ))}
+            <View style={styles.phone_row}>
+                <Pressable
+                    style={styles.prefix_button}
+                    onPress={() => set_is_prefix_modal_open(true)}
+                >
+                    <Text style={styles.prefix_button_text}>{form.phone_prefix} ▼</Text>
+                </Pressable>
+
+                <View style={styles.phone_input_box}>
+                    <AppInput
+                        placeholder="XXXXXXX"
+                        value={form.phone_number}
+                        onChangeText={(value) =>
+                            update_field("phone_number", value.replace(/\D/g, "").slice(0, 7))
+                        }
+                        keyboardType="number-pad"
+                        maxLength={7}
+                    />
                 </View>
+            </View>
 
-                <Text style={styles.input_label}>Phone Number</Text>
-
-                <AppInput
-                    placeholder="XXXXXXX"
-                    value={form.phone_number}
-                    onChangeText={(value) =>
-                        update_field("phone_number", value.replace(/\D/g, "").slice(0, 7))
-                    }
-                    keyboardType="number-pad"
-                    maxLength={7}
-                />
+            <Modal
+                visible={is_prefix_modal_open}
+                transparent
+                animationType="fade"
+            >
+                <Pressable
+                    style={styles.modal_overlay}
+                    onPress={() => set_is_prefix_modal_open(false)}
+                >
+                    <View style={styles.prefix_modal}>
+                        {PHONE_PREFIXES.map((prefix) => (
+                            <Pressable
+                                key={prefix}
+                                style={styles.prefix_option}
+                                onPress={() => {
+                                    update_field("phone_prefix", prefix);
+                                    set_is_prefix_modal_open(false);
+                                }}
+                            >
+                                <Text style={styles.prefix_option_text}>{prefix}</Text>
+                            </Pressable>
+                        ))}
+                    </View>
+                </Pressable>
+            </Modal>
 
                 <AppInput
                     placeholder="Address"
@@ -258,7 +333,7 @@ export default function RegisterScreen({ navigation }) {
                 />
 
                 <AppInput
-                    placeholder="Email"
+                    placeholder="name@example.com"
                     value={form.email}
                     onChangeText={(v) => update_field("email", v)}
                     keyboardType="email-address"
@@ -283,25 +358,44 @@ export default function RegisterScreen({ navigation }) {
                     secureTextEntry
                 />
 
-                <View style={styles.location_row}>
-                    <View style={styles.location_box}>
-                        <AppInput
-                            placeholder="Latitude"
-                            value={form.geolocation.lat}
-                            onChangeText={(v) => update_geolocation("lat", v)}
-                            keyboardType="numeric"
-                        />
-                    </View>
+            <View style={styles.location_row}>
+                <View style={styles.location_box}>
+                    <AppInput
+                        placeholder="Latitude"
+                        value={form.geolocation.lat}
+                        onChangeText={(v) => update_geolocation("lat", v)}
+                        keyboardType="numeric"
+                    />
 
-                    <View style={styles.location_box}>
-                        <AppInput
-                            placeholder="Longitude"
-                            value={form.geolocation.lng}
-                            onChangeText={(v) => update_geolocation("lng", v)}
-                            keyboardType="numeric"
-                        />
+                    <View style={styles.inline_arrows}>
+                        <Pressable onPress={() => change_geolocation("lat", 1)}>
+                            <Text style={styles.inline_arrow_text}>▲</Text>
+                        </Pressable>
+                        <Pressable onPress={() => change_geolocation("lat", -1)}>
+                            <Text style={styles.inline_arrow_text}>▼</Text>
+                        </Pressable>
                     </View>
                 </View>
+
+                <View style={styles.location_box}>
+                    <AppInput
+                        placeholder="Longitude"
+                        value={form.geolocation.lng}
+                        onChangeText={(v) => update_geolocation("lng", v)}
+                        keyboardType="numeric"
+                    />
+
+                    <View style={styles.inline_arrows}>
+                        <Pressable onPress={() => change_geolocation("lng", 1)}>
+                            <Text style={styles.inline_arrow_text}>▲</Text>
+                        </Pressable>
+                        <Pressable onPress={() => change_geolocation("lng", -1)}>
+                            <Text style={styles.inline_arrow_text}>▼</Text>
+                        </Pressable>
+                    </View>
+                </View>
+            </View>
+
 
                 {error ? <Text style={styles.error}>{error}</Text> : null}
 
