@@ -38,3 +38,12 @@ export async function delete_restaurant(restaurant_id) {
         method: "DELETE"
     });
 }
+
+// Toggle favorites
+export async function toggle_favorite(userId, favorites) {
+    return api_request(`/users/${userId}/favorites`, {
+        method: "PATCH",
+        body: JSON.stringify({ favoriteRestaurants: favorites }),
+        headers: { 'Content-Type': 'application/json' }
+    });
+}

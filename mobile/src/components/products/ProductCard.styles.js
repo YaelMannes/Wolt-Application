@@ -1,4 +1,5 @@
 import { StyleSheet } from "react-native";
+import { colors } from "../../styles/theme";
 
 export default StyleSheet.create({
     card: {
@@ -30,7 +31,7 @@ export default StyleSheet.create({
     },
     category: {
         fontSize: 11,
-        color: "#0277bd",
+        color:  colors.primary,
         fontWeight: "bold",
         textTransform: "uppercase",
         marginBottom: 8,
@@ -66,7 +67,7 @@ export default StyleSheet.create({
         fontWeight: "900",
     },
     addButton: {
-        backgroundColor: "#009de0",
+        backgroundColor: colors.primary,
         paddingHorizontal: 20,
         paddingVertical: 8,
         borderRadius: 20,
@@ -89,6 +90,52 @@ export default StyleSheet.create({
         fontSize: 10,
         fontWeight: "bold",
     },
-    open: { backgroundColor: "#4caf50" },
-    closed: { backgroundColor: "#f44336" }
+    open: { 
+        backgroundColor: "#4caf50"
+    },
+    closed: {
+        backgroundColor: "#f44336"
+    },
+    actions: {
+    position: 'absolute',
+    top: 10,
+    right: 10,
+    flexDirection: 'row',
+    zIndex: 1,
+    },
+    actionButton: {
+        backgroundColor: 'rgba(255, 255, 255, 0.8)',
+        padding: 8,
+        borderRadius: 20,
+        marginLeft: 5,
+    },
+    actionText: {
+        fontSize: 16,
+    },
+    grayscaleCard: {
+        opacity: 0.7,
+        backgroundColor: '#f5f5f5',
+    },
+    grayscaleImage: {
+        opacity: 0.6,
+    },
+    grayscaleContent: {
+        opacity: 0.8,
+    },
+    categoryBadge: {
+        alignSelf: "flex-start",
+        backgroundColor: "#e1f5fe",
+        borderColor: "#b2ebf2",
+        borderWidth: 1,
+        paddingVertical: 3,
+        paddingHorizontal: 10,
+        borderRadius: 12,
+        marginBottom: 8,
+    },
+    categoryText: {
+        fontSize: 11,
+        fontWeight: "600",
+        color: colors.primary,
+        textTransform: "uppercase",
+    },
 });

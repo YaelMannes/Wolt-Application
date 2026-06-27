@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { View, Text } from "react-native";
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import AppInput from "../../components/common/AppInput";
 import AppButton from "../../components/common/AppButton";
 import { login_user } from "../../services/auth_service";
@@ -22,6 +23,11 @@ export default function LoginScreen({ navigation }) {
             }
 
             const data = await login_user(username, password);
+
+            if (data.token) {
+                await AsyncStorage.setItem('token', data.token);
+            }
+
             login(data);
         } catch (err) {
             set_error(err.message);

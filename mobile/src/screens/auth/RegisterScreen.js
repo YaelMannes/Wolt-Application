@@ -300,28 +300,23 @@ async function pick_image_from_camera() {
                 </View>
             </View>
 
-            <Modal
-                visible={is_prefix_modal_open}
-                transparent
-                animationType="fade"
-            >
-                <Pressable
-                    style={styles.modal_overlay}
-                    onPress={() => set_is_prefix_modal_open(false)}
-                >
-                    <View style={styles.prefix_modal}>
-                        {PHONE_PREFIXES.map((prefix) => (
-                            <Pressable
-                                key={prefix}
-                                style={styles.prefix_option}
-                                onPress={() => {
-                                    update_field("phone_prefix", prefix);
-                                    set_is_prefix_modal_open(false);
-                                }}
-                            >
-                                <Text style={styles.prefix_option_text}>{prefix}</Text>
-                            </Pressable>
-                        ))}
+            <Modal visible={is_prefix_modal_open} transparent animationType="slide">
+                <Pressable style={styles.modal_overlay} onPress={() => set_is_prefix_modal_open(false)}>
+                    <View style={[styles.prefix_modal, { backgroundColor: 'white', padding: 20, borderRadius: 10, width: '80%', maxHeight: '60%' }]}>
+                        <ScrollView>
+                            {PHONE_PREFIXES.map((prefix) => (
+                                <Pressable
+                                    key={prefix}
+                                    style={{ paddingVertical: 15, borderBottomWidth: 1, borderBottomColor: '#eee' }}
+                                    onPress={() => {
+                                        update_field("phone_prefix", prefix);
+                                        set_is_prefix_modal_open(false);
+                                    }}
+                                >
+                                    <Text style={{ fontSize: 18, textAlign: 'center' }}>{prefix}</Text>
+                                </Pressable>
+                            ))}
+                        </ScrollView>
                     </View>
                 </Pressable>
             </Modal>
