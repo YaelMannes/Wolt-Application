@@ -18,23 +18,28 @@ async function api_request(path, options = {}) {
         headers
     });
 
-// Read response as text first.
-const text = await response.text();
+    if (response.status === 401) {
+        localStorage.removeItem("token");
+        throw new Error("Unauthorized - Please login again");
+    }
 
-let data = null;
+    // Read response as text first.
+    const text = await response.text();
 
-try {
-    data = text ? JSON.parse(text) : null;
-} catch {
-    console.error("Server returned non-JSON response:", text);
-    throw new Error("Server error. Please try again.");
-}
+    let data = null;
 
-if (!response.ok) {
-    throw new Error(data?.error || "API request failed");
-}
+    try {
+        data = text ? JSON.parse(text) : null;
+    } catch {
+        console.error("Server returned non-JSON response:", text);
+        throw new Error("Server error. Please try again.");
+    }
 
-return data;
+    if (!response.ok) {
+        throw new Error(data?.error || "API request failed");
+    }
+
+    return data;
 }
 
 export default api_request;

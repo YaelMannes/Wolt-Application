@@ -40,7 +40,10 @@ res.status(200).json({
         address: user.address,
         email: user.email,
         role: user.role,
-        image: user.image
+        image: user.image,
+        geolocation: user.geolocation,
+        favoriteRestaurants: user.favoriteRestaurants || [], 
+        favoriteProducts: user.favoriteProducts || []
     }
 });
 };

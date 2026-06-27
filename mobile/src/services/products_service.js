@@ -34,3 +34,13 @@ export async function delete_product(restaurant_id, product_id) {
         method: "DELETE"
     });
 }
+
+// Toggle favorites products
+// services/products_service.js
+export async function toggle_favorite_product(userId, favoriteProducts) {
+    return await api_request(`/users/${userId}/favorites`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ favoriteProducts })
+    });
+}
