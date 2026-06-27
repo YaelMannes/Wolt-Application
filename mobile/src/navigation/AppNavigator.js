@@ -22,7 +22,7 @@ export default function AppNavigator() {
         <Stack.Navigator screenOptions={styles.screen_options}>
             {user ? (
                 <>
-                    <Stack.Screen name="Main" component={MainTabs} options={styles.hidden_header} />
+                    <Stack.Screen name="Home" component={MainTabs} options={styles.hidden_header} />
                     <Stack.Screen name="RestaurantDetails" component={RestaurantDetailsScreen} />
                     <Stack.Screen 
                         name="AddRestaurant" 

@@ -77,7 +77,11 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
 
             {item.imageUrl && (
                 <Image 
-                    source={{ uri: item.imageUrl }} 
+                    source={{ 
+                        uri: item.imageUrl.startsWith('blob:') 
+                            ? item.imageUrl.replace('blob:', 'file://')
+                            : item.imageUrl 
+                    }} 
                     style={[styles.image, !item.isAvailable && styles.grayscaleImage]}
                     onError={(e) => console.log("Image load error:", e.nativeEvent.error)}
                 />
