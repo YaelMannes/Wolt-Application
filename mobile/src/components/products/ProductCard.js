@@ -1,11 +1,41 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { View, Text, Image, TouchableOpacity, Alert } from "react-native";
 import { useAuth } from "../../context/AuthContext";
+import { toggle_favorite_product } from "../../services/products_service";
 import styles from "./ProductCard.styles";
 
 export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestaurantOpen, onEdit, onDelete, restaurantOwnerId }) {
-    const { user } = useAuth();
+    const { user, updateUser } = useAuth();
+    const productId = item.id || item._id;
     const isOwner = user?.role === "restaurant_owner" && user?.id === restaurantOwnerId;
+
+    const [isFavorite, setIsFavorite] = useState(user?.favoriteProducts?.includes(productId) || false);
+
+    useEffect(() => {
+        setIsFavorite(user?.favoriteProducts?.includes(productId) || false);
+    }, [user?.favoriteProducts, productId]);
+
+    const toggleFavorite = async () => {
+        if (!user) {
+            Alert.alert("Error", "Please login to save products!");
+            return;
+        }
+
+        const newStatus = !isFavorite;
+        setIsFavorite(newStatus);
+
+        const newFavorites = newStatus 
+            ? [...(user.favoriteProducts || []), productId]
+            : user.favoriteProducts.filter(id => id !== productId);
+        
+        try {
+            const updatedUser = await toggle_favorite_product(user.id, newFavorites);
+            updateUser(updatedUser);
+        } catch (err) {
+            setIsFavorite(!newStatus);
+            Alert.alert("Error", "Failed to update favorites.");
+        }
+    };
 
     const handleDelete = () => {
         Alert.alert("Delete", "Are you sure you want to delete this product?", [
@@ -21,22 +51,30 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
     };
 
     return (
-        <View style={[styles.card, !item.isAvailable && styles.grayscaleCard]}>           
+        <View style={[styles.card, !item.isAvailable && styles.grayscaleCard]}>        
             <View style={[styles.badge, item.isAvailable ? styles.open : styles.closed]}>
                 <Text style={styles.badgeText}>
                     {item.isAvailable ? "AVAILABLE" : "OUT OF STOCK"}
                 </Text>
             </View>
-            {isOwner && (
-                <View style={styles.actions}>
-                    <TouchableOpacity style={styles.actionButton} onPress={handleDelete}>
-                        <Text style={styles.actionText}>🗑️</Text>
-                    </TouchableOpacity>
-                    <TouchableOpacity style={styles.actionButton} onPress={() => onEdit(item)}>
-                        <Text style={styles.actionText}>⚙️</Text>
-                    </TouchableOpacity>
-                </View>
-            )}
+
+            <View style={styles.actions}>
+                <TouchableOpacity style={styles.actionButton} onPress={toggleFavorite}>
+                    <Text style={styles.actionText}>{isFavorite ? "❤️" : "🤍"}</Text>
+                </TouchableOpacity>
+                
+                {isOwner && (
+                    <>
+                        <TouchableOpacity style={styles.actionButton} onPress={handleDelete}>
+                            <Text style={styles.actionText}>🗑️</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity style={styles.actionButton} onPress={() => onEdit(item)}>
+                            <Text style={styles.actionText}>⚙️</Text>
+                        </TouchableOpacity>
+                    </>
+                )}
+            </View>
+
             {item.imageUrl && (
                 <Image 
                     source={{ uri: item.imageUrl }} 
@@ -44,6 +82,7 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
                     onError={(e) => console.log("Image load error:", e.nativeEvent.error)}
                 />
             )}
+
             <View style={[styles.content, !item.isAvailable && styles.grayscaleContent]}>
                 <Text style={styles.title}>{item.name}</Text>
                 

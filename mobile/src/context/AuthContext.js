@@ -7,6 +7,7 @@ export function AuthProvider({ children }) {
     const [token, set_token] = useState(null);
 
     function login(auth_data) {
+        console.log("Saving user to Context:", auth_data.user);
         set_user(auth_data.user);
         set_token(auth_data.token);
     }
