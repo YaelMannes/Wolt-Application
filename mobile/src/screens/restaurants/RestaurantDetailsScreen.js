@@ -6,6 +6,7 @@ import ProductCard from "../../components/products/ProductCard";
 import { useNavigation, useRoute, useFocusEffect } from "@react-navigation/native";
 import SearchBar from "../../components/common/SearchBar";
 import { useAuth } from "../../context/AuthContext";
+import { add_to_cart } from "../../services/cart_service";
 import styles from "./RestaurantDetailsScreen.styles";
 
 export default function RestaurantPage() {
@@ -182,7 +183,10 @@ export default function RestaurantPage() {
                         isLoggedIn={isLoggedIn}
                         isRestaurantOpen={isRestaurantOpen}
                         restaurantOwnerId={restaurant?.ownerId}
-                        on_add_to_cart={(product) => console.log("Added:", product)}
+                        on_add_to_cart={async (product) => {
+                            await add_to_cart({ ...product, restaurant_id: id });
+                            Alert.alert("Added!", `${product.name} added to cart.`);
+                        }}
                         onEdit={handleEditProduct}
                         onDelete={handleDeleteProduct}
                     />
