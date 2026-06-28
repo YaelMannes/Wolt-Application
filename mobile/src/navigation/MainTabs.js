@@ -1,5 +1,6 @@
 import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { Ionicons } from "@expo/vector-icons"; 
 import styles from "./MainTabs.styles";
 
@@ -7,17 +8,30 @@ import HomeScreen from "../screens/home/HomeScreen";
 import CartScreen from "../screens/cart/CartScreen";
 import OrdersScreen from "../screens/orders/OrdersScreen";
 import ProfileScreen from "../screens/profile/ProfileScreen";
+import RestaurantDetailsScreen from "../screens/restaurants/RestaurantDetailsScreen";
+
+const Tab = createBottomTabNavigator();
+const HomeStack = createNativeStackNavigator();
+
+function HomeStackScreen() {
+  return (
+    <HomeStack.Navigator>
+            <HomeStack.Screen name="HomeMain" component={HomeScreen} options={{ headerShown: false }} />
+            <HomeStack.Screen name="RestaurantDetails" component={RestaurantDetailsScreen} options={{ title: 'Restaurant' }} />
+        </HomeStack.Navigator>
+    );
+}
 
 export default function MainTabs() {
-    
-    const Tab = createBottomTabNavigator();
 
     return (
         <Tab.Navigator screenOptions={styles.screen_options}>
             <Tab.Screen 
                 name="Home" 
-                component={HomeScreen} 
-                options={{ tabBarIcon: ({ color }) => <Ionicons name="home" size={26} color={color} /> }} 
+                component={HomeStackScreen} 
+                options={{ tabBarIcon: ({ color }) => <Ionicons name="home" size={26} color={color} />,
+                headerShown: false
+                }} 
             />
             <Tab.Screen 
                 name="Cart" 
