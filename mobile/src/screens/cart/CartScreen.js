@@ -71,7 +71,12 @@ export default function CartScreen() {
                         </View>
                         <AppButton 
                             title="Checkout" 
-                            onPress={() => navigation.navigate("Checkout", { cartItems, total_price: total })} 
+                            onPress={() => navigation.navigate("Checkout", { 
+                                cart_items: cartItems, 
+                                restaurant_id: cartItems[0]?.restaurant_id,
+                                total_price: total, 
+                                delivery_fee: DELIVERY_FEE 
+                            })} 
                         />
                     </View>
                 </>

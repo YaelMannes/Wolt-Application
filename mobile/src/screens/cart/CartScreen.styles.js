@@ -130,6 +130,13 @@ const styles = StyleSheet.create({
         fontSize: typography.subtitle, 
         fontWeight: "900", 
         color: colors.primary_dark 
-    } 
+    }, 
+    container: {
+        flex: 1,
+        paddingBottom: 100, 
+    },
+    contentContainerStyle: {
+        paddingBottom: 100,
+    }
 }); 
 export default styles;

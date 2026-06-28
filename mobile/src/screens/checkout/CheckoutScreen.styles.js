@@ -116,6 +116,31 @@ const styles = StyleSheet.create({
         fontSize: typography.small, 
         color: "#fff", 
         fontWeight: "700" 
-    } 
+    },
+    input: {
+        backgroundColor: '#F8F9FA', // אפור בהיר מאוד (וולט סטייל)
+    borderWidth: 0, // הסרת גבולות חדים
+    borderRadius: radius.md,
+    padding: spacing.md,
+    fontSize: 16,
+    color: colors.text,
+    marginBottom: spacing.md,
+    },
+    summary_card: {
+        backgroundColor: '#fff',
+        borderRadius: radius.xl,
+        padding: spacing.lg,
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 2 },
+        shadowOpacity: 0.05,
+        shadowRadius: 10,
+        elevation: 3,
+        marginBottom: spacing.xl,
+    },
+    divider: {
+        height: 1,
+        backgroundColor: colors.border,
+        marginVertical: spacing.sm,
+    }
 }); 
 export default styles;

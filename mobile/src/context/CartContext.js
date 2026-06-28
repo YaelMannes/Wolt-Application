@@ -30,10 +30,15 @@ export const CartProvider = ({ children }) => {
         await refreshCart();
     };
 
+    const clearCart = async () => {
+        await cartService.clear_cart();
+        setCartItems([]);
+    };
+
     return (
-        <CartContext.Provider value={{ cartItems, addToCart, updateQuantity, removeFromCart }}>
-            {children}
-        </CartContext.Provider>
+    <CartContext.Provider value={{ cartItems, addToCart, updateQuantity, removeFromCart, clearCart }}>
+        {children}
+    </CartContext.Provider>
     );
 };
 

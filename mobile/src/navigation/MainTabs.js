@@ -10,9 +10,20 @@ import CartScreen from "../screens/cart/CartScreen";
 import OrdersScreen from "../screens/orders/OrdersScreen";
 import ProfileScreen from "../screens/profile/ProfileScreen";
 import RestaurantDetailsScreen from "../screens/restaurants/RestaurantDetailsScreen";
+import CheckoutScreen from "../screens/checkout/CheckoutScreen";
 
 const Tab = createBottomTabNavigator();
 const HomeStack = createNativeStackNavigator();
+const CartStack = createNativeStackNavigator();
+
+function CartStackScreen() {
+  return (
+    <CartStack.Navigator>
+      <CartStack.Screen name="CartMain" component={CartScreen} options={{ headerShown: false }} />
+      <CartStack.Screen name="Checkout" component={CheckoutScreen} />
+    </CartStack.Navigator>
+  );
+}
 
 function HomeStackScreen() {
   return (
@@ -38,7 +49,7 @@ export default function MainTabs() {
             />
             <Tab.Screen 
                 name="Cart" 
-                component={CartScreen} 
+                component={CartStackScreen} 
                 options={{ tabBarIcon: ({ color }) => <Ionicons name="cart" size={26} color={color} />,
                             tabBarBadge: totalItems > 0 ? totalItems : null,
                             tabBarBadgeKey: totalItems

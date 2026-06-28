@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useCallback } from "react";
-import { View, Text, Image, ScrollView, ActivityIndicator, TouchableOpacity, Alert } from "react-native";
+import { View, Text, Image, ScrollView, ActivityIndicator, TouchableOpacity, Alert, Platform } from "react-native";
 import { get_restaurant_by_id } from "../../services/restaurants_service";
 import { get_products_by_restaurant, delete_product } from "../../services/products_service";
 import ProductCard from "../../components/products/ProductCard";
@@ -31,11 +31,16 @@ export default function RestaurantPage() {
     const { user } = useAuth();
     const isLoggedIn = !!user;
 
-    const handleAdd = (product) => {
-        addToCart(product);
-        Alert.alert("Added to Cart", `${product.name} has been added to your cart!`,
-            [{ text: "OK" }]
-        );
+    const handleAdd = async (product) => {
+        await addToCart({ 
+            ...product, 
+            restaurant_id: restaurant?.id || restaurant?._id?.toString()
+        });
+        if (Platform.OS === "web") {
+            window.alert(`${product.name} added to cart!`);
+        } else {
+            Alert.alert("Added!", `${product.name} added to cart.`);
+        }
     };
     
     const fetchRestaurantProducts = async () => {
@@ -192,10 +197,7 @@ export default function RestaurantPage() {
                         isLoggedIn={isLoggedIn}
                         isRestaurantOpen={isRestaurantOpen}
                         restaurantOwnerId={restaurant?.ownerId}
-                        on_add_to_cart={async (product) => {
-                            await addToCart({ ...product, restaurant_id: id });
-                            Alert.alert("Added!", `${product.name} added to cart.`);
-                        }}
+                        on_add_to_cart={handleAdd}
                         onEdit={handleEditProduct}
                         onDelete={handleDeleteProduct}
                     />
