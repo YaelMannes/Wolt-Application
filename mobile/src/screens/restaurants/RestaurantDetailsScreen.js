@@ -8,11 +8,13 @@ import SearchBar from "../../components/common/SearchBar";
 import { useAuth } from "../../context/AuthContext";
 import { add_to_cart } from "../../services/cart_service";
 import styles from "./RestaurantDetailsScreen.styles";
+import { useCart } from "../../context/CartContext";
 
 export default function RestaurantPage() {
     const navigation = useNavigation();
     const route = useRoute();
     const { id } = route.params;
+    const { addToCart } = useCart();
 
     const CATEGORIES = ["All", "Appetizers", "Breakfast", "Main Course", "Soups", "Dessert", "Salads", "Drinks", "Alcoholic Beverages", "Sushi", "Combo"];
     const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free", "Special"];
@@ -28,6 +30,13 @@ export default function RestaurantPage() {
 
     const { user } = useAuth();
     const isLoggedIn = !!user;
+
+    const handleAdd = (product) => {
+        addToCart(product);
+        Alert.alert("Added to Cart", `${product.name} has been added to your cart!`,
+            [{ text: "OK" }]
+        );
+    };
     
     const fetchRestaurantProducts = async () => {
         try {
@@ -184,7 +193,7 @@ export default function RestaurantPage() {
                         isRestaurantOpen={isRestaurantOpen}
                         restaurantOwnerId={restaurant?.ownerId}
                         on_add_to_cart={async (product) => {
-                            await add_to_cart({ ...product, restaurant_id: id });
+                            await addToCart({ ...product, restaurant_id: id });
                             Alert.alert("Added!", `${product.name} added to cart.`);
                         }}
                         onEdit={handleEditProduct}

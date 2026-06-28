@@ -2,6 +2,7 @@ import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import { Ionicons } from "@expo/vector-icons"; 
+import { useCart } from "../context/CartContext";
 import styles from "./MainTabs.styles";
 
 import HomeScreen from "../screens/home/HomeScreen";
@@ -23,6 +24,8 @@ function HomeStackScreen() {
 }
 
 export default function MainTabs() {
+    const { cartItems } = useCart();
+    const totalItems = cartItems.reduce((sum, item) => sum + item.quantity, 0);
 
     return (
         <Tab.Navigator screenOptions={styles.screen_options}>
@@ -36,7 +39,10 @@ export default function MainTabs() {
             <Tab.Screen 
                 name="Cart" 
                 component={CartScreen} 
-                options={{ tabBarIcon: ({ color }) => <Ionicons name="cart" size={26} color={color} /> }} 
+                options={{ tabBarIcon: ({ color }) => <Ionicons name="cart" size={26} color={color} />,
+                            tabBarBadge: totalItems > 0 ? totalItems : null,
+                            tabBarBadgeKey: totalItems
+                        }} 
             />
             <Tab.Screen 
                 name="Orders" 
