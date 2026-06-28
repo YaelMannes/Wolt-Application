@@ -66,8 +66,8 @@ const styles = StyleSheet.create({
     qty_btn: { 
         backgroundColor: colors.primary, 
         borderRadius: radius.round, 
-        width: 30, 
-        height: 30, 
+        width: 20, 
+        height: 20, 
         justifyContent: "center", 
         alignItems: "center" 
     }, 
@@ -88,7 +88,8 @@ const styles = StyleSheet.create({
         marginLeft: spacing.sm 
     }, 
     remove_text: { 
-        fontSize: 18 
+        fontSize: 25,
+        color: colors.danger || "#FF3B30"
     }, 
     summary_card: { 
         backgroundColor: colors.surface,

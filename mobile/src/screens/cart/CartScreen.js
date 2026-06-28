@@ -2,7 +2,7 @@ import React from "react";
 import { View, Text, FlatList, TouchableOpacity, Alert } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useCart } from "../../context/CartContext";
-import { DELIVERY_FEE, clear_cart } from "../../services/cart_service";
+import { DELIVERY_FEE, remove_from_cart } from "../../services/cart_service";
 import styles from "./CartScreen.styles";
 import AppButton from "../../components/common/AppButton";
 import { colors } from "../../styles/theme";
@@ -30,7 +30,7 @@ export default function CartScreen() {
                     <Text style={styles.qty_btn_text}>+</Text>
                 </TouchableOpacity>
                 <TouchableOpacity style={styles.remove_btn} onPress={() => removeFromCart(item.id)}>
-                    <Text style={styles.remove_text}>🗑</Text>
+                    <Text style={[styles.remove_text, { color: colors.danger || 'red' }]}>🗑</Text>
                 </TouchableOpacity>
             </View>
         </View>
@@ -40,11 +40,6 @@ export default function CartScreen() {
         <View style={styles.container}>
             <View style={styles.header}>
                 <Text style={styles.title}>Cart</Text>
-                {cartItems.length > 0 && (
-                    <TouchableOpacity onPress={() => Alert.alert("Clear", "Are you sure?", [{text: "Yes", onPress: clear_cart}])}>
-                        <Text style={{ color: colors.danger, fontWeight: "700" }}>Clear all</Text>
-                    </TouchableOpacity>
-                )}
             </View>
 
             {cartItems.length === 0 ? (
