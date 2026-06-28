@@ -32,7 +32,7 @@ export default function RestaurantList({ restaurants, onDelete, userLocation, us
                     user={user}
                 />
             )}
-            contentContainerStyle={[styles.listContent, { paddingBottom: 100 }]}
+            contentContainerStyle={[styles.listContent, { paddingBottom: 120 }]}
         />
     );
 }

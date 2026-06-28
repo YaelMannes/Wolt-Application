@@ -101,7 +101,16 @@ const styles = StyleSheet.create({
         color: colors.text,
         marginHorizontal: spacing.xl,
         marginBottom: spacing.md,
-    }
+    },
+    footer_background: {
+        position: 'absolute',
+        bottom: 0,
+        left: 0,
+        right: 0,
+        height: 120,
+        backgroundColor: '#ffffff',
+        zIndex: 0,
+    },
 });
 
 export default styles;

@@ -99,8 +99,10 @@ export default function HomeScreen() {
                         user={user}
                         userLocation={user?.geolocation} 
                         onDelete={load_restaurants}
+                        contentContainerStyle={{ paddingBottom: 150 }}
                     />
                 )}
+                <View style={styles.footer_background} />
             </View>
         </View>
     );
