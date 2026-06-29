@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const API_BASE_URL = "http://192.168.101.233:8080/api";
+const API_BASE_URL = "http://192.168.1.185:8080/api";
 
 async function api_request(path, options = {}) {
     const token = await AsyncStorage.getItem('token');

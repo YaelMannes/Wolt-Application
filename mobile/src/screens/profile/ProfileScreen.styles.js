@@ -8,6 +8,7 @@ const styles = StyleSheet.create({
         backgroundColor: colors.background,
         justifyContent: "center"
     },
+
     card: {
         backgroundColor: colors.surface,
         borderRadius: radius.xl,
@@ -16,26 +17,57 @@ const styles = StyleSheet.create({
         borderColor: colors.border,
         ...shadows.card
     },
+
     image: {
-        width: 96,
-        height: 96,
-        borderRadius: 48,
+        width: 112,
+        height: 112,
+        borderRadius: 56,
         alignSelf: "center",
-        marginBottom: spacing.lg,
-        borderWidth: 3,
+        marginBottom: spacing.md,
+        borderWidth: 4,
         borderColor: colors.primary
     },
+
     title: {
         fontSize: typography.title,
         fontWeight: "900",
         color: colors.text,
-        marginBottom: spacing.lg,
-        textAlign: "center"
-    },
-    row: {
-        fontSize: typography.body,
-        color: colors.text,
+        textAlign: "center",
         marginBottom: spacing.sm
+    },
+
+    section_title: {
+        fontSize: typography.body,
+        fontWeight: "800",
+        color: colors.text,
+        marginBottom: spacing.md
+    },
+
+    info_row: {
+        backgroundColor: colors.background,
+        paddingVertical: spacing.sm,
+        paddingHorizontal: spacing.md,
+        borderRadius: radius.md,
+        borderWidth: 1,
+        borderColor: colors.border,
+        marginBottom: spacing.sm
+    },
+
+    label: {
+        color: colors.text_muted,
+        fontSize: typography.small,
+        fontWeight: "700",
+        marginBottom: 4
+    },
+
+    value: {
+        color: colors.text,
+        fontSize: typography.body,
+        fontWeight: "800"
+    },
+
+    logout_box: {
+        marginTop: spacing.md
     }
 });
 
