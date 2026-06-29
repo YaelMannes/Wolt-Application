@@ -68,6 +68,14 @@ const getDynamicStyles = (colors) => StyleSheet.create({
 
     logout_box: {
         marginTop: spacing.md
+    },
+
+    content_container: {
+    paddingBottom: 120
+    },
+    content_container: {
+        flexGrow: 1,
+        paddingBottom: 120
     }
 });
 

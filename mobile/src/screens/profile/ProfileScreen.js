@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, Image, TouchableOpacity, Alert } from "react-native";
+import { View, Text, Image, TouchableOpacity, Alert, ScrollView } from "react-native";
 import { Ionicons } from "@expo/vector-icons";
 import AppButton from "../../components/common/AppButton";
 import { useAuth } from "../../context/AuthContext";
@@ -33,7 +33,10 @@ export default function ProfileScreen() {
     }
 
     return (
-        <View style={styles.container}>
+        <ScrollView
+            style={styles.container}
+            contentContainerStyle={styles.content_container}
+        >
             <View style={styles.card}>
                 {user?.image ? (
                     <Image source={{ uri: user.image }} style={styles.image} />
@@ -72,7 +75,7 @@ export default function ProfileScreen() {
                     <Text style={styles.value}>{user?.role || "Not provided"}</Text>
                 </View>
 
-                <TouchableOpacity onPress={toggleTheme} style={{ marginVertical: 20, alignItems: 'center' }}>
+                <TouchableOpacity onPress={toggleTheme} style={{ marginVertical: 20, alignItems: "center" }}>
                     <Ionicons name={isDark ? "sunny" : "moon"} size={30} color={colors.text} />
                     <Text style={{ color: colors.text }}>
                         {isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
@@ -83,6 +86,6 @@ export default function ProfileScreen() {
                     <AppButton title="Logout" onPress={handle_logout} />
                 </View>
             </View>
-        </View>
+        </ScrollView>
     );
 }
