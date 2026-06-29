@@ -37,8 +37,8 @@ The confirm password field must match the password.
 
 
 ```markdown
-![Screenshot of the empty registration page](images/auth/mobile-register-empty.png)
-![Screenshot of the registration page after filling in all required fields](images/auth/mobile-register-filled.png)
+![Screenshot of the empty registration page](images/auth/mobile-register-empty.jpeg)
+![Screenshot of the registration page after filling in all required fields](images/auth/mobile-register-filled.jpeg)
 ```
 
 ## Login
@@ -53,11 +53,11 @@ After a successful login:
 - The token is used for authenticated requests.
 
 ```markdown
-![Mobile Login](images/auth/mobile-login.png)
+![Mobile Login](images/auth/mobile-login.jpeg)
 ```markdown
-![Mobile home page for restaurant owner](images/auth/mobile-home-restaurant-owner.png)
+![Mobile home page for restaurant owner](images/auth/mobile-home-restaurant-owner.jpeg)
 
-![Mobile home page for regular user](images/auth/mobile-home-regular-user.png)
+![Mobile home page for regular user](images/auth/mobile-home-regular-user.jpeg)
 ```
 
 ## Validation Examples
@@ -75,8 +75,8 @@ Examples:
 Add screenshots:
 
 ```markdown
-![Validation Error](images/auth/validation-error.png)
-![Wrong Login](images/auth/wrong-login.png)
+![Validation Error](images/auth/validation-error.jpeg)
+![Wrong Login](images/auth/wrong-login.jpeg)
 ```
 
 ## Logout
@@ -88,7 +88,7 @@ If the user confirms the action, they are returned to the Login page.
 ### Screenshot
 
 ```markdown
-![Logout confirmation](images/auth/logout-confirmation.png)
+![Logout confirmation](images/auth/logout-confirmation.jpeg)
 ```
 
 ## User Profile
@@ -98,5 +98,5 @@ The user can open the profile page and view the saved user details.
 Add screenshots:
 
 ```markdown
-![Mobile User Profile](images/auth/mobile-user-profile.png)
+![Mobile User Profile](images/auth/mobile-user-profile.jpeg)
 ```
