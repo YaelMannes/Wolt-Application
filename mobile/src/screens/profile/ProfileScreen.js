@@ -36,6 +36,7 @@ export default function ProfileScreen() {
         <ScrollView
             style={styles.container}
             contentContainerStyle={styles.content_container}
+            keyboardShouldPersistTaps="handled"
         >
             <View style={styles.card}>
                 {user?.image ? (
