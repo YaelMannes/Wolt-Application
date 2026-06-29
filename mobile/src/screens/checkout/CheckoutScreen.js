@@ -81,9 +81,6 @@ export default function CheckoutScreen({ route, navigation }) {
             <Text style={styles.title}>Checkout</Text> 
             <Text style={styles.subtitle}>Order summary</Text>
 
-            <Text style={{ color: "red" }}>DEBUG: restaurant_id = {JSON.stringify(restaurant_id)}</Text>
-<Text style={{ color: "red" }}>DEBUG: items = {JSON.stringify(cart_items?.length)}</Text> 
-
             {/* Summary */} 
             <View style={styles.summary_card}> 
                 {cart_items.map((item, idx) => ( 
@@ -159,11 +156,11 @@ export default function CheckoutScreen({ route, navigation }) {
                 </View> 
                 <View style={{ flex: 1 }}> 
                     <Text style={styles.label}>Year</Text> 
-                    <View style={styles.picker_row}> {YEARS.map(y => ( 
-                        <TouchableOpacity key={y} style={[styles.picker_chip, exp_year === y && styles.picker_chip_active]} onPress={() => set_exp_year(y)}> 
-                            <Text style={exp_year === y ? styles.chip_text_active : styles.chip_text}>{y}</Text> 
-                        </TouchableOpacity> ))} 
-                    </View> 
+                    <View style={styles.picker_row}>{MONTHS.map(m => (
+                        <TouchableOpacity key={m} style={[styles.picker_chip, exp_month === m && styles.picker_chip_active]} onPress={() => set_exp_month(m)}>
+                            <Text style={exp_month === m ? styles.chip_text_active : styles.chip_text}>{m}</Text>
+                        </TouchableOpacity>
+                    ))}</View>
                 </View> 
             </View> 
             <TextInput 
@@ -174,10 +171,12 @@ export default function CheckoutScreen({ route, navigation }) {
                 keyboardType="numeric" maxLength={3} 
                 secureTextEntry onChangeText={set_cvv} /> 
         </View> 
-        <AppButton title={loading ? "Placing order..." : "Pay & Place Order"} 
-                onPress={handle_place_order}
-                disabled={loading || cart_items.length === 0}
-                style={{ zIndex: 999, elevation: 999 }} /> 
-        </ScrollView> 
+        <AppButton 
+            title={loading ? "Placing order..." : "Pay & Place Order"} 
+            onPress={handle_place_order}
+            disabled={loading || cart_items.length === 0}
+            style={{ zIndex: 999, elevation: 999 }} 
+        /> 
+    </ScrollView>
     ); 
 }

@@ -1,5 +1,5 @@
 import React from "react";
-import { View, Text, FlatList, TouchableOpacity, Alert } from "react-native";
+import { View, Text, FlatList, TouchableOpacity, SafeAreaView, StatusBar } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useCart } from "../../context/CartContext";
 import { DELIVERY_FEE, remove_from_cart } from "../../services/cart_service";
@@ -37,50 +37,55 @@ export default function CartScreen() {
     );
 
     return (
-        <View style={styles.container}>
-            <View style={styles.header}>
+        <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+            <StatusBar barStyle="dark-content" backgroundColor={colors.background} />
+            
+            <View style={styles.headerContainer}>
                 <Text style={styles.title}>Cart</Text>
             </View>
 
-            {cartItems.length === 0 ? (
-                <View style={styles.empty_card}>
-                    <Text style={styles.empty_title}>Your cart is empty</Text>
-                    <Text style={styles.empty_text}>Add items from a restaurant to get started.</Text>
-                </View>
-            ) : (
-                <>
-                    <FlatList 
-                        data={cartItems} 
-                        keyExtractor={(i) => i.id.toString()} 
-                        renderItem={renderItem} 
-                        style={{ flex: 1 }} 
-                    />
-                    
-                    <View style={styles.summary_card}>
-                        <View style={styles.summary_row}>
-                            <Text style={styles.summary_label}>Subtotal</Text>
-                            <Text style={styles.summary_value}>₪{subtotal.toFixed(2)}</Text>
-                        </View>
-                        <View style={styles.summary_row}>
-                            <Text style={styles.summary_label}>Delivery fee</Text>
-                            <Text style={styles.summary_value}>₪{DELIVERY_FEE.toFixed(2)}</Text>
-                        </View>
-                        <View style={[styles.summary_row, styles.total_row]}>
-                            <Text style={styles.total_label}>Total</Text>
-                            <Text style={styles.total_value}>₪{total.toFixed(2)}</Text>
-                        </View>
-                        <AppButton 
-                            title="Checkout" 
-                            onPress={() => navigation.navigate("Checkout", { 
-                                cart_items: cartItems, 
-                                restaurant_id: cartItems[0]?.restaurant_id,
-                                total_price: total, 
-                                delivery_fee: DELIVERY_FEE 
-                            })} 
-                        />
+            <View style={styles.container}>
+                {cartItems.length === 0 ? (
+                    <View style={styles.empty_card}>
+                        <Text style={styles.empty_title}>Your cart is empty</Text>
+                        <Text style={styles.empty_text}>Add items from a restaurant to get started.</Text>
                     </View>
-                </>
-            )}
-        </View>
+                ) : (
+                    <>
+                        <FlatList 
+                            data={cartItems} 
+                            keyExtractor={(i) => i.id.toString()} 
+                            renderItem={renderItem} 
+                            showsVerticalScrollIndicator={false}
+                            contentContainerStyle={{ paddingBottom: 20 }}
+                        />
+                        
+                        <View style={styles.summary_card}>
+                            <View style={styles.summary_row}>
+                                <Text style={styles.summary_label}>Subtotal</Text>
+                                <Text style={styles.summary_value}>₪{subtotal.toFixed(2)}</Text>
+                            </View>
+                            <View style={styles.summary_row}>
+                                <Text style={styles.summary_label}>Delivery fee</Text>
+                                <Text style={styles.summary_value}>₪{DELIVERY_FEE.toFixed(2)}</Text>
+                            </View>
+                            <View style={[styles.summary_row, styles.total_row]}>
+                                <Text style={styles.total_label}>Total</Text>
+                                <Text style={styles.total_value}>₪{total.toFixed(2)}</Text>
+                            </View>
+                            <AppButton 
+                                title="Checkout" 
+                                onPress={() => navigation.navigate("Checkout", { 
+                                    cart_items: cartItems, 
+                                    restaurant_id: cartItems[0]?.restaurant_id,
+                                    total_price: total, 
+                                    delivery_fee: DELIVERY_FEE 
+                                })} 
+                            />
+                        </View>
+                    </>
+                )}
+            </View>
+        </SafeAreaView>
     );
 }

@@ -148,8 +148,8 @@ export default StyleSheet.create({
         color: colors.primary,
     },
     orangeTag: {
-        backgroundColor: '#fff4e5', // רקע כתום
-        borderColor: '#ffd8a8',     // גבול כתום
+        backgroundColor: '#fff4e5',
+        borderColor: '#ffd8a8',
         borderWidth: 1,
         paddingHorizontal: 12,
         paddingVertical: 6,
@@ -158,7 +158,7 @@ export default StyleSheet.create({
         marginBottom: 8,
     },
     orangeTagText: {
-        color: '#e67e22',          // טקסט כתום
+        color: '#e67e22',
         fontSize: 12,
         fontWeight: 'bold',
         textTransform: 'uppercase',
