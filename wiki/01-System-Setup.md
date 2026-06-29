@@ -32,9 +32,7 @@ This command starts:
 
 Screenshot of Docker Compose running.
 
-```markdown
 ![Docker Compose](images/setup/docker-compose.jpeg)
-```
 
 ## Checking the Backend
 
@@ -50,9 +48,7 @@ If everything is running correctly, the server returns the list of restaurants.
 
 ### Screenshot
 
-```markdown
 ![Backend Check](images/setup/backend-check.jpeg)
-```
 
 ## Running the Mobile App
 
@@ -83,9 +79,7 @@ Scan the QR code using Expo Go.
 
 ### Screenshot
 
-```markdown
 ![Expo Start](images/setup/expo-start.jpeg)
-```
 
 ## Expected Result
 
