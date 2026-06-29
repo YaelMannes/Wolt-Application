@@ -3,9 +3,11 @@ import { View, Text, Image, TouchableOpacity, Alert } from "react-native";
 import { useAuth } from "../../context/AuthContext";
 import { toggle_favorite_product } from "../../services/products_service";
 import styles from "./ProductCard.styles";
+import { useTheme } from "../../context/ThemeContext";
 
 export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestaurantOpen, onEdit, onDelete, restaurantOwnerId }) {
     const { user, updateUser } = useAuth();
+    const { colors } = useTheme();
     const productId = item.id || item._id;
     const isOwner = user?.role === "restaurant_owner" && user?.id === restaurantOwnerId;
 
@@ -51,7 +53,7 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
     };
 
     return (
-        <View style={[styles.card, !item.isAvailable && styles.grayscaleCard]}>        
+        <View style={[styles.card, { backgroundColor: colors.surface }, !item.isAvailable && styles.grayscaleCard]}>        
             <View style={[styles.badge, item.isAvailable ? styles.open : styles.closed]}>
                 <Text style={styles.badgeText}>
                     {item.isAvailable ? "AVAILABLE" : "OUT OF STOCK"}
@@ -59,16 +61,16 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
             </View>
 
             <View style={styles.actions}>
-                <TouchableOpacity style={styles.actionButton} onPress={toggleFavorite}>
+                <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={toggleFavorite}>
                     <Text style={styles.actionText}>{isFavorite ? "❤️" : "🤍"}</Text>
                 </TouchableOpacity>
                 
                 {isOwner && (
                     <>
-                        <TouchableOpacity style={styles.actionButton} onPress={handleDelete}>
+                        <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={handleDelete}>
                             <Text style={styles.actionText}>🗑️</Text>
                         </TouchableOpacity>
-                        <TouchableOpacity style={styles.actionButton} onPress={() => onEdit(item)}>
+                        <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={() => onEdit(item)}>
                             <Text style={styles.actionText}>⚙️</Text>
                         </TouchableOpacity>
                     </>
@@ -88,11 +90,11 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
             )}
 
             <View style={[styles.content, !item.isAvailable && styles.grayscaleContent]}>
-                <Text style={styles.title}>{item.name}</Text>
+                <Text style={[styles.title, { color: colors.text }]}>{item.name}</Text>
                 
                 {item.category && (
                     <View style={styles.categoryBadge}>
-                        <Text style={styles.categoryText}>{item.category}</Text>
+                        <Text style={[styles.categoryText, { color: colors.primary }]}>{item.category}</Text>
                     </View>
                 )}
                 
@@ -106,10 +108,10 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
                     </View>
                 )}
 
-                <Text style={styles.description} numberOfLines={2}>{item.description}</Text>
+                <Text style={[styles.description, { color: colors.text_muted }]} numberOfLines={2}>{item.description}</Text>
 
                 <View style={styles.footer}>
-                    <Text style={styles.price}>{"₪" + item.price}</Text> 
+                    <Text style={[styles.price, { color: colors.text }]}>{"₪" + item.price}</Text> 
                     
                     {item.isAvailable && isLoggedIn && isRestaurantOpen && (
                         <TouchableOpacity style={styles.addButton} onPress={async () => { await on_add_to_cart(item);

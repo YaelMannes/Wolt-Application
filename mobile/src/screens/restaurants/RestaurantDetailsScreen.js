@@ -6,6 +6,7 @@ import ProductCard from "../../components/products/ProductCard";
 import { useNavigation, useRoute, useFocusEffect } from "@react-navigation/native";
 import SearchBar from "../../components/common/SearchBar";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import { add_to_cart } from "../../services/cart_service";
 import styles from "./RestaurantDetailsScreen.styles";
 import { useCart } from "../../context/CartContext";
@@ -15,6 +16,7 @@ export default function RestaurantPage() {
     const route = useRoute();
     const { id } = route.params;
     const { addToCart } = useCart();
+    const { colors } = useTheme();
 
     const CATEGORIES = ["All", "Appetizers", "Breakfast", "Main Course", "Soups", "Dessert", "Salads", "Drinks", "Alcoholic Beverages", "Sushi", "Combo"];
     const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free", "Special"];
@@ -136,9 +138,9 @@ export default function RestaurantPage() {
 
     return (
         <ScrollView 
-                style={styles.container}
-                contentContainerStyle={{ paddingBottom: 60 }} 
-            >
+                style={[styles.container, { backgroundColor: colors.background }]} 
+                    contentContainerStyle={{ paddingBottom: 60 }}
+                >
             <View style={styles.woltRestaurantCard}>
                 <View style={styles.cardImageContainer}>
                     {restaurant.imageUrl && (
@@ -184,7 +186,7 @@ export default function RestaurantPage() {
                 </ScrollView>
             </View>
 
-            <Text style={styles.sectionTitle}>Menu</Text>
+            <Text style={[styles.sectionTitle, { color: colors.text }]}>Menu</Text>
 
             {user?.role === "restaurant_owner" && user?.id === restaurant?.ownerId && (
                 <TouchableOpacity style={styles.addCard} onPress={() => navigation.navigate("AddProduct", { restaurantId: id })}>
