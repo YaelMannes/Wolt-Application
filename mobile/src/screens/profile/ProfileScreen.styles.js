@@ -10,7 +10,7 @@ const getDynamicStyles = (colors) => StyleSheet.create({
     content_container: {
         flexGrow: 1,
         padding: spacing.xl,
-        paddingBottom: 120,
+        paddingBottom: 160,
         justifyContent: "center"
     },
 
