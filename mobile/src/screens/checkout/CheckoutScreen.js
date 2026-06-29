@@ -1,7 +1,6 @@
 import React, { useState } from "react"; 
 import { View, Text, TextInput, ScrollView, Alert, TouchableOpacity, Platform } from "react-native"; 
 import AppButton from "../../components/common/AppButton"; 
-import { clear_cart } from "../../services/cart_service"; 
 import { create_order } from "../../services/orders_service"; 
 import { useCart } from "../../context/CartContext";
 import styles from "./CheckoutScreen.styles"; 
@@ -9,23 +8,13 @@ import { spacing } from "../../styles/theme";
 import { Ionicons } from "@expo/vector-icons";
 import { useTheme } from "../../context/ThemeContext";
 
-function show_alert(title, message, onPress) {
-    if (Platform.OS === "web") {
-        window.alert(`${title}\n${message}`);
-        if (onPress) onPress();
-    } else {
-        Alert.alert(title, message, [{ text: "OK", onPress: () => setTimeout(() => navigation.navigate("Orders"), 100) }]);
-    }
-}
-
 const MONTHS = Array.from({ length: 12 }, (_, i) => String(i + 1).padStart(2, "0")); 
 const YEARS = Array.from({ length: 10 }, (_, i) => String(new Date().getFullYear() + i)); 
 
 export default function CheckoutScreen({ route, navigation }) { 
     const { cart_items = [], restaurant_id = null, total_price = 0, delivery_fee = 0 } = route.params || {}; 
-    const { removeFromCart } = useCart();
     const { clearCart } = useCart();
-    const { colors, isDark } = useTheme();
+    const { colors } = useTheme();
 
     const [address, set_address] = useState(""); 
     const [notes, set_notes] = useState(""); 
@@ -35,28 +24,26 @@ export default function CheckoutScreen({ route, navigation }) {
     const [exp_year, set_exp_year] = useState(""); 
     const [cvv, set_cvv] = useState(""); 
     const [loading, set_loading] = useState(false); 
+
+    function show_alert(title, message, onPress) {
+        if (Platform.OS === "web") {
+            window.alert(`${title}\n${message}`);
+            if (onPress) onPress();
+        } else {
+            Alert.alert(title, message, [{ text: "OK", onPress: onPress }]);
+        }
+    }
     
     async function handle_place_order() {
-        if (!address.trim()) { 
-            show_alert("Error", "Please enter a delivery address."); 
-            return; 
-        } 
-        if (id_number.length < 9) { 
-            show_alert("Error", "Please enter a valid 9-digit ID number."); 
-            return; 
-        } 
-        if (!card_number || !exp_month || !exp_year || !cvv) { 
-            show_alert("Error", "Please fill in all payment details."); 
-            return; 
-        } 
+        if (!address.trim()) { show_alert("Error", "Please enter a delivery address."); return; } 
+        if (id_number.length < 9) { show_alert("Error", "Please enter a valid 9-digit ID number."); return; } 
+        if (!card_number || !exp_month || !exp_year || !cvv) { show_alert("Error", "Please fill in all payment details."); return; } 
+        
         try { 
             set_loading(true); 
             await create_order({
                 restaurantId: restaurant_id,
-                products: cart_items.map(item => ({
-                    productId: item.id,
-                    quantity: item.quantity
-                })),
+                products: cart_items.map(item => ({ productId: item.id, quantity: item.quantity })),
                 deliveryAddress: address.trim(),
                 notes: notes.trim() || "None"
             });
@@ -151,11 +138,7 @@ export default function CheckoutScreen({ route, navigation }) {
                             {MONTHS.map(m => ( 
                                 <TouchableOpacity 
                                     key={m} 
-                                    style={[
-                                        styles.picker_chip, 
-                                        exp_month === m && styles.picker_chip_active, 
-                                        { backgroundColor: exp_month === m ? colors.primary : colors.background }
-                                    ]} 
+                                    style={[styles.picker_chip, { backgroundColor: exp_month === m ? colors.primary : colors.background }]} 
                                     onPress={() => set_exp_month(m)}
                                 > 
                                     <Text style={exp_month === m ? styles.chip_text_active : [styles.chip_text, { color: colors.text }]}>{m}</Text> 
@@ -169,11 +152,7 @@ export default function CheckoutScreen({ route, navigation }) {
                             {YEARS.map(y => ( 
                                 <TouchableOpacity 
                                     key={y} 
-                                    style={[
-                                        styles.picker_chip, 
-                                        exp_year === y && styles.picker_chip_active, 
-                                        { backgroundColor: exp_year === y ? colors.primary : colors.background }
-                                    ]} 
+                                    style={[styles.picker_chip, { backgroundColor: exp_year === y ? colors.primary : colors.background }]} 
                                     onPress={() => set_exp_year(y)}
                                 > 
                                     <Text style={exp_year === y ? styles.chip_text_active : [styles.chip_text, { color: colors.text }]}>{y}</Text> 

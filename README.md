@@ -1,155 +1,61 @@
-# Wolt Web Application
+# Wolt Project
 
-## About the Project:
+## About the Project
 
-This project is a full-stack web application inspired by Wolt.
-The system consists of a React client application (Exercise 4) and a Node.js + Express server (Exercise 3), following the MVC (Model-View-Controller) architecture.
-The application allows users to register, log in, browse restaurants, search for food, view restaurant menus, place orders, and allows restaurant owners to manage restaurants and products.
-The goal of the project was to create an application as close as possible to the real Wolt experience, both visually and functionally.
+This project is a full-stack application inspired by Wolt.
 
+The system consists of:
 
-The system allows:
+* Node.js + Express backend
+* MongoDB database
+* React web application
+* React Native mobile application (Expo)
+
+The project allows users to register, log in, browse restaurants, search for food, place orders, and manage restaurants and products according to their permissions.
+
+---
+
+## Main Features
 
 * User registration and login with JWT authentication
-* Restaurant management for restaurant owners
-* Creating and managing restaurant menus and products
-* Browsing nearby restaurants and restaurant menus
-* Searching restaurants and products
-* Creating and managing food orders
-* Switching between Dark Mode and Light Mode
-* Protected functionality for authenticated users
-* Dynamic interaction with the server for users, restaurants, menus, and orders
+* Restaurant management
+* Product management
+* Restaurant and product search
+* Shopping cart and checkout
+* Order management
+* User profile
+* Favorites
+* Dark / Light mode
 
+---
 
-## Main Components
+## Technologies
 
-### React Client Application
+* React
+* React Native (Expo)
+* Node.js
+* Express
+* MongoDB
+* Docker Compose
 
-* React components - build the application screens and reusable UI parts.
-* Pages - display the main application screens such as Login, Register, Home, Restaurant, Cart, Checkout, and User Profile.
-* Services - communicate with the server using HTTP requests.
-* Router - enables navigation between pages without reloading the application.
-* State management - uses React hooks such as useState and useRef.
+---
 
-### Web API Server
+## Running the Project
 
-* Express Server - handles incoming HTTP requests from the React client.
-* Routes - define the available API endpoints.
-* Controllers - handle incoming requests and responses.
-* Services - handle the main operations of the system.
-* Models - manage the application data.
-
-## Application Features and Rules
-
-### Registration and Login
-
-* Users must complete all required registration fields in order to create a new account.
-* Passwords must contain at least 8 characters, including at least one English letter and one number.
-* Registration and login forms include input validation, and invalid inputs display appropriate error messages.
-* After successful registration, the user is automatically redirected to the Login page.
-* After successful login, the user is redirected to the Home page.
-* Logged-in users can safely log out of the application.
-* After logging out, user-related functionality becomes unavailable until the user logs in again.
-* Returning users can log in again using their registered username and password.
-
-
-### User Permissions
-
-The application supports two user roles:
-
-#### Regular User
-
-A regular user can:
-
-* Browse restaurants and restaurant menus.
-* Search for restaurants and products.
-* Add products to the cart and place orders.
-* Mark restaurants and products as favorites.
-* View previous orders.
-
-#### Restaurant Owner
-
-A restaurant owner can perform all actions available to a regular user, and in addition:
-
-* Create new restaurants.
-* Manage owned restaurants.
-* Add products to restaurant menus.
-* Update existing products.
-* Mark products as out of stock.
-
-### Protected Actions
-
-* User-related features are only available after login.
-* Non-authenticated users cannot access protected functionality such as orders, cart, checkout, profile, or restaurant management features.
-* Navigation options change dynamically based on the user's authentication status and role.
-
-
-### Products and Menus
-
-* Restaurant products are displayed dynamically from the server.
-* Products belong to a specific restaurant menu.
-* Restaurant owners can add new products to restaurants they manage.
-* Restaurant owners can update product details such as name, price, description, image, and availability.
-* Products that are marked as out of stock cannot be added to the cart.
-
-### Orders
-
-* Users must be logged in in order to place an order.
-* An order can only be created after products were added to the cart.
-* The cart displays the selected products and the total order price.
-* After checkout, the order is saved in the system and connected to the logged-in user.
-* Users can view their previous orders.
-* Users cannot view or manage orders that belong to another user.
-
-
-
-## How to Run the Project
-
-Run the following command from the project root directory using a Linux terminal:
+Run the following command from the project root directory:
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
-After the project is running, open the React application in the browser:
+---
+
+## Documentation
+
+Detailed setup instructions, screenshots, and demonstrations of the system are available in the `wiki` folder.
+
+See:
 
 ```text
-http://localhost:3000
+wiki/README.md
 ```
-
-The React application communicates with the server automatically.
-
-## Screenshots
-
-### 1. Docker Compose Startup
-![Docker Compose Startup](images/docker_startup.png)
-
-### 2. Home Page Before Login
-![Home Page Before Login](images/home_page_guest.png)
-
-### 3. Register Page
-![Register Page](images/register_page_empty.png)
-
-### 4. Register Form Example
-![Register Form Example](images/register_page_filled.png)
-
-### 5. Login Page
-![Login Page](images/login_page.png)
-
-### 6. Home Page After Login
-![Home Page After Login](images/home_page_logged_in.png)
-
-### 7. Restaurant Menu Page
-![Restaurant Menu Page](images/restaurant_page.png)
-
-### 8. Shopping Cart
-![Shopping Cart](images/shopping_cart_page.png)
-
-### 9. Checkout Page
-![Checkout Page](images/checkout_page.png)
-
-### 10. Previous Orders
-![Previous Orders](images/previous_orders_page.png)
-
-### 11. User Profile
-![User Profile](images/user_profile_page.png)

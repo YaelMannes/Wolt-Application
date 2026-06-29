@@ -135,7 +135,10 @@ export default function RestaurantPage() {
     }
 
     return (
-        <ScrollView style={styles.container}>
+        <ScrollView 
+                style={styles.container}
+                contentContainerStyle={{ paddingBottom: 60 }} 
+            >
             <View style={styles.woltRestaurantCard}>
                 <View style={styles.cardImageContainer}>
                     {restaurant.imageUrl && (
@@ -191,16 +194,18 @@ export default function RestaurantPage() {
             )}
             {filteredMenu.length > 0 
                 ? filteredMenu.map((item) => (
-                    <ProductCard
-                        key={item._id || item.id} 
-                        item={item} 
-                        isLoggedIn={isLoggedIn}
-                        isRestaurantOpen={isRestaurantOpen}
-                        restaurantOwnerId={restaurant?.ownerId}
-                        on_add_to_cart={handleAdd}
-                        onEdit={handleEditProduct}
-                        onDelete={handleDeleteProduct}
-                    />
+                    <View key={item._id || item.id} style={{ marginBottom: 50 }}>
+                        <ProductCard
+                            key={item._id || item.id} 
+                            item={item} 
+                            isLoggedIn={isLoggedIn}
+                            isRestaurantOpen={isRestaurantOpen}
+                            restaurantOwnerId={restaurant?.ownerId}
+                            on_add_to_cart={handleAdd}
+                            onEdit={handleEditProduct}
+                            onDelete={handleDeleteProduct}
+                        />
+                    </View>
                 ))
                 : <Text style={{ textAlign: 'center', padding: 20 }}>No items found.</Text>
             }

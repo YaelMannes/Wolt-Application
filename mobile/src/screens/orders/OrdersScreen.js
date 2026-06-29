@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from "react"; 
-import { View, Text, FlatList, ActivityIndicator, StyleSheet } from "react-native"; 
+import { View, Text, FlatList, ActivityIndicator, StyleSheet, SafeAreaView, StatusBar } from "react-native"; 
 import { useFocusEffect } from "@react-navigation/native"; 
 import { get_orders } from "../../services/orders_service"; 
 import { useTheme } from "../../context/ThemeContext";
@@ -12,20 +12,21 @@ export default function OrdersScreen() {
     const [loading, set_loading] = useState(true); 
     const [error, set_error] = useState(""); 
 
-    useFocusEffect( useCallback(() => { 
+    // Dynamic styles based on theme
+    const card_styles = get_card_styles(colors);
+
+    useFocusEffect(useCallback(() => { 
         load_orders(); 
-    }, []) ); 
+    }, [])); 
 
     async function load_orders() { 
         try { 
             set_loading(true); 
             const data = await get_orders(); 
             set_orders(Array.isArray(data) ? data : []); 
-        } 
-        catch (err) { 
+        } catch (err) { 
             set_error("Failed to load orders."); 
-        } 
-        finally { 
+        } finally { 
             set_loading(false); 
         } 
     } 
@@ -33,8 +34,6 @@ export default function OrdersScreen() {
     function render_order({ item }) { 
         const date = new Date(item.createdAt || item.created_at).toLocaleDateString("he-IL"); 
         const items = item.items || item.products || []; 
-
-        const card_styles = get_card_styles(colors);
         
         return ( 
             <View style={card_styles.card}> 
@@ -57,27 +56,32 @@ export default function OrdersScreen() {
     if (loading) return <ActivityIndicator size="large" color={colors.primary} style={{ flex: 1, backgroundColor: colors.background }} />; 
 
     return ( 
-        <View style={[styles.container, { backgroundColor: colors.background }]}> 
-            <Text style={[styles.title, { color: colors.text }]}>Previous Orders</Text> 
-            {error ? <Text style={{ color: colors.danger }}>{error}</Text> : null} 
+        <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}> 
+            <StatusBar barStyle={colors.isDark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
             
-            {orders.length === 0 && !error ? ( 
-                <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}> 
-                    <Text style={[styles.card_title, { color: colors.text }]}>No orders yet</Text> 
-                    <Text style={[styles.card_text, { color: colors.text_muted }]}>Your order history will appear here.</Text> 
-                </View> 
-            ) : ( 
-                <FlatList 
-                    data={orders} 
-                    keyExtractor={(o, i) => o.id || o._id || String(i)} 
-                    renderItem={render_order} 
-                /> 
-            )} 
-        </View> 
+            <View style={[styles.container, { backgroundColor: colors.background }]}> 
+                <Text style={[styles.title, { color: colors.text }]}>Previous Orders</Text> 
+                {error ? <Text style={{ color: colors.danger }}>{error}</Text> : null} 
+                
+                {orders.length === 0 && !error ? ( 
+                    <View style={[card_styles.card, { borderColor: colors.border }]}> 
+                        <Text style={[styles.card_title, { color: colors.text }]}>No orders yet</Text> 
+                        <Text style={[styles.card_text, { color: colors.text_muted }]}>Your order history will appear here.</Text> 
+                    </View> 
+                ) : ( 
+                    <FlatList 
+                        data={orders} 
+                        keyExtractor={(o, i) => o.id || o._id || String(i)} 
+                        renderItem={render_order} 
+                        showsVerticalScrollIndicator={false}
+                        contentContainerStyle={{ paddingBottom: 20 }}
+                    /> 
+                )} 
+            </View> 
+        </SafeAreaView> 
     ); 
 }
 
-// פונקציית עזר להגדרת סגנונות דינמיים
 const get_card_styles = (colors) => StyleSheet.create({ 
     card: { backgroundColor: colors.surface, borderRadius: radius.xl, padding: spacing.lg, marginBottom: spacing.md, borderWidth: 1, borderColor: colors.border, ...shadows.card }, 
     header: { flexDirection: "row", justifyContent: "space-between", marginBottom: spacing.sm }, 
