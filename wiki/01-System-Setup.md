@@ -49,7 +49,7 @@ If everything is running correctly, the server returns the list of restaurants.
 
 ### Screenshot
 
-<img src="images/setup/backend-check.jpeg" alt="Backend Check" width="600">
+<img src="images/setup/backend_check.jpeg" alt="Backend Check" width="600">
 
 ## Running the Mobile App
 
