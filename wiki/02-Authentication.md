@@ -36,8 +36,9 @@ Password validation:
 The confirm password field must match the password.
 
 
-![Screenshot of the empty registration page](images/auth/mobile-register-empty.jpeg)
-![Screenshot of the registration page after filling in all required fields](images/auth/mobile-register-filled.jpeg)
+<img src="images/auth/mobile-register-empty.jpeg" alt="Screenshot of the empty registration page" width="300">
+
+<img src="images/auth/mobile-register-filled.jpeg" alt="Screenshot of the registration page after filling in all required fields" width="300">
 
 ## Login
 
@@ -51,8 +52,8 @@ After a successful login:
 - The token is used for authenticated requests.
 
 <img src="images/auth/mobile-login.jpeg" width="300">
-![Mobile home page for restaurant owner](images/auth/mobile-home-restaurant-owner.jpeg)
-![Mobile home page for regular user](images/auth/mobile-home-regular-user.jpeg)
+<img src="images/auth/mobile-home-restaurant-owner.jpeg" alt="Mobile home page for restaurant owner" width="300">
+<img src="images/auth/mobile-home-regular-user.jpeg" alt="Mobile home page for regular user" width="300">
 
 ## Validation Examples
 
@@ -68,8 +69,8 @@ Examples:
 
 Add screenshots:
 
-![Validation Error](images/auth/validation-error.jpeg)
-![Wrong Login](images/auth/wrong-login.jpeg)
+<img src="images/auth/validation-error.jpeg" alt="Validation error" width="300">
+<img src="images/auth/wrong-login.jpeg" alt="Wrong login" width="300">
 
 ## Logout
 
@@ -79,7 +80,7 @@ If the user confirms the action, they are returned to the Login page.
 
 ### Screenshot
 
-![Logout confirmation](images/auth/logout-confirmation.jpeg)
+<img src="images/auth/logout-confirmation.jpeg" alt="Logout confirmation" width="300">
 
 ## User Profile
 
@@ -87,4 +88,4 @@ The user can open the profile page and view the saved user details.
 
 Add screenshots:
 
-![Mobile User Profile](images/auth/mobile-user-profile.jpeg)
+<img src="images/auth/mobile-user-profile.jpeg" alt="Mobile user profile" width="300">
