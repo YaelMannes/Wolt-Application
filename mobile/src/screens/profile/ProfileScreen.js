@@ -14,23 +14,34 @@ export default function ProfileScreen() {
     
     const styles = getDynamicStyles(colors);
 
-    function handle_logout() {
-        Alert.alert(
-            "Logout",
-            "Are you sure you want to log out?",
-            [
-                { text: "Cancel", style: "cancel" },
-                {
-                    text: "Logout",
-                    style: "destructive",
-                    onPress: () => {
-                        clearCart();
-                        logout();
-                    }
-                }
-            ]
-        );
+function handle_logout() {
+    if (typeof window !== "undefined" && window.confirm) {
+        const confirmed = window.confirm("Are you sure you want to log out?");
+
+        if (confirmed) {
+            clearCart();
+            logout();
+        }
+
+        return;
     }
+
+    Alert.alert(
+        "Logout",
+        "Are you sure you want to log out?",
+        [
+            { text: "Cancel", style: "cancel" },
+            {
+                text: "Logout",
+                style: "destructive",
+                onPress: () => {
+                    clearCart();
+                    logout();
+                }
+            }
+        ]
+    );
+}
 
     return (
         <ScrollView
