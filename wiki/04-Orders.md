@@ -11,8 +11,7 @@ The user chooses a restaurant and opens its menu.
 Add screenshots:
 
 ```markdown
-![Web Restaurant Menu](images/orders/web-restaurant-menu.png)
-![Mobile Restaurant Menu](images/orders/mobile-restaurant-menu.png)
+![Restaurant Menu](images/orders/Home_screen.jpeg)
 ```
 
 ## Add Products to Cart
@@ -24,8 +23,7 @@ Products that are out of stock cannot be added.
 Add screenshots:
 
 ```markdown
-![Web Add To Cart](images/orders/web-add-to-cart.png)
-![Mobile Add To Cart](images/orders/mobile-add-to-cart.png)
+![Add To Cart](images/orders/Add_product__to_cart.jpeg)
 ```
 
 ## Shopping Cart
@@ -40,8 +38,7 @@ The cart shows:
 Add screenshots:
 
 ```markdown
-![Web Cart](images/orders/web-cart.png)
-![Mobile Cart](images/orders/mobile-cart.png)
+![Cart](images/orders/Shopping_cart.jpeg)
 ```
 
 ## Checkout
@@ -53,8 +50,7 @@ After checkout, the order is saved in the system and connected to the logged-in 
 Add screenshots:
 
 ```markdown
-![Web Checkout](images/orders/web-checkout.png)
-![Mobile Checkout](images/orders/mobile-checkout.png)
+![Checkout](images/orders/Checkout.jpeg)
 ```
 
 ## Previous Orders
@@ -66,33 +62,5 @@ Each user can only view their own orders.
 Add screenshots:
 
 ```markdown
-![Web Previous Orders](images/orders/web-previous-orders.png)
-![Mobile Previous Orders](images/orders/mobile-previous-orders.png)
-```
-
-## Delete Order
-
-If order deletion is supported, the user can delete an order and verify that it was removed.
-
-Add screenshots:
-
-```markdown
-![Web Delete Order](images/orders/web-delete-order.png)
-![Mobile Delete Order](images/orders/mobile-delete-order.png)
-```
-
-## Permissions
-
-Order pages are protected.
-
-A user who is not logged in cannot access:
-
-- Cart
-- Checkout
-- Previous orders
-
-Add screenshot:
-
-```markdown
-![Protected Orders](images/orders/protected-orders.png)
+![Previous Orders](images/orders/Previous_order.jpeg)
 ```
