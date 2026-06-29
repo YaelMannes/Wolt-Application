@@ -6,10 +6,12 @@ import { calculateDistance } from "../../utils/distanceUtils";
 import { useAuth } from "../../context/AuthContext";
 import { toggle_favorite } from "../../services/restaurants_service";
 import styles from "./RestaurantCard.styles";
+import { useTheme } from "../../context/ThemeContext";
 
 export default function RestaurantCard({ restaurant, userLocation, onDelete, user }) {
     const navigation = useNavigation();
     const { updateUser } = useAuth();
+    const { colors } = useTheme();
 
     const distance = React.useMemo(() => {
         if (!userLocation || !restaurant.geolocation) {
@@ -95,24 +97,21 @@ export default function RestaurantCard({ restaurant, userLocation, onDelete, use
     };
 
     return (
-        <TouchableOpacity style={[styles.cardWrapper, !isOpen && styles.closedWrapper]} onPress={handlePress}>
+        <TouchableOpacity style={[styles.cardWrapper, { backgroundColor: colors.surface }, !isOpen && styles.grayscaleCard]} onPress={handlePress}>
             <View style={[styles.statusBadge, { backgroundColor: isOpen ? "#4caf50" : "#f44336" }]}>
                 <Text style={styles.statusText}>{isOpen ? "OPEN" : "CLOSED"}</Text>
             </View>
 
             <View style={styles.actions}>
-                <TouchableOpacity style={styles.actionButton} onPress={toggleFavorite}>
+                <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={toggleFavorite}>
                     <Text style={styles.actionText}>{isFavorite ? "❤️" : "🤍"}</Text>
                 </TouchableOpacity>
                 {isOwner && (
                     <>
-                        <TouchableOpacity style={styles.actionButton} onPress={handleDelete}>
+                        <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={handleDelete}>
                             <Text style={styles.actionText}>🗑️</Text>
                         </TouchableOpacity>
-                        <TouchableOpacity
-                            style={styles.actionButton}
-                            onPress={() => navigation.navigate("EditRestaurant", { restaurant: restaurant })}
-                        >
+                        <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={() => navigation.navigate("EditRestaurant", { restaurant })}>
                             <Text style={styles.actionText}>⚙️</Text>
                         </TouchableOpacity>
                     </>
@@ -131,7 +130,7 @@ export default function RestaurantCard({ restaurant, userLocation, onDelete, use
             )}
 
             <View style={[styles.content, !isOpen && styles.grayscaleContent]}>
-                <Text style={styles.title}>{restaurant.name}</Text>
+                <Text style={[styles.title, { color: colors.text }]}>{restaurant.name}</Text>
                 <View style={styles.cuisineBadge}><Text style={styles.cuisineText}>{restaurant.cuisine}</Text></View>
                 <Text style={styles.rating}>{"★".repeat(restaurant.rating || 0)}{"☆".repeat(5 - (restaurant.rating || 0))}</Text>
                 
@@ -141,10 +140,10 @@ export default function RestaurantCard({ restaurant, userLocation, onDelete, use
                     ))}
                 </View>
 
-                <Text style={styles.metaText}>📍 {restaurant.address}</Text>
-                {distance && <Text style={styles.metaText}>🏃 {distance} km away</Text>}
-                <Text style={styles.metaText}>🕒 {restaurant.openingHours}</Text>
-                {restaurant.phone && <Text style={styles.metaText}>📞 {restaurant.phone}</Text>}
+                <Text style={[styles.metaText, { color: colors.text_muted }]}>📍 {restaurant.address}</Text>
+                {distance && <Text style={[styles.metaText, { color: colors.text_muted }]}>🏃 {distance} km away</Text>}
+                <Text style={[styles.metaText, { color: colors.text_muted }]}>🕒 {restaurant.openingHours}</Text>
+                {restaurant.phone && <Text style={[styles.metaText, { color: colors.text_muted }]}>📞 {restaurant.phone}</Text>}
             </View>
         </TouchableOpacity>
     );
