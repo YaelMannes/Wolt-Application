@@ -26,8 +26,6 @@ The project allows users to register, log in, browse restaurants, search for foo
 * User profile
 * Favorites
 * Dark / Light mode
-* React Web client
-* React Native mobile client
 
 ---
 
@@ -44,36 +42,17 @@ The project allows users to register, log in, browse restaurants, search for foo
 
 ## Running the Project
 
-From the project root directory, run:
+Run the following command from the project root directory:
 
 ```bash
 docker compose up --build
 ```
 
-The web application will be available at:
-
-```text
-http://localhost:3000
-```
-
-To run the mobile application:
-
-1. Open `mobile/api/api.js`.
-2. Update the `API_BASE_URL` with the IPv4 address of the computer running the backend.
-3. Open a terminal inside the `mobile` folder and run:
-
-```bash
-npm install
-npx expo start
-```
-
-Scan the QR code using Expo Go.
-
 ---
 
-## Project Documentation
+## Documentation
 
-The complete project documentation, including setup instructions, screenshots, and demonstrations of the system functionality, is available in the `wiki` folder.
+Detailed setup instructions, screenshots, and demonstrations of the system are available in the `wiki` folder.
 
 See:
 

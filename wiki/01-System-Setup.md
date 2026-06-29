@@ -27,12 +27,13 @@ This command starts:
 - MongoDB
 - Backend server
 - React web application
+- React Native mobile application
 
 ### Screenshot
 
 Screenshot of Docker Compose running.
 
-![Docker Compose](images/setup/docker-compose.jpeg)
+<img src="images/setup/docker-compose.jpeg" alt="Docker Compose" width="600">
 
 ## Checking the Backend
 
@@ -48,11 +49,11 @@ If everything is running correctly, the server returns the list of restaurants.
 
 ### Screenshot
 
-![Backend Check](images/setup/backend-check.jpeg)
+<img src="images/setup/backend-check.jpeg" alt="Backend Check" width="600">
 
 ## Running the Mobile App
 
-Before running the mobile application, open:
+Before running the system, open:
 
 ```text
 mobile/src/services/api.js
@@ -68,18 +69,19 @@ const API_BASE_URL = "http://192.168.1.185:8080/api";
 
 Replace the IP address with your own IPv4 address.
 
-Then open a terminal inside the `mobile` folder and run:
+After updating the IP address, run the project from the main project folder:
 
 ```bash
-npm install
-npx expo start
+docker compose up --build
 ```
+
+The mobile application starts automatically with Docker.
 
 Scan the QR code using Expo Go.
 
 ### Screenshot
 
-![Expo Start](images/setup/expo-start.jpeg)
+<img src="images/setup/expo-start.jpeg" alt="Expo Start" width="600">
 
 ## Expected Result
 

@@ -1,13 +1,8 @@
 # Wolt Project Documentation
 
-This folder contains the documentation for running and testing the full Wolt system.
+This folder contains the documentation for our Wolt project.
 
-The system includes:
-
-- Node.js + Express backend
-- MongoDB database
-- React web client
-- React Native mobile client
+The following pages explain how to run the project and demonstrate its main features.
 
 ## Pages
 
@@ -16,14 +11,4 @@ The system includes:
 3. [Restaurant and Product Management](03-Restaurant-and-Product-Management.md)
 4. [Orders](04-Orders.md)
 
-All screenshots are saved inside the `images` folder.
-
-## Screenshot Folders
-
-```text
-images/
-├── setup/
-├── auth/
-├── restaurants-products/
-└── orders/
-```
+All screenshots used in this documentation are located in the `images` folder.
