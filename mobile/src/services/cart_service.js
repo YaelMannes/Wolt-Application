@@ -18,13 +18,16 @@ export async function save_cart(items) {
 
 export async function add_to_cart(product) {
     const items = await load_cart();
-    const existing = items.find(i => i.id === (product.id || product._id));
+    const productId = product.id || product._id;
+    const restaurantId = product.restaurant_id || product.restaurantId;
+
+    const existing = items.find(i => i.id === productId);
     if (existing) {
         existing.quantity += 1;
     } else {
         items.push({ 
-            id: product.id || product._id, 
-            restaurant_id: product.restaurant_id, 
+            id: productId, 
+            restaurant_id: restaurantId,
             name: product.name, 
             price: Number(product.price) || 0, 
             quantity: 1 

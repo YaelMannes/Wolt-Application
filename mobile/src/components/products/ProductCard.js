@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, Image, TouchableOpacity, Alert } from "react-native";
+import { View, Text, Image, TouchableOpacity, Alert, Platform } from "react-native";
 import { useAuth } from "../../context/AuthContext";
 import { toggle_favorite_product } from "../../services/products_service";
 import styles from "./ProductCard.styles";
+import { useCart } from "../../context/CartContext";
 import { useTheme } from "../../context/ThemeContext";
 
 export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestaurantOpen, onEdit, onDelete, restaurantOwnerId }) {
@@ -11,6 +12,7 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
     const productId = item.id || item._id;
     const isOwner = user?.role === "restaurant_owner" && user?.id === restaurantOwnerId;
 
+    const { addToCart, checkCartConflict, clearCart } = useCart();
     const [isFavorite, setIsFavorite] = useState(user?.favoriteProducts?.includes(productId) || false);
 
     useEffect(() => {
@@ -51,6 +53,51 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
             }
         ]);
     };
+
+    const handleAddToCart = async () => {
+        // Ensure the item object passed to the context has a clear restaurant_id
+        const itemWithRestId = {
+            ...item,
+            restaurant_id: item.restaurant_id || item.restaurantId
+        };
+
+        if (checkCartConflict(itemWithRestId)) {
+
+            // Check if the application is running in a web browser
+            if (Platform.OS === 'web') {
+
+                // Browser-native confirmation dialog for Web
+                const userConfirmed = window.confirm(
+                    "You have items from a different restaurant in your cart. Do you want to clear the current cart and add this item?"
+                );
+                
+                if (userConfirmed) {
+                    await clearCart();
+                    await addToCart(itemWithRestId);
+                }
+            } else {
+
+                // Mobile-native for Android
+                Alert.alert(
+                    "Replace Cart",
+                    "You have items from a different restaurant in your cart. Do you want to clear the current cart and add this item?",
+                    [
+                        { text: "Cancel", style: "cancel" },
+                        { 
+                            text: "Replace", 
+                            onPress: async () => {
+                                await clearCart();
+                                await addToCart(itemWithRestId);
+                            } 
+                        }
+                    ]
+                );
+            }
+        } else {
+            // No conflict, proceed to add the item
+            await addToCart(itemWithRestId);
+        }
+    };;
 
     return (
         <View style={[styles.card, { backgroundColor: colors.surface }, !item.isAvailable && styles.grayscaleCard]}>        
@@ -114,9 +161,7 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
                     <Text style={[styles.price, { color: colors.text }]}>{"₪" + item.price}</Text> 
                     
                     {item.isAvailable && isLoggedIn && isRestaurantOpen && (
-                        <TouchableOpacity style={styles.addButton} onPress={async () => { await on_add_to_cart(item);
-                            }}
-                        >
+                        <TouchableOpacity style={styles.addButton} onPress={handleAddToCart}>
                             <Text style={styles.addButtonText}>Add</Text>
                         </TouchableOpacity>
                     )}

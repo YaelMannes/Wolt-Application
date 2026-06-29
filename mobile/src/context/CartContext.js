@@ -11,6 +11,14 @@ export const CartProvider = ({ children }) => {
         setCartItems(items);
     };
 
+    const checkCartConflict = (product) => {
+        if (!cartItems || cartItems.length === 0) return false;
+        
+        const incomingRestaurantId = product.restaurant_id || product.restaurantId;
+        
+        return cartItems[0].restaurant_id !== incomingRestaurantId;
+    };
+
     useEffect(() => {
         refreshCart();
     }, []);
@@ -36,7 +44,7 @@ export const CartProvider = ({ children }) => {
     };
 
     return (
-    <CartContext.Provider value={{ cartItems, addToCart, updateQuantity, removeFromCart, clearCart }}>
+    <CartContext.Provider value={{ cartItems, addToCart, updateQuantity, removeFromCart, clearCart, checkCartConflict }}>
         {children}
     </CartContext.Provider>
     );
