@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Text, Image, ScrollView, Pressable, Modal, Alert } from "react-native";
+import { View, Text, Image, ScrollView, Pressable, Modal, Alert, Platform } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 
 import AppInput from "../../components/common/AppInput";
@@ -7,7 +7,6 @@ import AppButton from "../../components/common/AppButton";
 import { register_user } from "../../services/auth_service";
 import { is_valid_email, is_valid_password } from "../../utils/validators";
 import styles from "./RegisterScreen.styles";
-
 
 const USER_ROLES = ["regular", "restaurant_owner"];
 const PHONE_PREFIXES = ["050", "052", "053", "054", "055", "056", "057", "058", "059"];
@@ -48,108 +47,94 @@ export default function RegisterScreen({ navigation }) {
     }
 
     function change_geolocation(field, amount) {
-    const current_value = Number(form.geolocation[field]) || 0;
+        const current_value = Number(form.geolocation[field]) || 0;
 
-    set_form({
-        ...form,
-        geolocation: {
-            ...form.geolocation,
-            [field]: String(current_value + amount)
-        }
-    });
-}
-
-function pick_image() {
-    Alert.alert(
-        "Choose profile image",
-        "Where do you want to choose the image from?",
-        [
-            {
-                text: "Gallery",
-                onPress: pick_image_from_gallery
-            },
-            {
-                text: "Camera",
-                onPress: pick_image_from_camera
-            },
-            {
-                text: "Cancel",
-                style: "cancel"
+        set_form({
+            ...form,
+            geolocation: {
+                ...form.geolocation,
+                [field]: String(current_value + amount)
             }
-        ]
-    );
-}
+        });
+    }
 
-async function pick_image_from_gallery() {
-    const result = await ImagePicker.launchImageLibraryAsync({
-        allowsEditing: true,
-        quality: 0.5,
-        base64: true
-    });
+    function pick_image() {
+        if (Platform.OS === "web") {
+            pick_image_from_gallery();
+            return;
+        }
 
-    if (!result.canceled) {
-        const asset = result.assets[0];
-        update_field(
-            "image",
-            asset.base64
-                ? `data:image/jpeg;base64,${asset.base64}`
-                : asset.uri
+        Alert.alert(
+            "Choose profile image",
+            "Where do you want to choose the image from?",
+            [
+                {
+                    text: "Gallery",
+                    onPress: pick_image_from_gallery
+                },
+                {
+                    text: "Camera",
+                    onPress: pick_image_from_camera
+                },
+                {
+                    text: "Cancel",
+                    style: "cancel"
+                }
+            ]
         );
     }
-}
 
-async function pick_image_from_camera() {
-    const permission = await ImagePicker.requestCameraPermissionsAsync();
+    async function pick_image_from_gallery() {
+        const result = await ImagePicker.launchImageLibraryAsync({
+            allowsEditing: true,
+            quality: 0.5,
+            base64: true
+        });
 
-    if (!permission.granted) {
-        set_error("Camera permission is required.");
-        return;
+        if (!result.canceled) {
+            const asset = result.assets[0];
+            update_field(
+                "image",
+                asset.base64
+                    ? `data:image/jpeg;base64,${asset.base64}`
+                    : asset.uri
+            );
+        }
     }
 
-    const result = await ImagePicker.launchCameraAsync({
-        allowsEditing: true,
-        quality: 0.5,
-        base64: true
-    });
+    async function pick_image_from_camera() {
+        const permission = await ImagePicker.requestCameraPermissionsAsync();
 
-    if (!result.canceled) {
-        const asset = result.assets[0];
-        update_field(
-            "image",
-            asset.base64
-                ? `data:image/jpeg;base64,${asset.base64}`
-                : asset.uri
-        );
+        if (!permission.granted) {
+            set_error("Camera permission is required.");
+            return;
+        }
+
+        const result = await ImagePicker.launchCameraAsync({
+            allowsEditing: true,
+            quality: 0.5,
+            base64: true
+        });
+
+        if (!result.canceled) {
+            const asset = result.assets[0];
+            update_field(
+                "image",
+                asset.base64
+                    ? `data:image/jpeg;base64,${asset.base64}`
+                    : asset.uri
+            );
+        }
     }
-}
+
     function validate_form() {
-        if (!form.username.trim()) {
-            return "Username is required.";
-        }
-
-        if (!form.name.trim()) {
-            return "Full name is required.";
-        }
-
-        if (form.phone_number.length !== 7) {
-            return "Please enter a valid 7-digit phone number.";
-        }
-
-        if (!form.address.trim()) {
-            return "Address is required.";
-        }
-
-        if (!form.email.trim()) {
-            return "Email is required.";
-        }
-
-        if (!is_valid_email(form.email)) {
-            return "Email is not valid.";
-        }
-
-        if (!form.role) {
-            return "Account type is required.";
-        }
+        if (!form.username.trim()) return "Username is required.";
+        if (!form.name.trim()) return "Full name is required.";
+        if (form.phone_number.length !== 7) return "Please enter a valid 7-digit phone number.";
+        if (!form.address.trim()) return "Address is required.";
+        if (!form.email.trim()) return "Email is required.";
+        if (!is_valid_email(form.email)) return "Email is not valid.";
+        if (!form.role) return "Account type is required.";
 
         if (
             form.geolocation.lat === "" ||
@@ -160,25 +145,13 @@ async function pick_image_from_camera() {
             return "Location is required.";
         }
 
-        if (!form.password.trim()) {
-            return "Password is required.";
-        }
-
+        if (!form.password.trim()) return "Password is required.";
         if (!is_valid_password(form.password)) {
             return "Password must be at least 8 characters and include letters and numbers.";
         }
-
-        if (!form.confirm_password.trim()) {
-            return "Please confirm your password.";
-        }
-
-        if (form.password !== form.confirm_password) {
-            return "Passwords do not match.";
-        }
-
-        if (!form.image) {
-            return "Profile image is required.";
-        }
+        if (!form.confirm_password.trim()) return "Please confirm your password.";
+        if (form.password !== form.confirm_password) return "Passwords do not match.";
+        if (!form.image) return "Profile image is required.";
 
         return "";
     }
@@ -231,11 +204,11 @@ async function pick_image_from_camera() {
                     </View>
                 )}
 
-            <AppButton
-                title="Choose Profile Image"
-                variant="secondary"
-                onPress={pick_image}
-            />
+                <AppButton
+                    title="Choose Profile Image"
+                    variant="secondary"
+                    onPress={pick_image}
+                />
             </View>
 
             <View style={styles.form_card}>
@@ -276,50 +249,52 @@ async function pick_image_from_camera() {
                     ))}
                 </View>
 
+                <Text style={styles.input_label}>Phone Number</Text>
 
-            <Text style={styles.input_label}>Phone Number</Text>
+                <View style={styles.phone_row}>
+                    <Pressable
+                        style={styles.prefix_button}
+                        onPress={() => set_is_prefix_modal_open(true)}
+                    >
+                        <Text style={styles.prefix_button_text}>{form.phone_prefix} ▼</Text>
+                    </Pressable>
 
-            <View style={styles.phone_row}>
-                <Pressable
-                    style={styles.prefix_button}
-                    onPress={() => set_is_prefix_modal_open(true)}
-                >
-                    <Text style={styles.prefix_button_text}>{form.phone_prefix} ▼</Text>
-                </Pressable>
-
-                <View style={styles.phone_input_box}>
-                    <AppInput
-                        placeholder="XXXXXXX"
-                        value={form.phone_number}
-                        onChangeText={(value) =>
-                            update_field("phone_number", value.replace(/\D/g, "").slice(0, 7))
-                        }
-                        keyboardType="number-pad"
-                        maxLength={7}
-                    />
-                </View>
-            </View>
-
-            <Modal visible={is_prefix_modal_open} transparent animationType="slide">
-                <Pressable style={styles.modal_overlay} onPress={() => set_is_prefix_modal_open(false)}>
-                    <View style={[styles.prefix_modal, { backgroundColor: 'white', padding: 20, borderRadius: 10, width: '80%', maxHeight: '60%' }]}>
-                        <ScrollView>
-                            {PHONE_PREFIXES.map((prefix) => (
-                                <Pressable
-                                    key={prefix}
-                                    style={{ paddingVertical: 15, borderBottomWidth: 1, borderBottomColor: '#eee' }}
-                                    onPress={() => {
-                                        update_field("phone_prefix", prefix);
-                                        set_is_prefix_modal_open(false);
-                                    }}
-                                >
-                                    <Text style={{ fontSize: 18, textAlign: 'center' }}>{prefix}</Text>
-                                </Pressable>
-                            ))}
-                        </ScrollView>
+                    <View style={styles.phone_input_box}>
+                        <AppInput
+                            placeholder="XXXXXXX"
+                            value={form.phone_number}
+                            onChangeText={(value) =>
+                                update_field("phone_number", value.replace(/\D/g, "").slice(0, 7))
+                            }
+                            keyboardType="number-pad"
+                            maxLength={7}
+                        />
                     </View>
-                </Pressable>
-            </Modal>
+                </View>
+
+                <Modal visible={is_prefix_modal_open} transparent animationType="slide">
+                    <Pressable
+                        style={styles.modal_overlay}
+                        onPress={() => set_is_prefix_modal_open(false)}
+                    >
+                        <View style={styles.prefix_modal}>
+                            <ScrollView>
+                                {PHONE_PREFIXES.map((prefix) => (
+                                    <Pressable
+                                        key={prefix}
+                                        style={styles.prefix_option}
+                                        onPress={() => {
+                                            update_field("phone_prefix", prefix);
+                                            set_is_prefix_modal_open(false);
+                                        }}
+                                    >
+                                        <Text style={styles.prefix_option_text}>{prefix}</Text>
+                                    </Pressable>
+                                ))}
+                            </ScrollView>
+                        </View>
+                    </Pressable>
+                </Modal>
 
                 <AppInput
                     placeholder="Address"
@@ -353,44 +328,43 @@ async function pick_image_from_camera() {
                     secureTextEntry
                 />
 
-            <View style={styles.location_row}>
-                <View style={styles.location_box}>
-                    <AppInput
-                        placeholder="Latitude"
-                        value={form.geolocation.lat}
-                        onChangeText={(v) => update_geolocation("lat", v)}
-                        keyboardType="numeric"
-                    />
+                <View style={styles.location_row}>
+                    <View style={styles.location_box}>
+                        <AppInput
+                            placeholder="Latitude"
+                            value={form.geolocation.lat}
+                            onChangeText={(v) => update_geolocation("lat", v)}
+                            keyboardType="numeric"
+                        />
 
-                    <View style={styles.inline_arrows}>
-                        <Pressable onPress={() => change_geolocation("lat", 1)}>
-                            <Text style={styles.inline_arrow_text}>▲</Text>
-                        </Pressable>
-                        <Pressable onPress={() => change_geolocation("lat", -1)}>
-                            <Text style={styles.inline_arrow_text}>▼</Text>
-                        </Pressable>
+                        <View style={styles.inline_arrows}>
+                            <Pressable onPress={() => change_geolocation("lat", 1)}>
+                                <Text style={styles.inline_arrow_text}>▲</Text>
+                            </Pressable>
+                            <Pressable onPress={() => change_geolocation("lat", -1)}>
+                                <Text style={styles.inline_arrow_text}>▼</Text>
+                            </Pressable>
+                        </View>
+                    </View>
+
+                    <View style={styles.location_box}>
+                        <AppInput
+                            placeholder="Longitude"
+                            value={form.geolocation.lng}
+                            onChangeText={(v) => update_geolocation("lng", v)}
+                            keyboardType="numeric"
+                        />
+
+                        <View style={styles.inline_arrows}>
+                            <Pressable onPress={() => change_geolocation("lng", 1)}>
+                                <Text style={styles.inline_arrow_text}>▲</Text>
+                            </Pressable>
+                            <Pressable onPress={() => change_geolocation("lng", -1)}>
+                                <Text style={styles.inline_arrow_text}>▼</Text>
+                            </Pressable>
+                        </View>
                     </View>
                 </View>
-
-                <View style={styles.location_box}>
-                    <AppInput
-                        placeholder="Longitude"
-                        value={form.geolocation.lng}
-                        onChangeText={(v) => update_geolocation("lng", v)}
-                        keyboardType="numeric"
-                    />
-
-                    <View style={styles.inline_arrows}>
-                        <Pressable onPress={() => change_geolocation("lng", 1)}>
-                            <Text style={styles.inline_arrow_text}>▲</Text>
-                        </Pressable>
-                        <Pressable onPress={() => change_geolocation("lng", -1)}>
-                            <Text style={styles.inline_arrow_text}>▼</Text>
-                        </Pressable>
-                    </View>
-                </View>
-            </View>
-
 
                 {error ? <Text style={styles.error}>{error}</Text> : null}
 
