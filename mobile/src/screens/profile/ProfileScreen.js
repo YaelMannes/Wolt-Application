@@ -11,7 +11,6 @@ export default function ProfileScreen() {
     const { user, logout } = useAuth();
     const { clearCart } = useCart();
     const { colors, isDark, toggleTheme } = useTheme();
-    
     const styles = getDynamicStyles(colors);
 
 function handle_logout() {
