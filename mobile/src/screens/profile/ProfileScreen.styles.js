@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
-import { colors, radius, spacing, typography, shadows } from "../../styles/theme";
+import { radius, spacing, typography, shadows } from "../../styles/theme";
 
-const styles = StyleSheet.create({
+const getDynamicStyles = (colors) => StyleSheet.create({
     container: {
         flex: 1,
         padding: spacing.xl,
@@ -71,4 +71,4 @@ const styles = StyleSheet.create({
     }
 });
 
-export default styles;
+export default getDynamicStyles;

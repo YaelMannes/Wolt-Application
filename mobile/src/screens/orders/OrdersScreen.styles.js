@@ -1,7 +1,7 @@
-import { StyleSheet, Platform } from "react-native"; 
-import { colors, radius, spacing, typography, shadows } from "../../styles/theme"; 
+import { StyleSheet, Platform } from "react-native";
+import { colors, radius, spacing, typography, shadows } from "../../styles/theme";
 
-const styles = StyleSheet.create({ 
+const styles = StyleSheet.create({
     safeArea: {
         flex: 1,
         backgroundColor: colors.background
@@ -79,7 +79,7 @@ const styles = StyleSheet.create({
     total: { 
         fontSize: typography.body, 
         fontWeight: "900", 
-        color: colors.primary_dark, 
+        color: colors.primary, 
         textAlign: "right", 
         marginTop: spacing.sm 
     } 

@@ -1,23 +1,25 @@
 import React from "react";
-import { View, Text, Image, Alert } from "react-native";
+import { View, Text, Image, TouchableOpacity, Alert } from "react-native";
+import { Ionicons } from "@expo/vector-icons";
 import AppButton from "../../components/common/AppButton";
 import { useAuth } from "../../context/AuthContext";
-import styles from "./ProfileScreen.styles";
+import { useTheme } from "../../context/ThemeContext";
 import { useCart } from "../../context/CartContext";
+import getDynamicStyles from "./ProfileScreen.styles";
 
 export default function ProfileScreen() {
     const { user, logout } = useAuth();
     const { clearCart } = useCart();
+    const { colors, isDark, toggleTheme } = useTheme();
+    
+    const styles = getDynamicStyles(colors);
 
     function handle_logout() {
         Alert.alert(
             "Logout",
             "Are you sure you want to log out?",
             [
-                {
-                    text: "Cancel",
-                    style: "cancel"
-                },
+                { text: "Cancel", style: "cancel" },
                 {
                     text: "Logout",
                     style: "destructive",
@@ -69,6 +71,13 @@ export default function ProfileScreen() {
                     <Text style={styles.label}>🛡️ Role</Text>
                     <Text style={styles.value}>{user?.role || "Not provided"}</Text>
                 </View>
+
+                <TouchableOpacity onPress={toggleTheme} style={{ marginVertical: 20, alignItems: 'center' }}>
+                    <Ionicons name={isDark ? "sunny" : "moon"} size={30} color={colors.text} />
+                    <Text style={{ color: colors.text }}>
+                        {isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+                    </Text>
+                </TouchableOpacity>
 
                 <View style={styles.logout_box}>
                     <AppButton title="Logout" onPress={handle_logout} />

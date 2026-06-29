@@ -2,30 +2,31 @@ import React from "react";
 import { View, Text, FlatList, TouchableOpacity, SafeAreaView, StatusBar } from "react-native";
 import { useNavigation } from "@react-navigation/native";
 import { useCart } from "../../context/CartContext";
-import { DELIVERY_FEE, remove_from_cart } from "../../services/cart_service";
+import { DELIVERY_FEE } from "../../services/cart_service";
 import styles from "./CartScreen.styles";
 import AppButton from "../../components/common/AppButton";
-import { colors } from "../../styles/theme";
+import { useTheme } from "../../context/ThemeContext";
 
 export default function CartScreen() {
     const navigation = useNavigation();
     const { cartItems, updateQuantity, removeFromCart } = useCart();
+    const { colors } = useTheme();
 
     const subtotal = cartItems.reduce((sum, i) => sum + (Number(i.price) * i.quantity), 0);
     const total = subtotal + DELIVERY_FEE;
 
     const renderItem = ({ item }) => (
-        <View style={styles.item_card}>
+        <View style={[styles.item_card, { backgroundColor: colors.surface }]}>
             <View style={{ flex: 1 }}>
-                <Text style={styles.item_name}>{item.name}</Text>
-                <Text style={styles.item_price}>₪{(Number(item.price) * item.quantity).toFixed(2)}</Text>
+                <Text style={[styles.item_name, { color: colors.text }]}>{item.name}</Text>
+                <Text style={[styles.item_price, { color: colors.primary }]}>₪{(Number(item.price) * item.quantity).toFixed(2)}</Text>
             </View>
             
             <View style={styles.qty_row}>
                 <TouchableOpacity style={styles.qty_btn} onPress={() => updateQuantity(item.id, item.quantity - 1)}>
                     <Text style={styles.qty_btn_text}>−</Text>
                 </TouchableOpacity>
-                <Text style={styles.qty_text}>{item.quantity}</Text>
+                <Text style={[styles.qty_text, { color: colors.text }]}>{item.quantity}</Text>
                 <TouchableOpacity style={styles.qty_btn} onPress={() => updateQuantity(item.id, item.quantity + 1)}>
                     <Text style={styles.qty_btn_text}>+</Text>
                 </TouchableOpacity>
@@ -38,17 +39,17 @@ export default function CartScreen() {
 
     return (
         <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
-            <StatusBar barStyle="dark-content" backgroundColor={colors.background} />
+            <StatusBar barStyle={colors.dark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
             
-            <View style={styles.headerContainer}>
-                <Text style={styles.title}>Cart</Text>
-            </View>
+            <View style={[styles.container, { backgroundColor: colors.background }]}>
+                <View style={styles.header}>
+                    <Text style={[styles.title, { color: colors.text }]}>Cart</Text>
+                </View>
 
-            <View style={styles.container}>
                 {cartItems.length === 0 ? (
-                    <View style={styles.empty_card}>
-                        <Text style={styles.empty_title}>Your cart is empty</Text>
-                        <Text style={styles.empty_text}>Add items from a restaurant to get started.</Text>
+                    <View style={[styles.empty_card, { backgroundColor: colors.surface }]}>
+                        <Text style={[styles.empty_title, { color: colors.text }]}>Your cart is empty</Text>
+                        <Text style={[styles.empty_text, { color: colors.text_muted }]}>Add items from a restaurant to get started.</Text>
                     </View>
                 ) : (
                     <>
@@ -56,22 +57,23 @@ export default function CartScreen() {
                             data={cartItems} 
                             keyExtractor={(i) => i.id.toString()} 
                             renderItem={renderItem} 
+                            style={{ flex: 1 }}
                             showsVerticalScrollIndicator={false}
                             contentContainerStyle={{ paddingBottom: 20 }}
                         />
                         
-                        <View style={styles.summary_card}>
+                        <View style={[styles.summary_card, { backgroundColor: colors.surface }]}>
                             <View style={styles.summary_row}>
-                                <Text style={styles.summary_label}>Subtotal</Text>
-                                <Text style={styles.summary_value}>₪{subtotal.toFixed(2)}</Text>
+                                <Text style={[styles.summary_label, { color: colors.text_muted }]}>Subtotal</Text>
+                                <Text style={[styles.summary_value, { color: colors.text }]}>₪{subtotal.toFixed(2)}</Text>
                             </View>
                             <View style={styles.summary_row}>
-                                <Text style={styles.summary_label}>Delivery fee</Text>
-                                <Text style={styles.summary_value}>₪{DELIVERY_FEE.toFixed(2)}</Text>
+                                <Text style={[styles.summary_label, { color: colors.text_muted }]}>Delivery fee</Text>
+                                <Text style={[styles.summary_value, { color: colors.text }]}>₪{DELIVERY_FEE.toFixed(2)}</Text>
                             </View>
                             <View style={[styles.summary_row, styles.total_row]}>
-                                <Text style={styles.total_label}>Total</Text>
-                                <Text style={styles.total_value}>₪{total.toFixed(2)}</Text>
+                                <Text style={[styles.total_label, { color: colors.text }]}>Total</Text>
+                                <Text style={[styles.total_value, { color: colors.text }]}>₪{total.toFixed(2)}</Text>
                             </View>
                             <AppButton 
                                 title="Checkout" 
