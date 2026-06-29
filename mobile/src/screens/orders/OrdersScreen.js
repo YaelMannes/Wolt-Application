@@ -74,7 +74,7 @@ export default function OrdersScreen() {
                         keyExtractor={(o, i) => o.id || o._id || String(i)} 
                         renderItem={render_order} 
                         showsVerticalScrollIndicator={false}
-                        contentContainerStyle={{ paddingBottom: 20 }}
+                        contentContainerStyle={{ paddingBottom: 100 }}
                     /> 
                 )} 
             </View> 
