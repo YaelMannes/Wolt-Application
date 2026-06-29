@@ -11,12 +11,11 @@ The home page displays restaurants from the backend.
 The restaurants are not hard coded in the client.
 They are loaded dynamically from the server.
 
-Add screenshots:
+Screenshots:
 
-```markdown
-![Owner Restaurants](images/restaurants-products/Home_screen_owners.jpeg)
-![Regular Restaurants](images/restaurants-products/Home_screen_regular.jpeg)
-```
+<img src="images/restaurants-products/Home_screen_owners.jpeg" alt="Owner Restaurants" width="300">
+
+<img src="images/restaurants-products/Home_screen_regular.jpeg" alt="Regular Restaurants" width="300">
 
 ## Create Restaurant
 
@@ -34,40 +33,33 @@ Restaurant details include:
 
 ### Owner Client
 
-```markdown
-![Owner Create Restaurant](images/restaurants-products/Add_restaurant_owners.jpeg)
-```
+<img src="images/restaurants-products/Add_restaurant_owners.jpeg" alt="Owner Create Restaurant" width="300">
 
 ## Edit Restaurant
 
 A restaurant owner can update restaurant details.
 
-Add screenshots:
+Screenshots:
 
-```markdown
-![Owner Edit Restaurant](images/restaurants-products/Edit_restaurant_owners.jpeg)
-```
+<img src="images/restaurants-products/Edit_restaurant_owners.jpeg" alt="Owner Edit Restaurant" width="300">
 
 ## Delete Restaurant
 
 A restaurant owner can delete his restaurant and verify that it was removed from the list.
 
-Add screenshots:
+Screenshots:
 
-```markdown
-![Owner Delete Restaurant](images/restaurants-products/Delet_restaurant_owners.jpeg)
-```
+<img src="images/restaurants-products/Delet_restaurant_owners.jpeg" alt="Owner Delete Restaurant" width="300">
 
 ## Product Menu
 
 Each restaurant has a menu with products that are loaded from the backend.
 
-Add screenshots:
+Screenshots:
 
-```markdown
-![Owner Menu](images/restaurants-products/Restaurant_details_owners.jpeg)
-![Regular Menu](images/restaurants-products/Restaurant_details_regular.jpeg)
-```
+<img src="images/restaurants-products/Restaurant_details_owners.jpeg" alt="Owner Menu" width="300">
+
+<img src="images/restaurants-products/Restaurant_details_regular.jpeg" alt="Regular Menu" width="300">
 
 ## Add Product
 
@@ -81,23 +73,19 @@ Product details include:
 - Image
 - Availability
 
-Add screenshots:
+Screenshots:
 
-```markdown
-![Owner Add Product](images/restaurants-products/Add_products_owners.jpeg)
-![Owner Add Product filled](images/restaurants-products/Add_products_filled_owners.jpeg)
+<img src="images/restaurants-products/Add_products_owners.jpeg" alt="Owner Add Product" width="300">
 
-```
+<img src="images/restaurants-products/Add_products_filled_owners.jpeg" alt="Owner Add Product filled" width="300">
 
 ## Edit Product
 
 A restaurant owner can update product details such as price, description, image and availability.
 
-Add screenshots:
+Screenshots:
 
-```markdown
-![Owner Edit Product](images/restaurants-products/Edit_product_owners.jpeg)
-```
+<img src="images/restaurants-products/Edit_product_owners.jpeg" alt="Owner Edit Product" width="300">
 
 ## Product Out of Stock
 
@@ -105,28 +93,22 @@ A product can be marked as out of stock.
 
 When a product is out of stock, users cannot add it to the cart.
 
-Add screenshots:
+Screenshots:
 
-```markdown
-![Out Of Stock](images/restaurants-products/Out_of_stock.jpeg)
-```
+<img src="images/restaurants-products/Out_of_stock.jpeg" alt="Out Of Stock" width="300">
 
 ## Delete Product
 
 A restaurant owner can delete a product from the menu.
 
-Add screenshots:
+Screenshots:
 
-```markdown
-![Owner Delete Product](images/restaurants-products/Delete_product_owners.jpeg)
-```
+<img src="images/restaurants-products/Delete_product_owners.jpeg" alt="Owner Delete Product" width="300">
 
 ## Favorites
 
 Users can mark restaurants and products as favorites.
 
-Add screenshots:
+Screenshots:
 
-```markdown
-![Favorites](images/restaurants-products/Favorites.jpeg)
-```
+<img src="images/restaurants-products/Favorites.jpeg" alt="Favorites" width="300">
