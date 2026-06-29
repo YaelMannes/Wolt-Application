@@ -4,8 +4,13 @@ import { radius, spacing, typography, shadows } from "../../styles/theme";
 const getDynamicStyles = (colors) => StyleSheet.create({
     container: {
         flex: 1,
+        backgroundColor: colors.background
+    },
+
+    content_container: {
+        flexGrow: 1,
         padding: spacing.xl,
-        backgroundColor: colors.background,
+        paddingBottom: 120,
         justifyContent: "center"
     },
 
@@ -68,14 +73,6 @@ const getDynamicStyles = (colors) => StyleSheet.create({
 
     logout_box: {
         marginTop: spacing.md
-    },
-
-    content_container: {
-    paddingBottom: 120
-    },
-    content_container: {
-        flexGrow: 1,
-        paddingBottom: 120
     }
 });
 
