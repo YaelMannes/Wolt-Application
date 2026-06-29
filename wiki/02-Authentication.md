@@ -35,18 +35,6 @@ Password validation:
 
 The confirm password field must match the password.
 
-### Web Client
-
-Add screenshots:
-
-```markdown
-![Web Register Empty](images/auth/web-register-empty.png)
-![Web Register Filled](images/auth/web-register-filled.png)
-```
-
-### Mobile Client
-
-Add screenshots:
 
 ```markdown
 ![Screenshot of the empty registration page](images/auth/mobile-register-empty.png)
@@ -64,18 +52,12 @@ After a successful login:
 - Protected pages become available.
 - The token is used for authenticated requests.
 
-### Web Client
-
-```markdown
-![Web Login](images/auth/web-login.png)
-![Web Home Logged In](images/auth/web-home-logged-in.png)
-```
-
-### Mobile Client
-
 ```markdown
 ![Mobile Login](images/auth/mobile-login.png)
-![Mobile Home Logged In](images/auth/mobile-home-logged-in.png)
+```markdown
+![Mobile home page for restaurant owner](images/auth/mobile-home-restaurant-owner.png)
+
+![Mobile home page for regular user](images/auth/mobile-home-regular-user.png)
 ```
 
 ## Validation Examples
@@ -99,14 +81,22 @@ Add screenshots:
 
 ## Logout
 
-When the user logs out:
+When the user chooses to log out, a confirmation message is displayed.
 
-- The token is removed.
-- The user is returned to the login page.
-- Protected actions are no longer available.
+If the user confirms the action, they are returned to the Login page.
 
-Add screenshot:
+### Screenshot
 
 ```markdown
-![Logout](images/auth/logout.png)
+![Logout confirmation](images/auth/logout-confirmation.png)
+```
+
+## User Profile
+
+The user can open the profile page and view the saved user details.
+
+Add screenshots:
+
+```markdown
+![Mobile User Profile](images/auth/mobile-user-profile.png)
 ```
