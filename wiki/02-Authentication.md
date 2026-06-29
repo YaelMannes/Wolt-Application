@@ -50,7 +50,7 @@ After a successful login:
 - Protected pages become available.
 - The token is used for authenticated requests.
 
-![Mobile Login](images/auth/mobile-login.jpeg)
+<img src="images/auth/mobile-login.jpeg" width="300">
 ![Mobile home page for restaurant owner](images/auth/mobile-home-restaurant-owner.jpeg)
 ![Mobile home page for regular user](images/auth/mobile-home-regular-user.jpeg)
 
