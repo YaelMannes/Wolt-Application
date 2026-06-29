@@ -67,7 +67,7 @@ Examples:
 - Password confirmation does not match
 - Username already exists
 
-Add screenshots:
+Screenshots:
 
 <img src="images/auth/validation-error.jpeg" alt="Validation error" width="300">
 <img src="images/auth/wrong-login.jpeg" alt="Wrong login" width="300">
@@ -86,6 +86,6 @@ If the user confirms the action, they are returned to the Login page.
 
 The user can open the profile page and view the saved user details.
 
-Add screenshots:
+Screenshots:
 
 <img src="images/auth/mobile-user-profile.jpeg" alt="Mobile user profile" width="300">
