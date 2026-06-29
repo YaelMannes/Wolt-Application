@@ -112,7 +112,9 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
                     <Text style={styles.price}>{"₪" + item.price}</Text> 
                     
                     {item.isAvailable && isLoggedIn && isRestaurantOpen && (
-                        <TouchableOpacity style={styles.addButton} onPress={() => on_add_to_cart(item)}>
+                        <TouchableOpacity style={styles.addButton} onPress={async () => { await on_add_to_cart(item);
+                            }}
+                        >
                             <Text style={styles.addButtonText}>Add</Text>
                         </TouchableOpacity>
                     )}

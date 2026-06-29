@@ -1,17 +1,20 @@
 import React, { useEffect, useState, useCallback } from "react";
-import { View, Text, Image, ScrollView, ActivityIndicator, TouchableOpacity, Alert } from "react-native";
+import { View, Text, Image, ScrollView, ActivityIndicator, TouchableOpacity, Alert, Platform } from "react-native";
 import { get_restaurant_by_id } from "../../services/restaurants_service";
 import { get_products_by_restaurant, delete_product } from "../../services/products_service";
 import ProductCard from "../../components/products/ProductCard";
 import { useNavigation, useRoute, useFocusEffect } from "@react-navigation/native";
 import SearchBar from "../../components/common/SearchBar";
 import { useAuth } from "../../context/AuthContext";
+import { add_to_cart } from "../../services/cart_service";
 import styles from "./RestaurantDetailsScreen.styles";
+import { useCart } from "../../context/CartContext";
 
 export default function RestaurantPage() {
     const navigation = useNavigation();
     const route = useRoute();
     const { id } = route.params;
+    const { addToCart } = useCart();
 
     const CATEGORIES = ["All", "Appetizers", "Breakfast", "Main Course", "Soups", "Dessert", "Salads", "Drinks", "Alcoholic Beverages", "Sushi", "Combo"];
     const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free", "Special"];
@@ -27,6 +30,18 @@ export default function RestaurantPage() {
 
     const { user } = useAuth();
     const isLoggedIn = !!user;
+
+    const handleAdd = async (product) => {
+        await addToCart({ 
+            ...product, 
+            restaurant_id: restaurant?.id || restaurant?._id?.toString()
+        });
+        if (Platform.OS === "web") {
+            window.alert(`${product.name} added to cart!`);
+        } else {
+            Alert.alert("Added!", `${product.name} added to cart.`);
+        }
+    };
     
     const fetchRestaurantProducts = async () => {
         try {
@@ -182,7 +197,7 @@ export default function RestaurantPage() {
                         isLoggedIn={isLoggedIn}
                         isRestaurantOpen={isRestaurantOpen}
                         restaurantOwnerId={restaurant?.ownerId}
-                        on_add_to_cart={(product) => console.log("Added:", product)}
+                        on_add_to_cart={handleAdd}
                         onEdit={handleEditProduct}
                         onDelete={handleDeleteProduct}
                     />
