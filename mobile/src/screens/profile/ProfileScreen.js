@@ -3,9 +3,11 @@ import { View, Text, Image, Alert } from "react-native";
 import AppButton from "../../components/common/AppButton";
 import { useAuth } from "../../context/AuthContext";
 import styles from "./ProfileScreen.styles";
+import { useCart } from "../../context/CartContext";
 
 export default function ProfileScreen() {
     const { user, logout } = useAuth();
+    const { clearCart } = useCart();
 
     function handle_logout() {
         Alert.alert(
@@ -19,7 +21,10 @@ export default function ProfileScreen() {
                 {
                     text: "Logout",
                     style: "destructive",
-                    onPress: logout
+                    onPress: () => {
+                        clearCart();
+                        logout();
+                    }
                 }
             ]
         );
