@@ -35,23 +35,10 @@ Password validation:
 
 The confirm password field must match the password.
 
-### Web Client
 
-Add screenshots:
+<img src="images/auth/mobile-register-empty.jpeg" alt="Screenshot of the empty registration page" width="300">
 
-```markdown
-![Web Register Empty](images/auth/web-register-empty.png)
-![Web Register Filled](images/auth/web-register-filled.png)
-```
-
-### Mobile Client
-
-Add screenshots:
-
-```markdown
-![Screenshot of the empty registration page](images/auth/mobile-register-empty.png)
-![Screenshot of the registration page after filling in all required fields](images/auth/mobile-register-filled.png)
-```
+<img src="images/auth/mobile-register-filled.jpeg" alt="Screenshot of the registration page after filling in all required fields" width="300">
 
 ## Login
 
@@ -64,19 +51,9 @@ After a successful login:
 - Protected pages become available.
 - The token is used for authenticated requests.
 
-### Web Client
-
-```markdown
-![Web Login](images/auth/web-login.png)
-![Web Home Logged In](images/auth/web-home-logged-in.png)
-```
-
-### Mobile Client
-
-```markdown
-![Mobile Login](images/auth/mobile-login.png)
-![Mobile Home Logged In](images/auth/mobile-home-logged-in.png)
-```
+<img src="images/auth/mobile-login.jpeg" width="300">
+<img src="images/auth/mobile-home-restaurant-owner.jpeg" alt="Mobile home page for restaurant owner" width="300">
+<img src="images/auth/mobile-home-regular-user.jpeg" alt="Mobile home page for regular user" width="300">
 
 ## Validation Examples
 
@@ -92,21 +69,23 @@ Examples:
 
 Add screenshots:
 
-```markdown
-![Validation Error](images/auth/validation-error.png)
-![Wrong Login](images/auth/wrong-login.png)
-```
+<img src="images/auth/validation-error.jpeg" alt="Validation error" width="300">
+<img src="images/auth/wrong-login.jpeg" alt="Wrong login" width="300">
 
 ## Logout
 
-When the user logs out:
+When the user chooses to log out, a confirmation message is displayed.
 
-- The token is removed.
-- The user is returned to the login page.
-- Protected actions are no longer available.
+If the user confirms the action, they are returned to the Login page.
 
-Add screenshot:
+### Screenshot
 
-```markdown
-![Logout](images/auth/logout.png)
-```
+<img src="images/auth/logout-confirmation.jpeg" alt="Logout confirmation" width="300">
+
+## User Profile
+
+The user can open the profile page and view the saved user details.
+
+Add screenshots:
+
+<img src="images/auth/mobile-user-profile.jpeg" alt="Mobile user profile" width="300">

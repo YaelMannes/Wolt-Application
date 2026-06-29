@@ -1,95 +1,72 @@
 # System Setup
 
-This page explains how we run the full project together.
+This page explains how to run the entire project.
 
 ## Project Structure
 
-Our project contains:
+Our project includes:
 
 - MongoDB database
-- Backend server with Node.js and Express
+- Node.js + Express backend
 - React web application
-- React Native mobile application with Expo
+- React Native mobile application (Expo)
 
-The backend is responsible for the API requests and for saving the data in MongoDB.
-The web client and the mobile client both use the backend API.
+The backend handles all API requests and stores the data in MongoDB.
+Both the web application and the mobile application use the same backend.
 
-## Running the Web System
+## Running the System
 
-Open a Linux terminal from the main project folder and run:
+Open a Linux terminal from the project folder and run:
 
 ```bash
 docker compose up --build
 ```
 
-This command builds and runs:
+This command starts:
 
 - MongoDB
 - Backend server
-- React web client
-
-After the containers are running, open the web application:
-
-```text
-http://localhost:3000
-```
+- React web application
 
 ### Screenshot
 
-Screenshot of Docker Compose running:
+Screenshot of Docker Compose running.
 
-```markdown
-![Docker Compose](images/setup/docker-compose.png)
-```
-
-Screenshot of the web application running:
-
-```markdown
-![Web Home Page](images/setup/web-home.png)
-```
+![Docker Compose](images/setup/docker-compose.jpeg)
 
 ## Checking the Backend
 
 The backend runs on port `8080`.
 
-Example request:
+Run the following command:
 
 ```bash
 curl http://localhost:8080/api/restaurants
 ```
 
-This should return the list of restaurants from the server.
+If everything is running correctly, the server returns the list of restaurants.
 
 ### Screenshot
 
-```markdown
-![Backend Check](images/setup/backend-check.png)
-```
+![Backend Check](images/setup/backend-check.jpeg)
 
 ## Running the Mobile App
 
-Before running the mobile application, open this file:
+Before running the mobile application, open:
 
 ```text
 mobile/src/services/api.js
 ```
 
-In line 3, update the API address:
+Update line 3 with the IPv4 address of the computer running the backend.
+
+Example:
 
 ```javascript
 const API_BASE_URL = "http://192.168.1.185:8080/api";
 ```
 
-Replace the IP address with the personal IPv4 address of the computer that runs the backend.
-
-For example:
-
-```javascript
-const API_BASE_URL = "http://192.168.X.XXX:8080/api";
-```
-
-We need this because the mobile phone does not use the same `localhost` as the computer.
-The phone has to connect to the backend using the computer IP address.
+Replace the IP address with your own IPv4 address.
 
 Then open a terminal inside the `mobile` folder and run:
 
@@ -98,20 +75,17 @@ npm install
 npx expo start
 ```
 
-Scan the QR code with Expo Go.
+Scan the QR code using Expo Go.
 
 ### Screenshot
 
-```markdown
-![Expo Start](images/setup/expo-start.png)
-```
+![Expo Start](images/setup/expo-start.jpeg)
 
 ## Expected Result
 
-At the end of this stage:
+At this point:
 
 - MongoDB is running.
-- Backend is running.
-- React web client is running.
-- Expo mobile client is running.
-- Both clients can communicate with the same backend.
+- The backend server is running.
+- The web application is running.
+- The mobile application is connected to the backend.
