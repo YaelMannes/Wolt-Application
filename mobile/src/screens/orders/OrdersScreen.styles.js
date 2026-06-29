@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { colors, radius, spacing, typography, shadows } from "../../styles/theme";
+import { radius, spacing, typography, shadows } from "../../styles/theme";
 
 const styles = StyleSheet.create({
     container: {
@@ -10,11 +10,9 @@ const styles = StyleSheet.create({
     title: {
         fontSize: typography.title,
         fontWeight: "900",
-        color: colors.text,
         marginBottom: spacing.lg
     },
     card: {
-        backgroundColor: colors.surface,
         borderRadius: radius.xl,
         padding: spacing.xl,
         borderWidth: 1,
@@ -24,11 +22,9 @@ const styles = StyleSheet.create({
     card_title: {
         fontSize: typography.subtitle,
         fontWeight: "900",
-        color: colors.text,
         marginBottom: spacing.sm
     },
     card_text: {
-        color: colors.text_muted,
         lineHeight: 21
     }
 });

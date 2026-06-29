@@ -1,15 +1,16 @@
 import { StyleSheet } from "react-native";
-import { colors, radius, spacing, typography, shadows } from "../../styles/theme";
+import { radius, spacing, typography, shadows } from "../../styles/theme";
 
-const styles = StyleSheet.create({
+// אנחנו מקבלים את ה-colors כפרמטר ומחזירים את כל הסטיילים שהיו לך
+const getDynamicStyles = (colors) => StyleSheet.create({
     container: {
         flex: 1,
         padding: spacing.xl,
-        backgroundColor: colors.background,
+        backgroundColor: colors.background, // דינמי
         justifyContent: "center"
     },
     card: {
-        backgroundColor: colors.surface,
+        backgroundColor: colors.surface, // דינמי
         borderRadius: radius.xl,
         padding: spacing.xl,
         borderWidth: 1,
@@ -23,20 +24,20 @@ const styles = StyleSheet.create({
         alignSelf: "center",
         marginBottom: spacing.lg,
         borderWidth: 3,
-        borderColor: colors.primary
+        borderColor: colors.primary // קבוע
     },
     title: {
         fontSize: typography.title,
         fontWeight: "900",
-        color: colors.text,
+        color: colors.text, // דינמי
         marginBottom: spacing.lg,
         textAlign: "center"
     },
     row: {
         fontSize: typography.body,
-        color: colors.text,
+        color: colors.text, // דינמי
         marginBottom: spacing.sm
     }
 });
 
-export default styles;
+export default getDynamicStyles;

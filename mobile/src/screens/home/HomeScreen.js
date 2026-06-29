@@ -1,14 +1,16 @@
-import React, { useState, useEffect, useCallback  } from "react";
+import React, { useState, useCallback  } from "react";
 import { View, Text, ActivityIndicator, StatusBar, ScrollView, TouchableOpacity } from "react-native";
 import SearchBar from "../../components/common/SearchBar";
 import RestaurantList from "../../components/restaurants/RestaurantList";
 import { get_restaurants } from "../../services/restaurants_service";
 import { useNavigation, useFocusEffect } from "@react-navigation/native";
 import { useAuth } from "../../context/AuthContext";
+import { useTheme } from "../../context/ThemeContext";
 import styles from "./HomeScreen.styles";
 
 export default function HomeScreen() {
     const navigation = useNavigation();
+    const { colors, isDark } = useTheme();
     const [restaurants, set_restaurants] = useState([]);
     const [loading, set_loading] = useState(true);
     const [searchText, setSearchText] = useState("");
@@ -49,22 +51,29 @@ export default function HomeScreen() {
     });
 
     return (
-        <View style={styles.container}>
-            <StatusBar barStyle="light-content" />
+        <View style={[styles.container, { backgroundColor: colors.background }]}>
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} />
             
             <View>
-                <View style={styles.header_card}>
-                    <Text style={styles.greeting}>Hello 👋</Text>
-                    <Text style={styles.title}>Food delivered near you</Text>
+                <View style={[styles.header_card, { backgroundColor: colors.surface }]}>
+                    <Text style={[styles.greeting, { color: colors.text_muted }]}>Hello 👋</Text>
+                    <Text style={[styles.title, { color: colors.text }]}>Food delivered near you</Text>
                     <SearchBar placeholder="Search restaurants" value={searchText} on_change={setSearchText} />
                 </View>
 
                 {/* Cuisine categories filter */}
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryRow}>
                     {cuisines.map(c => (
-                        <TouchableOpacity key={c} onPress={() => setSelectedCuisine(c === selectedCuisine ? "All" : c)} 
-                            style={[styles.categoryPill, selectedCuisine === c && styles.activePill]}>
-                            <Text style={selectedCuisine === c ? styles.activeText : styles.pillText}>{c}</Text>
+                        <TouchableOpacity 
+                            key={c} 
+                            onPress={() => setSelectedCuisine(c === selectedCuisine ? "All" : c)} 
+                            style={[
+                                styles.categoryPill, 
+                                { backgroundColor: selectedCuisine === c ? colors.primary : colors.surface },
+                                selectedCuisine === c && styles.activePill
+                            ]}
+                        >
+                            <Text style={[selectedCuisine === c ? styles.activeText : { color: colors.text }]}>{c}</Text>
                         </TouchableOpacity>
                     ))}
                 </ScrollView>
@@ -72,27 +81,35 @@ export default function HomeScreen() {
                 {/* Dietary preferences filter */}
                 <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.dietaryRow}>
                     {dietaryOptions.map(d => (
-                        <TouchableOpacity key={d} onPress={() => setSelectedDietary(prev => prev.includes(d) ? prev.filter(i => i !== d) : [...prev, d])}
-                            style={[styles.dietaryPill, selectedDietary.includes(d) && styles.activeDietary]}>
-                            <Text style={selectedDietary.includes(d) ? styles.activeText : styles.pillText}>{d}</Text>
+                        <TouchableOpacity 
+                            key={d} 
+                            onPress={() => setSelectedDietary(prev => prev.includes(d) ? prev.filter(i => i !== d) : [...prev, d])}
+                            style={[
+                                styles.dietaryPill, 
+                                { backgroundColor: selectedDietary.includes(d) ? colors.primary : colors.surface },
+                                selectedDietary.includes(d) && styles.activeDietary
+                            ]}
+                        >
+                            <Text style={[selectedDietary.includes(d) ? styles.activeText : { color: colors.text }]}>{d}</Text>
                         </TouchableOpacity>
                     ))}
                 </ScrollView>
 
-                {/* Add New Restaurant card (only for owners) */}
+                {/* Add New Restaurant card */}
                 {user?.role === "restaurant_owner" && (
                     <TouchableOpacity 
-                        style={styles.addCard} 
+                        style={[styles.addCard, { backgroundColor: colors.surface }]} 
                         onPress={() => navigation.navigate("AddRestaurant", { ownerId: user.id })}
                     >
-                        <Text style={styles.plusIcon}>+</Text>
-                        <Text style={styles.addCardText}>Add New Restaurant</Text>
+                        <Text style={[styles.plusIcon, { color: colors.primary }]}>+</Text>
+                        <Text style={[styles.addCardText, { color: colors.text }]}>Add New Restaurant</Text>
                     </TouchableOpacity>
                 )}
             </View>
+
             <View style={{ flex: 1 }}>
                 {loading ? (
-                            <ActivityIndicator size="large" /> 
+                    <ActivityIndicator size="large" color={colors.primary} /> 
                 ) : (
                     <RestaurantList 
                         restaurants={displayedRestaurants} 
@@ -102,7 +119,6 @@ export default function HomeScreen() {
                         contentContainerStyle={{ paddingBottom: 150 }}
                     />
                 )}
-                <View style={styles.footer_background} />
             </View>
         </View>
     );

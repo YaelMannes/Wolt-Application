@@ -1,12 +1,13 @@
 import React, { useState, useCallback } from "react"; 
-import { View, Text, FlatList, ActivityIndicator } from "react-native"; 
+import { View, Text, FlatList, ActivityIndicator, StyleSheet } from "react-native"; 
 import { useFocusEffect } from "@react-navigation/native"; 
 import { get_orders } from "../../services/orders_service"; 
+import { useTheme } from "../../context/ThemeContext";
 import styles from "./OrdersScreen.styles"; 
-import { colors, spacing, radius, typography, shadows } from "../../styles/theme"; 
-import { StyleSheet } from "react-native"; 
+import { spacing, radius, typography, shadows } from "../../styles/theme"; 
 
 export default function OrdersScreen() { 
+    const { colors } = useTheme();
     const [orders, set_orders] = useState([]); 
     const [loading, set_loading] = useState(true); 
     const [error, set_error] = useState(""); 
@@ -32,6 +33,9 @@ export default function OrdersScreen() {
     function render_order({ item }) { 
         const date = new Date(item.createdAt || item.created_at).toLocaleDateString("he-IL"); 
         const items = item.items || item.products || []; 
+
+        const card_styles = get_card_styles(colors);
+        
         return ( 
             <View style={card_styles.card}> 
                 <View style={card_styles.header}> 
@@ -40,71 +44,48 @@ export default function OrdersScreen() {
                 </View> 
                 <View style={card_styles.divider} /> 
                 {items.map((p, idx) => ( 
-                <View key={idx} style={card_styles.item_row}> 
-                    <Text style={card_styles.item_name}>{p.name} x{p.quantity}</Text> 
-                    <Text style={card_styles.item_price}>₪{((p.price || 0) * (p.quantity || 1)).toFixed(2)}</Text> 
-                </View> ))} 
+                    <View key={idx} style={card_styles.item_row}> 
+                        <Text style={card_styles.item_name}>{p.name} x{p.quantity}</Text> 
+                        <Text style={card_styles.item_price}>₪{((p.price || 0) * (p.quantity || 1)).toFixed(2)}</Text> 
+                    </View> 
+                ))} 
                 <Text style={card_styles.total}>Total: ₪{(item.total_price || item.totalPrice || 0).toFixed(2)}</Text> 
-            </View> ); } if (loading) return 
-            <ActivityIndicator size="large" color={colors.primary} style={{ flex: 1 }} />; 
-            return ( 
-            <View style={styles.container}> 
-                <Text style={styles.title}>Previous Orders</Text> {error ? 
-                <Text style={{ color: colors.danger }}>{error}</Text> : null} {orders.length === 0 && !error ? ( 
-                <View style={styles.card}> 
-                    <Text style={styles.card_title}>No orders yet</Text> 
-                    <Text style={styles.card_text}>Your order history will appear here.</Text> 
-                </View> ) : ( 
-                <FlatList data={orders} keyExtractor={(o, i) => o.id || o._id || String(i)} renderItem={render_order} /> )} 
-            </View> ); } 
-            const card_styles = StyleSheet.create({ 
-                card: { 
-                    backgroundColor: colors.surface, 
-                    borderRadius: radius.xl, 
-                    padding: spacing.lg, 
-                    marginBottom: spacing.md, 
-                    borderWidth: 1, 
-                    borderColor: colors.border, 
-                    ...shadows.card 
-                }, 
-                header: { 
-                    flexDirection: "row", 
-                    justifyContent: "space-between", 
-                    marginBottom: spacing.sm 
-                }, 
-                restaurant: { 
-                    fontSize: typography.body, 
-                    fontWeight: "900", 
-                    color: colors.text 
-                }, 
-                date: { 
-                    fontSize: typography.small, 
-                    color: colors.text_muted 
-                }, 
-                divider: { 
-                    height: 1, 
-                    backgroundColor: colors.border, 
-                    marginBottom: spacing.sm 
-                }, 
-                item_row: { 
-                    flexDirection: "row", 
-                    justifyContent: "space-between", 
-                    marginBottom: spacing.xs 
-                }, 
-                item_name: { 
-                    fontSize: typography.body, 
-                    color: colors.text 
-                }, 
-                item_price: { 
-                    fontSize: typography.body, 
-                    color: colors.text,
-                    fontWeight: "700" 
-                }, 
-                total: { 
-                    fontSize: typography.body, 
-                    fontWeight: "900", 
-                    color: colors.primary_dark, 
-                    textAlign: "right", 
-                    marginTop: spacing.sm 
-                } 
-            });
+            </View> 
+        ); 
+    } 
+
+    if (loading) return <ActivityIndicator size="large" color={colors.primary} style={{ flex: 1, backgroundColor: colors.background }} />; 
+
+    return ( 
+        <View style={[styles.container, { backgroundColor: colors.background }]}> 
+            <Text style={[styles.title, { color: colors.text }]}>Previous Orders</Text> 
+            {error ? <Text style={{ color: colors.danger }}>{error}</Text> : null} 
+            
+            {orders.length === 0 && !error ? ( 
+                <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }]}> 
+                    <Text style={[styles.card_title, { color: colors.text }]}>No orders yet</Text> 
+                    <Text style={[styles.card_text, { color: colors.text_muted }]}>Your order history will appear here.</Text> 
+                </View> 
+            ) : ( 
+                <FlatList 
+                    data={orders} 
+                    keyExtractor={(o, i) => o.id || o._id || String(i)} 
+                    renderItem={render_order} 
+                /> 
+            )} 
+        </View> 
+    ); 
+}
+
+// פונקציית עזר להגדרת סגנונות דינמיים
+const get_card_styles = (colors) => StyleSheet.create({ 
+    card: { backgroundColor: colors.surface, borderRadius: radius.xl, padding: spacing.lg, marginBottom: spacing.md, borderWidth: 1, borderColor: colors.border, ...shadows.card }, 
+    header: { flexDirection: "row", justifyContent: "space-between", marginBottom: spacing.sm }, 
+    restaurant: { fontSize: typography.body, fontWeight: "900", color: colors.text }, 
+    date: { fontSize: typography.small, color: colors.text_muted }, 
+    divider: { height: 1, backgroundColor: colors.border, marginBottom: spacing.sm }, 
+    item_row: { flexDirection: "row", justifyContent: "space-between", marginBottom: spacing.xs }, 
+    item_name: { fontSize: typography.body, color: colors.text }, 
+    item_price: { fontSize: typography.body, color: colors.text, fontWeight: "700" }, 
+    total: { fontSize: typography.body, fontWeight: "900", color: colors.primary, textAlign: "right", marginTop: spacing.sm } 
+});
