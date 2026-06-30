@@ -75,7 +75,7 @@ After updating the IP address, run the project from the main project folder:
 docker compose up --build
 ```
 
-After that, Open a new linux terminal from the project folder and run:
+Then, open a new terminal from the project folder to start the mobile development server:
 
 ```bash
 cd mobile
@@ -85,9 +85,7 @@ cd mobile
 npx expo start
 ```
 
-The mobile application starts automatically with Docker.
-
-Scan the QR code using Expo Go.
+Once the process starts, scan the QR code using the Expo Go app on your phone.
 
 ### Screenshot
 
