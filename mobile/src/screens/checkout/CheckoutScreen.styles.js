@@ -118,8 +118,8 @@ const styles = StyleSheet.create({
         fontWeight: "700" 
     },
     input: {
-        backgroundColor: '#F8F9FA', // אפור בהיר מאוד (וולט סטייל)
-    borderWidth: 0, // הסרת גבולות חדים
+        backgroundColor: '#F8F9FA',
+    borderWidth: 0,
     borderRadius: radius.md,
     padding: spacing.md,
     fontSize: 16,

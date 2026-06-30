@@ -1,10 +1,10 @@
 import React from "react";
 import { TextInput } from "react-native";
 import styles from "./AppInput.styles";
-import { useTheme } from "../../context/ThemeContext"; // ודאי שהנתיב ל-Context שלך נכון
+import { useTheme } from "../../context/ThemeContext";
 
 export default function AppInput({ style, ...props }) {
-    const { colors } = useTheme(); // משיכת הצבעים הדינמיים מה-Context
+    const { colors } = useTheme();
 
     return (
         <TextInput

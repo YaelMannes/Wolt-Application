@@ -176,22 +176,22 @@ export const getStyles = (colors) => StyleSheet.create({
   location_box: {
   flexDirection: 'row',
   alignItems: 'center',
-  flex: 0.48, // מחלק את השורה ל-2 חלקים שווים
+  flex: 0.48,
   borderWidth: 1,
   borderColor: colors.border,
   borderRadius: 8,
   backgroundColor: colors.surface,
-  height: 50, // גובה קבוע לתיבה
+  height: 50,
   overflow: 'hidden',
 },
 
   location_input: {
     flex: 1,
-  borderWidth: 0, // מסיר את המסגרת של ה-AppInput עצמו
+  borderWidth: 0,
   backgroundColor: 'transparent',
   paddingLeft: 10,
-  paddingRight: 50, // מונע מהטקסט לעלות על החצים
-  paddingTop: 15, // מונע מהטקסט לעלות על ה-inline_label
+  paddingRight: 50,
+  paddingTop: 15,
   marginBottom: 0,
   color: colors.text,
 },
@@ -205,7 +205,7 @@ export const getStyles = (colors) => StyleSheet.create({
   borderColor: colors.border,
   alignItems: 'center',
   justifyContent: 'space-around',
-  backgroundColor: colors.surface, // משתמש בצבע ה-surface שמותאם ל-Dark Mode
+  backgroundColor: colors.surface,
   paddingVertical: 5,
   zIndex: 10,
   },
@@ -218,7 +218,7 @@ export const getStyles = (colors) => StyleSheet.create({
 inline_label: {
   position: 'absolute',
   left: 10,
-  top: 5, // ממקם את ה-Label מעל ה-Input
+  top: 5,
   fontSize: 12,
   fontWeight: '600',
 },
@@ -232,7 +232,7 @@ inline_label: {
   borderColor: colors.border,
   alignItems: 'center',
   justifyContent: 'space-around',
-  backgroundColor: colors.surface, // משתמש בצבע ה-surface שמותאם ל-Dark Mode
+  backgroundColor: colors.surface,
   paddingVertical: 5,
   zIndex: 10,
   
@@ -248,7 +248,7 @@ inline_label: {
   },
   arrow_text: {
     fontSize: 16,
-    color: colors.text, // זה מה שיגרום להם להיות לבנים ב-Dark ו-שחורים ב-Light
+    color: colors.text,
     fontWeight: 'bold',
   },
 });

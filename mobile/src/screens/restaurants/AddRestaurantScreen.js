@@ -245,7 +245,6 @@ export default function AddRestaurantScreen({ navigation, route }) {
             {/* Time Scroll Modal */}
             <Modal visible={time_modal.open} transparent animationType="fade">
     <Pressable style={styles.modal_overlay} onPress={() => set_time_modal({ open: false, field: null })}>
-        {/* שימוש ב-styles.time_modal שמשתמש ב-colors.surface */}
         <View style={[styles.time_modal, { backgroundColor: colors.surface }]}>
             <ScrollView>
                 {HOURS.map(h => (
