@@ -1,13 +1,13 @@
 import { StyleSheet } from "react-native";
 import { colors, radius, spacing } from "../../styles/theme";
 
-export default StyleSheet.create({
+export const getDynamicStyles = (themeColors, isDark) => StyleSheet.create({
     container: {
         flex: 1,
-        backgroundColor: colors.background,
+        backgroundColor: themeColors.background,
     },
     woltRestaurantCard: {
-        backgroundColor: "#ffffff",
+        backgroundColor: themeColors.surface,
         borderRadius: 16,
         overflow: "hidden",
         margin: 16,
@@ -31,11 +31,11 @@ export default StyleSheet.create({
     title: {
         fontSize: 28,
         fontWeight: "800",
-        color: colors.text,
+        color: themeColors.text,
         marginBottom: 8,
     },
     cuisineText: {
-        color: "#777",
+        color: isDark ? "#b8b8b8" : "#777",
         fontSize: 16,
         marginBottom: 16,
     },
@@ -45,22 +45,24 @@ export default StyleSheet.create({
         marginBottom: 16,
     },
     foodTag: {
-        backgroundColor: "#e1f5fe",
+        backgroundColor: isDark ? "#1a2f36" : "#e1f5fe",
         paddingHorizontal: 12,
         paddingVertical: 6,
         borderRadius: 8,
         marginRight: 8,
         marginBottom: 8,
+        borderWidth: 1,
+        borderColor: isDark ? "#2a5a6f" : "#b2ebf2",
     },
     tagText: {
-        color: colors.primary,
+        color: themeColors.primary,
         fontSize: 12,
         fontWeight: "bold",
         textTransform: "uppercase",
     },
     metaInfo: {
         borderTopWidth: 1,
-        borderTopColor: "#eee",
+        borderTopColor: isDark ? "#333333" : "#eee",
         paddingTop: 16,
         marginTop: 8,
         flexDirection: "row",
@@ -68,14 +70,14 @@ export default StyleSheet.create({
     },
     metaText: {
         fontSize: 13,
-        color: "#555",
+        color: themeColors.text_muted,
     },
     sectionTitle: {
         fontSize: 22,
         fontWeight: "900",
         marginHorizontal: 20,
         marginBottom: 10,
-        color: colors.text,
+        color: themeColors.text,
     },
     filterSection: {
         marginTop: 20,
@@ -90,26 +92,26 @@ export default StyleSheet.create({
         marginBottom: 20,
     },
     categoryPill: {
-        backgroundColor: colors.surface,
+        backgroundColor: themeColors.surface,
         borderWidth: 1,
-        borderColor: colors.border,
+        borderColor: themeColors.border,
         borderRadius: 999,
         paddingHorizontal: 18,
         paddingVertical: 10,
         marginHorizontal: 5,
     },
     dietaryPill: {
-        backgroundColor: colors.surface,
+        backgroundColor: themeColors.surface,
         borderWidth: 1,
-        borderColor: colors.border,
+        borderColor: themeColors.border,
         borderRadius: 999,
         paddingHorizontal: 18,
         paddingVertical: 10,
         marginHorizontal: 5,
     },
     activePill: {
-        backgroundColor: colors.primary,
-        borderColor: colors.primary,
+        backgroundColor: themeColors.primary,
+        borderColor: themeColors.primary,
     },
     activeDietary: {
         backgroundColor: "#ff9f1c",
@@ -117,7 +119,7 @@ export default StyleSheet.create({
     },
     pillText: {
         fontWeight: "800",
-        color: colors.text,
+        color: themeColors.text,
     },
     activePillText: {
         color: "#ffffff",
@@ -131,25 +133,25 @@ export default StyleSheet.create({
         marginVertical: 10,
         padding: 20,
         borderWidth: 2,
-        borderColor: colors.primary,
+        borderColor: themeColors.primary,
         borderStyle: 'dashed',
         borderRadius: radius.lg,
-        backgroundColor: '#e0f7fa',
+        backgroundColor: isDark ? 'rgba(0, 194, 232, 0.1)' : '#e0f7fa',
     },
     plusIcon: {
         fontSize: 24,
         fontWeight: "bold",
-        color: colors.primary,
+        color: themeColors.primary,
         marginRight: 10,
     },
     addCardText: {
         fontSize: 16,
         fontWeight: "bold",
-        color: colors.primary,
+        color: themeColors.primary,
     },
     orangeTag: {
-        backgroundColor: '#fff4e5',
-        borderColor: '#ffd8a8',
+        backgroundColor: isDark ? "#2a2215" : '#fff4e5',
+        borderColor: isDark ? "#5a4a35" : '#ffd8a8',
         borderWidth: 1,
         paddingHorizontal: 12,
         paddingVertical: 6,
@@ -158,9 +160,18 @@ export default StyleSheet.create({
         marginBottom: 8,
     },
     orangeTagText: {
-        color: '#e67e22',
+        color: isDark ? '#ffb84d' : '#e67e22',
         fontSize: 12,
         fontWeight: 'bold',
         textTransform: 'uppercase',
     },
+});
+
+export default getDynamicStyles({
+  surface: "#ffffff",
+  text: "#16202a",
+  text_muted: "#667085",
+  primary: "#00c2e8",
+  background: "#f6f8fb",
+  border: "#e6edf2"
 });

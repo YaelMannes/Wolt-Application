@@ -1,7 +1,7 @@
 import { StyleSheet } from "react-native";
-import { colors, radius, spacing } from "../../styles/theme";
+import { radius, spacing } from "../../styles/theme";
 
-export default StyleSheet.create({
+export const getStyles = (colors) => StyleSheet.create({
   container: {
     flexGrow: 1,
     padding: spacing.xl,
@@ -44,8 +44,8 @@ export default StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: "#ddd",
-    backgroundColor: "#fff",
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     alignItems: "center",
   },
 
@@ -133,7 +133,7 @@ export default StyleSheet.create({
 
   modal_overlay: {
     flex: 1,
-    backgroundColor: "rgba(0, 0, 0, 0.35)",
+    backgroundColor: colors.isDark ? "rgba(0, 0, 0, 0.6)" : "rgba(0, 0, 0, 0.35)",
     justifyContent: "center",
     alignItems: "center",
   },
@@ -167,44 +167,88 @@ export default StyleSheet.create({
   },
 
   location_row: {
-    flexDirection: "row",
-    gap: 10,
-    marginBottom: 16,
-  },
+  flexDirection: 'row',
+  justifyContent: 'space-between',
+  marginBottom: 10,
+  paddingHorizontal: 2,
+},
 
   location_box: {
-    flex: 1,
-    flexDirection: "row",
-    alignItems: "center",
-    borderWidth: 1,
-    borderColor: colors.border,
-    borderRadius: 12,
-    paddingHorizontal: 8,
-    backgroundColor: colors.surface,
-    height: 52,
-  },
+  flexDirection: 'row',
+  alignItems: 'center',
+  flex: 0.48, // מחלק את השורה ל-2 חלקים שווים
+  borderWidth: 1,
+  borderColor: colors.border,
+  borderRadius: 8,
+  backgroundColor: colors.surface,
+  height: 50, // גובה קבוע לתיבה
+  overflow: 'hidden',
+},
 
   location_input: {
     flex: 1,
-    borderWidth: 0,
-    height: '100%',
-  },
+  borderWidth: 0, // מסיר את המסגרת של ה-AppInput עצמו
+  backgroundColor: 'transparent',
+  paddingLeft: 10,
+  paddingRight: 50, // מונע מהטקסט לעלות על החצים
+  paddingTop: 15, // מונע מהטקסט לעלות על ה-inline_label
+  marginBottom: 0,
+  color: colors.text,
+},
 
   inline_arrows: {
-    flexDirection: "column",
-    marginLeft: 5,
+    position: 'absolute',
+  right: 0,
+  width: 40,
+  height: '100%',
+  borderLeftWidth: 1,
+  borderColor: colors.border,
+  alignItems: 'center',
+  justifyContent: 'space-around',
+  backgroundColor: colors.surface, // משתמש בצבע ה-surface שמותאם ל-Dark Mode
+  paddingVertical: 5,
+  zIndex: 10,
   },
+  divider: {
+  height: 1,
+  width: '80%',
+  backgroundColor: colors.border,
+  marginVertical: 1,
+},
+inline_label: {
+  position: 'absolute',
+  left: 10,
+  top: 5, // ממקם את ה-Label מעל ה-Input
+  fontSize: 12,
+  fontWeight: '600',
+},
 
   inline_arrow_text: {
-    fontSize: 10,
-    color: colors.text,
+    position: 'absolute',
+  right: 0,
+  width: 40,
+  height: '100%',
+  borderLeftWidth: 1,
+  borderColor: colors.border,
+  alignItems: 'center',
+  justifyContent: 'space-around',
+  backgroundColor: colors.surface, // משתמש בצבע ה-surface שמותאם ל-Dark Mode
+  paddingVertical: 5,
+  zIndex: 10,
+  
+
   },
   dietary_button_active: {
-    borderColor: '#FF8C00',
-    backgroundColor: '#FF8C0020',
+    borderColor: colors.accent,
+  backgroundColor: `${colors.accent}20`,
   },
   dietary_button_text_active: {
-    color: '#FF8C00',
-    fontWeight: "700",
+    color: colors.accent,
+  fontWeight: "700",
+  },
+  arrow_text: {
+    fontSize: 16,
+    color: colors.text, // זה מה שיגרום להם להיות לבנים ב-Dark ו-שחורים ב-Light
+    fontWeight: 'bold',
   },
 });

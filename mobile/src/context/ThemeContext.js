@@ -10,11 +10,17 @@ export const ThemeProvider = ({ children }) => {
     isDark,
     toggleTheme,
     colors: {
-      background: isDark ? '#000000' : '#FFFFFF',
-      text: isDark ? '#FFFFFF' : '#000000',
-      primary: '#00B8FF',
-      text_muted: '#98a2b3',
-      surface: isDark ? '#1C1C1E' : '#FFFFFF',
+      primary: "#00c2e8",
+      primary_dark: "#0097b8",
+      background: isDark ? "#000000" : "#f6f8fb",
+      surface: isDark ? "#1C1C1E" : "#ffffff",
+      text: isDark ? "#FFFFFF" : "#16202a",
+      text_muted: isDark ? "#98a2b3" : "#667085",
+      border: isDark ? "#333333" : "#e6edf2",
+      danger: "#d92d20",
+      success: "#12b76a",
+      shadow: "#101828",
+      accent: "#FF8C00"
     }
   };
 

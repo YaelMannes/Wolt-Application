@@ -1,14 +1,14 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, Image, TouchableOpacity, Alert, Platform } from "react-native";
+import { View, Text, Image, TouchableOpacity, Alert, Pressable, Platform } from "react-native";
 import { useAuth } from "../../context/AuthContext";
 import { toggle_favorite_product } from "../../services/products_service";
-import styles from "./ProductCard.styles";
-import { useCart } from "../../context/CartContext";
+import { getDynamicStyles } from "./ProductCard.styles";
 import { useTheme } from "../../context/ThemeContext";
 
 export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestaurantOpen, onEdit, onDelete, restaurantOwnerId }) {
     const { user, updateUser } = useAuth();
-    const { colors } = useTheme();
+    const { colors, isDark } = useTheme();
+    const styles = getDynamicStyles(colors, isDark);
     const productId = item.id || item._id;
     const isOwner = user?.role === "restaurant_owner" && user?.id === restaurantOwnerId;
 
@@ -42,16 +42,22 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
     };
 
     const handleDelete = () => {
-        Alert.alert("Delete", "Are you sure you want to delete this product?", [
-            { text: "Cancel", style: "cancel" },
-            { 
-                text: "Delete", 
-                style: "destructive", 
-                onPress: async () => {
-                    await onDelete(item.id || item._id); 
-                } 
+        if (Platform.OS === "web") {
+            if (window.confirm("Are you sure you want to delete this product?")) {
+                onDelete(item.id || item._id);
             }
-        ]);
+        } else {
+            Alert.alert("Delete", "Are you sure you want to delete this product?", [
+                { text: "Cancel", style: "cancel" },
+                { 
+                    text: "Delete", 
+                    style: "destructive", 
+                    onPress: async () => {
+                        await onDelete(item.id || item._id);
+                    } 
+                }
+            ]);
+        }
     };
 
     const handleAddToCart = async () => {
@@ -107,24 +113,24 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
                 </Text>
             </View>
 
-            <View style={styles.actions}>
-                <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={toggleFavorite}>
+            <View style={styles.actions} pointerEvents="auto">
+                <TouchableOpacity activeOpacity={0.6} style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={toggleFavorite}>
                     <Text style={styles.actionText}>{isFavorite ? "❤️" : "🤍"}</Text>
                 </TouchableOpacity>
                 
                 {isOwner && (
                     <>
-                        <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={handleDelete}>
+                        <TouchableOpacity activeOpacity={0.6} style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={handleDelete}>
                             <Text style={styles.actionText}>🗑️</Text>
                         </TouchableOpacity>
-                        <TouchableOpacity style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={() => onEdit(item)}>
+                        <TouchableOpacity activeOpacity={0.6} style={[styles.actionButton, { backgroundColor: colors.background + 'cc' }]} onPress={() => onEdit(item)}>
                             <Text style={styles.actionText}>⚙️</Text>
                         </TouchableOpacity>
                     </>
                 )}
             </View>
 
-            {item.imageUrl && (
+            {item.imageUrl ? (
                 <Image 
                     source={{ 
                         uri: item.imageUrl.startsWith('blob:') 
@@ -134,6 +140,10 @@ export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestau
                     style={[styles.image, !item.isAvailable && styles.grayscaleImage]}
                     onError={(e) => console.log("Image load error:", e.nativeEvent.error)}
                 />
+            ) : (
+                <View style={[styles.imagePlaceholder, !item.isAvailable && styles.grayscaleImage]}>
+                    <Text style={styles.imageText}>{item.name?.charAt(0) || "P"}</Text>
+                </View>
             )}
 
             <View style={[styles.content, !item.isAvailable && styles.grayscaleContent]}>

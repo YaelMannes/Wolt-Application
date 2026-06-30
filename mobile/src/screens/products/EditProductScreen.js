@@ -1,8 +1,9 @@
 import React, { useState } from "react";
-import { View, Text, ScrollView, TouchableOpacity, Image, TextInput, Switch, Alert } from "react-native";
+import { View, Text, ScrollView, TouchableOpacity, Image, TextInput, Switch, Alert, StatusBar } from "react-native";
 import { useNavigation, useRoute } from "@react-navigation/native";
+import { useTheme } from "../../context/ThemeContext";
 import { update_product } from "../../services/products_service";
-import styles from "./AddProductScreen.styles";
+import { getDynamicStyles } from "./AddProductScreen.styles";
 import * as ImagePicker from 'expo-image-picker';
 
 const CATEGORIES = ["Appetizers", "Breakfast", "Main Course", "Soups", "Dessert", "Salads", "Drinks", "Alcoholic Beverages", "Sushi", "Combo"];
@@ -14,6 +15,8 @@ export default function EditProductScreen() {
     // Getting the product object passed from the previous screen
     const { product } = route.params;
     const navigation = useNavigation();
+    const { colors, isDark } = useTheme();
+    const styles = getDynamicStyles(colors, isDark);
 
     // Initialize state with existing product values
     const [name, setName] = useState(product.name || "");
@@ -39,9 +42,10 @@ export default function EditProductScreen() {
             mediaTypes: ImagePicker.MediaTypeOptions.Images, 
             allowsEditing: true, 
             aspect: [4, 3], 
-            quality: 1 
+            quality: 0.5,
+            base64: true
         });
-        if (!result.canceled) setImage(result.assets[0].uri);
+        if (!result.canceled) setImage(`data:image/jpeg;base64,${result.assets[0].base64}`);
     };
 
     // Handle form submission and validation
@@ -79,32 +83,33 @@ export default function EditProductScreen() {
     }
 
     return (
-        <ScrollView contentContainerStyle={styles.container}>
-            <Text style={styles.title}>Edit Product</Text>
+        <ScrollView contentContainerStyle={[styles.container, { backgroundColor: colors.background }]}>
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
+            <Text style={[styles.title, { color: colors.text }]}>Edit Product</Text>
             
-            <View style={styles.form_card}>
+            <View style={[styles.form_card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                 <TouchableOpacity style={styles.image_box} onPress={pickImage}>
-                    {image ? <Image source={{ uri: image }} style={styles.image} /> : <View style={styles.empty_image}><Text style={styles.empty_image_text}>+</Text></View>}
+                    {image ? <Image source={{ uri: image }} style={styles.image} /> : <View style={[styles.empty_image, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[styles.empty_image_text, { color: colors.text_muted }]}>+</Text></View>}
                 </TouchableOpacity>
 
-                <Text style={styles.input_label}>Product Name</Text>
-                <TextInput style={{...styles.selection_button, textAlign: 'left', width: '100%'}} value={name} onChangeText={setName} />
+                <Text style={[styles.input_label, { color: colors.text }]}>Product Name</Text>
+                <TextInput style={{...styles.selection_button, textAlign: 'left', width: '100%', backgroundColor: colors.surface, color: colors.text, borderColor: colors.border}} value={name} onChangeText={setName} />
 
-                <Text style={styles.input_label}>Description ({description.length}/35)</Text>
-                <TextInput style={{...styles.selection_button, textAlign: 'left', width: '100%'}} value={description} onChangeText={setDescription} maxLength={35} />
+                <Text style={[styles.input_label, { color: colors.text }]}>Description ({description.length}/35)</Text>
+                <TextInput style={{...styles.selection_button, textAlign: 'left', width: '100%', backgroundColor: colors.surface, color: colors.text, borderColor: colors.border}} value={description} onChangeText={setDescription} maxLength={35} />
 
                 <View style={styles.row}>
                     <View style={styles.col}>
-                        <Text style={styles.input_label}>Price (₪)</Text>
-                        <TextInput style={styles.selection_button} keyboardType="numeric" value={price} onChangeText={setPrice} />
+                        <Text style={[styles.input_label, { color: colors.text }]}>Price (₪)</Text>
+                        <TextInput style={[styles.selection_button, {backgroundColor: colors.surface, color: colors.text, borderColor: colors.border}]} keyboardType="numeric" value={price} onChangeText={setPrice} />
                     </View>
                     <View style={styles.col}>
-                        <Text style={styles.input_label}>Calories</Text>
-                        <TextInput style={styles.selection_button} keyboardType="numeric" value={calories} onChangeText={setCalories} />
+                        <Text style={[styles.input_label, { color: colors.text }]}>Calories</Text>
+                        <TextInput style={[styles.selection_button, {backgroundColor: colors.surface, color: colors.text, borderColor: colors.border}]} keyboardType="numeric" value={calories} onChangeText={setCalories} />
                     </View>
                 </View>
 
-                <Text style={styles.input_label}>Category</Text>
+                <Text style={[styles.input_label, { color: colors.text }]}>Category</Text>
                 <View style={styles.selection_container}>
                     {CATEGORIES.map(c => (
                         <TouchableOpacity key={c} style={[styles.selection_button, category === c && styles.selection_button_active]} onPress={() => setCategory(c)}>
@@ -113,7 +118,7 @@ export default function EditProductScreen() {
                     ))}
                 </View>
 
-                <Text style={styles.input_label}>Dietary Info</Text>
+                <Text style={[styles.input_label, { color: colors.text }]}>Dietary Info</Text>
                 <View style={styles.selection_container}>
                     {DIETARY_OPTIONS.map(o => (
                         <TouchableOpacity 
@@ -129,11 +134,11 @@ export default function EditProductScreen() {
                 </View>
 
                 <View style={styles.switch_row}>
-                    <Text style={styles.input_label}>Is Available</Text>
+                    <Text style={[styles.input_label, { color: colors.text }]}>Is Available</Text>
                     <Switch value={isAvailable} onValueChange={setIsAvailable} />
                 </View>
 
-                {error ? <Text style={styles.error}>{error}</Text> : null}
+                {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
                 
                 <TouchableOpacity style={[styles.selection_button, { backgroundColor: '#00c2e8', borderColor: '#00c2e8', marginTop: 10 }]} onPress={handleUpdate}>
                     <Text style={{ color: 'white', fontWeight: 'bold' }}>Update Product</Text>

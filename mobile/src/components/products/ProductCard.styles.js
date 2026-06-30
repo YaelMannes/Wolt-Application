@@ -1,9 +1,9 @@
 import { StyleSheet } from "react-native";
 import { colors } from "../../styles/theme";
 
-export default StyleSheet.create({
+export const getDynamicStyles = (themeColors, isDark) => StyleSheet.create({
     card: {
-        backgroundColor: "#fff",
+        backgroundColor: themeColors.surface,
         borderRadius: 16,
         marginHorizontal: 16,
         marginVertical: 8,
@@ -21,6 +21,18 @@ export default StyleSheet.create({
         width: "100%",
         height: 150,
     },
+    imagePlaceholder: {
+        width: "100%",
+        height: 150,
+        backgroundColor: isDark ? "#2a2a2a" : "#e8e8e8",
+        justifyContent: "center",
+        alignItems: "center",
+    },
+    imageText: {
+        fontSize: 48,
+        fontWeight: "bold",
+        color: isDark ? "#555" : "#ccc",
+    },
     content: {
         padding: 16,
     },
@@ -31,13 +43,13 @@ export default StyleSheet.create({
     },
     category: {
         fontSize: 11,
-        color:  colors.primary,
+        color:  themeColors.primary,
         fontWeight: "bold",
         textTransform: "uppercase",
         marginBottom: 8,
     },
     description: {
-        color: "#666",
+        color: themeColors.text_muted,
         fontSize: 14,
         marginBottom: 12,
     },
@@ -46,15 +58,17 @@ export default StyleSheet.create({
         marginBottom: 8,
     },
     dietaryTag: {
-        backgroundColor: "#fff3e0",
+        backgroundColor: isDark ? "#2a2a2a" : "#fff3e0",
         paddingHorizontal: 8,
         paddingVertical: 2,
         borderRadius: 12,
         marginRight: 6,
+        borderWidth: 1,
+        borderColor: themeColors.border,
     },
     dietaryText: {
         fontSize: 10,
-        color: "#e65100",
+        color: isDark ? "#ffb74d" : "#e65100",
         fontWeight: "600",
     },
     footer: {
@@ -67,7 +81,7 @@ export default StyleSheet.create({
         fontWeight: "900",
     },
     addButton: {
-        backgroundColor: colors.primary,
+        backgroundColor: themeColors.primary,
         paddingHorizontal: 20,
         paddingVertical: 8,
         borderRadius: 20,
@@ -105,16 +119,20 @@ export default StyleSheet.create({
     },
     actionButton: {
         backgroundColor: 'rgba(255, 255, 255, 0.8)',
+        width: 40,
+        height: 40,
         padding: 8,
         borderRadius: 20,
         marginLeft: 5,
+        alignItems: 'center',
+        justifyContent: 'center',
     },
     actionText: {
         fontSize: 16,
     },
     grayscaleCard: {
         opacity: 0.7,
-        backgroundColor: '#f5f5f5',
+        backgroundColor: isDark ? "#1C1C1E" : "#f5f5f5",
     },
     grayscaleImage: {
         opacity: 0.6,
@@ -124,8 +142,8 @@ export default StyleSheet.create({
     },
     categoryBadge: {
         alignSelf: "flex-start",
-        backgroundColor: "#e1f5fe",
-        borderColor: "#b2ebf2",
+        backgroundColor: isDark ? "#1a2f36" : "#e1f5fe",
+        borderColor: isDark ? "#2a5a6f" : "#b2ebf2",
         borderWidth: 1,
         paddingVertical: 3,
         paddingHorizontal: 10,
@@ -135,7 +153,15 @@ export default StyleSheet.create({
     categoryText: {
         fontSize: 11,
         fontWeight: "600",
-        color: colors.primary,
+        color: themeColors.primary,
         textTransform: "uppercase",
     },
+});
+
+export default getDynamicStyles({
+    surface: "#ffffff",
+    text: "#16202a",
+    text_muted: "#667085",
+    primary: "#00c2e8",
+    border: "#e6edf2"
 });

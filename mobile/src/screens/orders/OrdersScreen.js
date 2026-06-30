@@ -7,13 +7,13 @@ import styles from "./OrdersScreen.styles";
 import { spacing, radius, typography, shadows } from "../../styles/theme"; 
 
 export default function OrdersScreen() { 
-    const { colors } = useTheme();
+    const { colors, isDark } = useTheme();
     const [orders, set_orders] = useState([]); 
     const [loading, set_loading] = useState(true); 
     const [error, set_error] = useState(""); 
 
     // Dynamic styles based on theme
-    const card_styles = get_card_styles(colors);
+    const card_styles = get_card_styles(colors, isDark);
 
     useFocusEffect(useCallback(() => { 
         load_orders(); 
@@ -57,7 +57,7 @@ export default function OrdersScreen() {
 
     return ( 
         <SafeAreaView style={[styles.safeArea, { backgroundColor: colors.background }]}> 
-            <StatusBar barStyle={colors.isDark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
             
             <View style={[styles.container, { backgroundColor: colors.background }]}> 
                 <Text style={[styles.title, { color: colors.text }]}>Previous Orders</Text> 
@@ -82,12 +82,12 @@ export default function OrdersScreen() {
     ); 
 }
 
-const get_card_styles = (colors) => StyleSheet.create({ 
+const get_card_styles = (colors, isDark) => StyleSheet.create({ 
     card: { backgroundColor: colors.surface, borderRadius: radius.xl, padding: spacing.lg, marginBottom: spacing.md, borderWidth: 1, borderColor: colors.border, ...shadows.card }, 
     header: { flexDirection: "row", justifyContent: "space-between", marginBottom: spacing.sm }, 
     restaurant: { fontSize: typography.body, fontWeight: "900", color: colors.text }, 
     date: { fontSize: typography.small, color: colors.text_muted }, 
-    divider: { height: 1, backgroundColor: colors.border, marginBottom: spacing.sm }, 
+    divider: { height: 1, backgroundColor: isDark ? "#FFFFFF" : colors.border, marginBottom: spacing.sm }, 
     item_row: { flexDirection: "row", justifyContent: "space-between", marginBottom: spacing.xs }, 
     item_name: { fontSize: typography.body, color: colors.text }, 
     item_price: { fontSize: typography.body, color: colors.text, fontWeight: "700" }, 

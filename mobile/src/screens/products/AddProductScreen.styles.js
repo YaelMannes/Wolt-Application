@@ -1,26 +1,26 @@
 import { StyleSheet } from "react-native";
 import { colors, radius, spacing } from "../../styles/theme";
 
-export default StyleSheet.create({
+export const getDynamicStyles = (themeColors, isDark) => StyleSheet.create({
   container: {
     flexGrow: 1,
     padding: spacing.xl,
-    backgroundColor: colors.background,
+    backgroundColor: themeColors.background,
   },
 
   form_card: {
-    backgroundColor: colors.surface,
+    backgroundColor: themeColors.surface,
     borderRadius: radius.xl,
     padding: spacing.lg,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: themeColors.border,
     marginBottom: spacing.xl,
   },
 
   title: {
     fontSize: 24,
     fontWeight: "900",
-    color: colors.text,
+    color: themeColors.text,
     marginBottom: spacing.lg,
     textAlign: 'center',
   },
@@ -29,7 +29,7 @@ export default StyleSheet.create({
     fontSize: 14,
     fontWeight: "600",
     marginBottom: 6,
-    color: colors.text,
+    color: themeColors.text,
     marginTop: 10,
   },
 
@@ -42,9 +42,9 @@ export default StyleSheet.create({
     width: 120,
     height: 120,
     borderRadius: 60,
-    backgroundColor: colors.surface,
+    backgroundColor: themeColors.surface,
     borderWidth: 2,
-    borderColor: colors.primary,
+    borderColor: themeColors.primary,
     borderStyle: "dashed",
     alignItems: "center",
     justifyContent: "center",
@@ -55,11 +55,11 @@ export default StyleSheet.create({
     height: 120,
     borderRadius: 60,
     borderWidth: 3,
-    borderColor: colors.primary,
+    borderColor: themeColors.primary,
   },
 
   empty_image_text: {
-    color: colors.primary,
+    color: themeColors.primary,
     fontSize: 40,
     fontWeight: "800",
   },
@@ -76,23 +76,23 @@ export default StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: 14,
     borderWidth: 1,
-    borderColor: "#ddd",
-    backgroundColor: "#fff",
+    borderColor: isDark ? "#444" : "#ddd",
+    backgroundColor: isDark ? "#2a2a2a" : "#fff",
     alignItems: "center",
   },
 
   selection_button_active: {
-    borderColor: colors.primary,
-    backgroundColor: colors.primary + '20', // שקיפות קלה לצבע הראשי
+    borderColor: themeColors.primary,
+    backgroundColor: isDark ? `${themeColors.primary}30` : `${themeColors.primary}20`,
   },
 
   selection_button_text: {
-    color: colors.text,
+    color: themeColors.text,
     fontSize: 14,
   },
 
   selection_button_text_active: {
-    color: colors.primary,
+    color: themeColors.primary,
     fontWeight: "700",
   },
 
@@ -107,7 +107,7 @@ export default StyleSheet.create({
   },
 
   error: {
-    color: colors.danger,
+    color: themeColors.danger,
     fontWeight: "700",
     marginVertical: spacing.sm,
     textAlign: 'center',
@@ -126,10 +126,20 @@ export default StyleSheet.create({
   },
   dietary_button_active: {
     borderColor: '#FF8C00',
-    backgroundColor: '#FF8C0020',
+    backgroundColor: isDark ? '#FF8C0030' : '#FF8C0020',
   },
   dietary_button_text_active: {
     color: '#FF8C00',
     fontWeight: "700",
   },
+});
+
+export default getDynamicStyles({
+  surface: "#ffffff",
+  text: "#16202a",
+  text_muted: "#667085",
+  primary: "#00c2e8",
+  background: "#f6f8fb",
+  border: "#e6edf2",
+  danger: "#f44336"
 });
