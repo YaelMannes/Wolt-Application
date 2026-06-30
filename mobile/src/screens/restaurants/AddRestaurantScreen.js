@@ -97,11 +97,11 @@ export default function AddRestaurantScreen({ navigation, route }) {
                 </View>
 
                 <AppInput 
-    key={isDark ? "dark" : "light"} 
-    placeholder="Name" 
-    value={name} 
-    onChangeText={set_name} 
-/>
+                    key={isDark ? "dark" : "light"} 
+                    placeholder="Name" 
+                    value={name} 
+                    onChangeText={set_name} 
+                />
                 <Text style={[styles.input_label, { color: colors.text }]}>Cuisine Type</Text>
                 <View style={styles.selection_container}>
                     {CUISINE_TYPES.map(type => (
@@ -127,6 +127,7 @@ export default function AddRestaurantScreen({ navigation, route }) {
                 
                 <Text style={styles.input_label}>Phone Number</Text>
                 <View style={styles.phone_row}>
+
                     <Pressable 
                         style={[styles.prefix_button, { padding: 10, borderWidth: 1, borderColor: colors.border, borderRadius: 5 }]} 
                         onPress={() => set_is_prefix_modal_open(true)}

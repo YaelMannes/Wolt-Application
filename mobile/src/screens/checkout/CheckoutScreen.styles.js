@@ -143,4 +143,5 @@ const styles = StyleSheet.create({
         marginVertical: spacing.sm,
     }
 }); 
+
 export default styles;
