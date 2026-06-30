@@ -218,7 +218,6 @@ export default function AddRestaurantScreen({ navigation, route }) {
 
                 {error ? <Text style={styles.error}>{error}</Text> : null}
                 <AppButton title="Save Restaurant" onPress={handle_submit} />
-                <AppButton title="Cancel" variant="secondary" onPress={() => navigation.goBack()} />
             </View>
 
             {/* Prefix Modal */}

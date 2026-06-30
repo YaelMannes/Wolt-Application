@@ -4,6 +4,7 @@ import { useAuth } from "../../context/AuthContext";
 import { toggle_favorite_product } from "../../services/products_service";
 import { getDynamicStyles } from "./ProductCard.styles";
 import { useTheme } from "../../context/ThemeContext";
+import { useCart } from "../../context/CartContext";
 
 export default function ProductCard({ item, on_add_to_cart, isLoggedIn, isRestaurantOpen, onEdit, onDelete, restaurantOwnerId }) {
     const { user, updateUser } = useAuth();
