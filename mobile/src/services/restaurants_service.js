@@ -39,7 +39,7 @@ export async function delete_restaurant(restaurant_id) {
     });
 }
 
-// Toggle favorites
+// Toggle favorites for restaurant
 export async function toggle_favorite(userId, favorites) {
     return api_request(`/users/${userId}/favorites`, {
         method: "PATCH",

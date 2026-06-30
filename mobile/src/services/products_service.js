@@ -36,7 +36,6 @@ export async function delete_product(restaurant_id, product_id) {
 }
 
 // Toggle favorites products
-// services/products_service.js
 export async function toggle_favorite_product(userId, favoriteProducts) {
     return await api_request(`/users/${userId}/favorites`, {
         method: "PATCH",
