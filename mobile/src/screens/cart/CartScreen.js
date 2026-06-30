@@ -3,14 +3,15 @@ import { View, Text, FlatList, TouchableOpacity, SafeAreaView, StatusBar } from 
 import { useNavigation } from "@react-navigation/native";
 import { useCart } from "../../context/CartContext";
 import { DELIVERY_FEE } from "../../services/cart_service";
-import styles from "./CartScreen.styles";
+import { getDynamicStyles } from "./CartScreen.styles";
 import AppButton from "../../components/common/AppButton";
 import { useTheme } from "../../context/ThemeContext";
 
 export default function CartScreen() {
     const navigation = useNavigation();
     const { cartItems, updateQuantity, removeFromCart } = useCart();
-    const { colors } = useTheme();
+    const { colors, isDark } = useTheme();
+    const styles = getDynamicStyles(colors, isDark);
 
     const subtotal = cartItems.reduce((sum, i) => sum + (Number(i.price) * i.quantity), 0);
     const total = subtotal + DELIVERY_FEE;

@@ -1,17 +1,19 @@
 import React, { useState } from "react";
-import { View, Text, Image, ScrollView, Pressable, Modal, Alert, Platform } from "react-native";
+import { View, Text, Image, ScrollView, Pressable, Modal, Alert, Platform, StatusBar, SafeAreaView } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 
 import AppInput from "../../components/common/AppInput";
 import AppButton from "../../components/common/AppButton";
 import { register_user } from "../../services/auth_service";
 import { is_valid_email, is_valid_password } from "../../utils/validators";
+import { useTheme } from "../../context/ThemeContext";
 import styles from "./RegisterScreen.styles";
 
 const USER_ROLES = ["regular", "restaurant_owner"];
 const PHONE_PREFIXES = ["050", "052", "053", "054", "055", "056", "057", "058", "059"];
 
 export default function RegisterScreen({ navigation }) {
+    const { colors, isDark } = useTheme();
     const [form, set_form] = useState({
         username: "",
         password: "",
@@ -191,185 +193,188 @@ export default function RegisterScreen({ navigation }) {
     }
 
     return (
-        <ScrollView contentContainerStyle={styles.container}>
-            <Text style={styles.title}>Create your account</Text>
-            <Text style={styles.subtitle}>Join Wolt and start ordering in a few taps.</Text>
+        <SafeAreaView style={{ flex: 1, backgroundColor: colors.background }}>
+            <StatusBar barStyle={isDark ? "light-content" : "dark-content"} backgroundColor={colors.background} />
+            <ScrollView contentContainerStyle={[styles.container, { backgroundColor: colors.background }]}>
+                <Text style={[styles.title, { color: colors.text }]}>Create your account</Text>
+                <Text style={[styles.subtitle, { color: colors.text_muted }]}>Join Wolt and start ordering in a few taps.</Text>
 
-            <View style={styles.image_box}>
-                {form.image ? (
-                    <Image source={{ uri: form.image }} style={styles.image} />
-                ) : (
-                    <View style={styles.empty_image}>
-                        <Text style={styles.empty_image_text}>+</Text>
-                    </View>
-                )}
+                <View style={styles.image_box}>
+                    {form.image ? (
+                        <Image source={{ uri: form.image }} style={styles.image} />
+                    ) : (
+                        <View style={[styles.empty_image, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+                            <Text style={[styles.empty_image_text, { color: colors.text_muted }]}>+</Text>
+                        </View>
+                    )}
 
-                <AppButton
-                    title="Choose Profile Image"
-                    variant="secondary"
-                    onPress={pick_image}
-                />
-            </View>
+                    <AppButton
+                        title="Choose Profile Image"
+                        variant="secondary"
+                        onPress={pick_image}
+                    />
+                </View>
 
-            <View style={styles.form_card}>
-                <AppInput
-                    placeholder="Username"
-                    value={form.username}
-                    onChangeText={(v) => update_field("username", v)}
-                    autoCapitalize="none"
-                />
+                <View style={[styles.form_card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+                    <AppInput
+                        placeholder="Username"
+                        value={form.username}
+                        onChangeText={(v) => update_field("username", v)}
+                        autoCapitalize="none"
+                    />
 
-                <AppInput
-                    placeholder="Name"
-                    value={form.name}
-                    onChangeText={(v) => update_field("name", v)}
-                />
+                    <AppInput
+                        placeholder="Name"
+                        value={form.name}
+                        onChangeText={(v) => update_field("name", v)}
+                    />
 
-                <Text style={styles.input_label}>Account Type</Text>
+                    <Text style={[styles.input_label, { color: colors.text }]}>Account Type</Text>
 
-                <View style={styles.selection_container}>
-                    {USER_ROLES.map((role) => (
-                        <Pressable
-                            key={role}
-                            style={[
-                                styles.selection_button,
-                                form.role === role && styles.selection_button_active
-                            ]}
-                            onPress={() => update_field("role", role)}
-                        >
-                            <Text
+                    <View style={styles.selection_container}>
+                        {USER_ROLES.map((role) => (
+                            <Pressable
+                                key={role}
                                 style={[
-                                    styles.selection_button_text,
-                                    form.role === role && styles.selection_button_text_active
+                                    styles.selection_button,
+                                    form.role === role && styles.selection_button_active
                                 ]}
+                                onPress={() => update_field("role", role)}
                             >
-                                {role === "regular" ? "Regular User" : "Restaurant Owner"}
-                            </Text>
+                                <Text
+                                    style={[
+                                        styles.selection_button_text,
+                                        form.role === role && styles.selection_button_text_active
+                                    ]}
+                                >
+                                    {role === "regular" ? "Regular User" : "Restaurant Owner"}
+                                </Text>
+                            </Pressable>
+                        ))}
+                    </View>
+
+                    <Text style={[styles.input_label, { color: colors.text }]}>Phone Number</Text>
+
+                    <View style={styles.phone_row}>
+                        <Pressable
+                            style={[styles.prefix_button, { backgroundColor: colors.surface, borderColor: colors.border }]}
+                            onPress={() => set_is_prefix_modal_open(true)}
+                        >
+                            <Text style={[styles.prefix_button_text, { color: colors.text }]}>{form.phone_prefix} ▼</Text>
                         </Pressable>
-                    ))}
-                </View>
 
-                <Text style={styles.input_label}>Phone Number</Text>
-
-                <View style={styles.phone_row}>
-                    <Pressable
-                        style={styles.prefix_button}
-                        onPress={() => set_is_prefix_modal_open(true)}
-                    >
-                        <Text style={styles.prefix_button_text}>{form.phone_prefix} ▼</Text>
-                    </Pressable>
-
-                    <View style={styles.phone_input_box}>
-                        <AppInput
-                            placeholder="XXXXXXX"
-                            value={form.phone_number}
-                            onChangeText={(value) =>
-                                update_field("phone_number", value.replace(/\D/g, "").slice(0, 7))
-                            }
-                            keyboardType="number-pad"
-                            maxLength={7}
-                        />
-                    </View>
-                </View>
-
-                <Modal visible={is_prefix_modal_open} transparent animationType="slide">
-                    <Pressable
-                        style={styles.modal_overlay}
-                        onPress={() => set_is_prefix_modal_open(false)}
-                    >
-                        <View style={styles.prefix_modal}>
-                            <ScrollView>
-                                {PHONE_PREFIXES.map((prefix) => (
-                                    <Pressable
-                                        key={prefix}
-                                        style={styles.prefix_option}
-                                        onPress={() => {
-                                            update_field("phone_prefix", prefix);
-                                            set_is_prefix_modal_open(false);
-                                        }}
-                                    >
-                                        <Text style={styles.prefix_option_text}>{prefix}</Text>
-                                    </Pressable>
-                                ))}
-                            </ScrollView>
-                        </View>
-                    </Pressable>
-                </Modal>
-
-                <AppInput
-                    placeholder="Address"
-                    value={form.address}
-                    onChangeText={(v) => update_field("address", v)}
-                />
-
-                <AppInput
-                    placeholder="name@example.com"
-                    value={form.email}
-                    onChangeText={(v) => update_field("email", v)}
-                    keyboardType="email-address"
-                    autoCapitalize="none"
-                />
-
-                <AppInput
-                    placeholder="Password"
-                    value={form.password}
-                    onChangeText={(v) => update_field("password", v)}
-                    secureTextEntry
-                />
-
-                <Text style={styles.helper_text}>
-                    At least 8 characters, including letters and numbers.
-                </Text>
-
-                <AppInput
-                    placeholder="Confirm Password"
-                    value={form.confirm_password}
-                    onChangeText={(v) => update_field("confirm_password", v)}
-                    secureTextEntry
-                />
-
-                <View style={styles.location_row}>
-                    <View style={styles.location_box}>
-                        <AppInput
-                            placeholder="Latitude"
-                            value={form.geolocation.lat}
-                            onChangeText={(v) => update_geolocation("lat", v)}
-                            keyboardType="numeric"
-                        />
-
-                        <View style={styles.inline_arrows}>
-                            <Pressable onPress={() => change_geolocation("lat", 1)}>
-                                <Text style={styles.inline_arrow_text}>▲</Text>
-                            </Pressable>
-                            <Pressable onPress={() => change_geolocation("lat", -1)}>
-                                <Text style={styles.inline_arrow_text}>▼</Text>
-                            </Pressable>
+                        <View style={styles.phone_input_box}>
+                            <AppInput
+                                placeholder="XXXXXXX"
+                                value={form.phone_number}
+                                onChangeText={(value) =>
+                                    update_field("phone_number", value.replace(/\D/g, "").slice(0, 7))
+                                }
+                                keyboardType="number-pad"
+                                maxLength={7}
+                            />
                         </View>
                     </View>
 
-                    <View style={styles.location_box}>
-                        <AppInput
-                            placeholder="Longitude"
-                            value={form.geolocation.lng}
-                            onChangeText={(v) => update_geolocation("lng", v)}
-                            keyboardType="numeric"
-                        />
+                    <Modal visible={is_prefix_modal_open} transparent animationType="slide">
+                        <Pressable
+                            style={styles.modal_overlay}
+                            onPress={() => set_is_prefix_modal_open(false)}
+                        >
+                            <View style={[styles.prefix_modal, { backgroundColor: colors.surface }]}>
+                                <ScrollView>
+                                    {PHONE_PREFIXES.map((prefix) => (
+                                        <Pressable
+                                            key={prefix}
+                                            style={[styles.prefix_option, { borderBottomColor: colors.border }]}
+                                            onPress={() => {
+                                                update_field("phone_prefix", prefix);
+                                                set_is_prefix_modal_open(false);
+                                            }}
+                                        >
+                                            <Text style={[styles.prefix_option_text, { color: colors.text }]}>{prefix}</Text>
+                                        </Pressable>
+                                    ))}
+                                </ScrollView>
+                            </View>
+                        </Pressable>
+                    </Modal>
 
-                        <View style={styles.inline_arrows}>
-                            <Pressable onPress={() => change_geolocation("lng", 1)}>
-                                <Text style={styles.inline_arrow_text}>▲</Text>
-                            </Pressable>
-                            <Pressable onPress={() => change_geolocation("lng", -1)}>
-                                <Text style={styles.inline_arrow_text}>▼</Text>
-                            </Pressable>
+                    <AppInput
+                        placeholder="Address"
+                        value={form.address}
+                        onChangeText={(v) => update_field("address", v)}
+                    />
+
+                    <AppInput
+                        placeholder="name@example.com"
+                        value={form.email}
+                        onChangeText={(v) => update_field("email", v)}
+                        keyboardType="email-address"
+                        autoCapitalize="none"
+                    />
+
+                    <AppInput
+                        placeholder="Password"
+                        value={form.password}
+                        onChangeText={(v) => update_field("password", v)}
+                        secureTextEntry
+                    />
+
+                    <Text style={[styles.helper_text, { color: colors.text_muted }]}>
+                        At least 8 characters, including letters and numbers.
+                    </Text>
+
+                    <AppInput
+                        placeholder="Confirm Password"
+                        value={form.confirm_password}
+                        onChangeText={(v) => update_field("confirm_password", v)}
+                        secureTextEntry
+                    />
+
+                    <View style={styles.location_row}>
+                        <View style={styles.location_box}>
+                            <AppInput
+                                placeholder="Latitude"
+                                value={form.geolocation.lat}
+                                onChangeText={(v) => update_geolocation("lat", v)}
+                                keyboardType="numeric"
+                            />
+
+                            <View style={styles.inline_arrows}>
+                                <Pressable onPress={() => change_geolocation("lat", 1)}>
+                                    <Text style={[styles.inline_arrow_text, { color: colors.text }]}>▲</Text>
+                                </Pressable>
+                                <Pressable onPress={() => change_geolocation("lat", -1)}>
+                                    <Text style={[styles.inline_arrow_text, { color: colors.text }]}>▼</Text>
+                                </Pressable>
+                            </View>
+                        </View>
+
+                        <View style={styles.location_box}>
+                            <AppInput
+                                placeholder="Longitude"
+                                value={form.geolocation.lng}
+                                onChangeText={(v) => update_geolocation("lng", v)}
+                                keyboardType="numeric"
+                            />
+
+                            <View style={styles.inline_arrows}>
+                                <Pressable onPress={() => change_geolocation("lng", 1)}>
+                                    <Text style={[styles.inline_arrow_text, { color: colors.text }]}>▲</Text>
+                                </Pressable>
+                                <Pressable onPress={() => change_geolocation("lng", -1)}>
+                                    <Text style={[styles.inline_arrow_text, { color: colors.text }]}>▼</Text>
+                                </Pressable>
+                            </View>
                         </View>
                     </View>
+
+                    {error ? <Text style={[styles.error, { color: colors.danger }]}>{error}</Text> : null}
+
+                    <AppButton title="Register" onPress={handle_register} />
                 </View>
-
-                {error ? <Text style={styles.error}>{error}</Text> : null}
-
-                <AppButton title="Register" onPress={handle_register} />
-            </View>
-        </ScrollView>
+            </ScrollView>
+        </SafeAreaView>
     );
 }

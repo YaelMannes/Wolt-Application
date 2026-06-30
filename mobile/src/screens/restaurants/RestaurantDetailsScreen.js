@@ -8,7 +8,7 @@ import SearchBar from "../../components/common/SearchBar";
 import { useAuth } from "../../context/AuthContext";
 import { useTheme } from "../../context/ThemeContext";
 import { add_to_cart } from "../../services/cart_service";
-import styles from "./RestaurantDetailsScreen.styles";
+import { getDynamicStyles } from "./RestaurantDetailsScreen.styles";
 import { useCart } from "../../context/CartContext";
 
 export default function RestaurantPage() {
@@ -16,7 +16,8 @@ export default function RestaurantPage() {
     const route = useRoute();
     const { id } = route.params;
     const { addToCart } = useCart();
-    const { colors } = useTheme();
+    const { colors, isDark } = useTheme();
+    const styles = getDynamicStyles(colors, isDark);
 
     const CATEGORIES = ["All", "Appetizers", "Breakfast", "Main Course", "Soups", "Dessert", "Salads", "Drinks", "Alcoholic Beverages", "Sushi", "Combo"];
     const DIETARY_OPTIONS = ["Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free", "Special"];

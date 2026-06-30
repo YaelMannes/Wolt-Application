@@ -4,7 +4,9 @@ import * as ImagePicker from "expo-image-picker";
 import AppInput from "../../components/common/AppInput";
 import AppButton from "../../components/common/AppButton";
 import api_request from "../../services/api";
+import { useTheme } from "../../context/ThemeContext";
 import styles from "./AddRestaurantScreen.styles";
+import { getStyles } from "./AddRestaurantScreen.styles";
 
 const CUISINE_TYPES = ["Italian", "Asian", "Burger", "Mexican", "Middle Eastern", "Fast Food", "Fine Dining", "Cafe", "Pub"];
 const DIETARY_OPTIONS = ["Kosher", "Vegan", "Gluten-Free", "Spicy", "Vegetarian", "Nut-Free", "Lactose-Free"];
@@ -14,6 +16,8 @@ const MINUTES = ["00", "15", "30", "45"];
 
 export default function EditRestaurantScreen({ navigation, route }) {
     const { restaurant } = route.params;
+    const { colors, isDark } = useTheme();
+    const dynamic_styles = getStyles(colors);
 
     // Initialize state with existing restaurant data
     const [name, set_name] = useState(restaurant.name || "");
@@ -85,41 +89,41 @@ export default function EditRestaurantScreen({ navigation, route }) {
     };
 
     return (
-        <ScrollView contentContainerStyle={styles.container}>
-            <Text style={styles.title}>Edit Restaurant</Text>
-            <View style={styles.form_card}>
-                <View style={styles.image_box}>
-                    <Pressable onPress={pick_image}>{image_preview ? <Image source={{ uri: image_preview }} style={styles.image} /> : <View style={styles.empty_image}><Text style={styles.empty_image_text}>+</Text></View>}</Pressable>
+        <ScrollView contentContainerStyle={[dynamic_styles.container, { backgroundColor: colors.background }]}>
+            <Text style={[dynamic_styles.title, { color: colors.text }]}>Edit Restaurant</Text>
+            <View style={[dynamic_styles.form_card, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+                <View style={dynamic_styles.image_box}>
+                    <Pressable onPress={pick_image}>{image_preview ? <Image source={{ uri: image_preview }} style={dynamic_styles.image} /> : <View style={[dynamic_styles.empty_image, { backgroundColor: colors.surface, borderColor: colors.border }]}><Text style={[dynamic_styles.empty_image_text, { color: colors.text_muted }]}>+</Text></View>}</Pressable>
                 </View>
 
                 <AppInput placeholder="Name" value={name} onChangeText={set_name} />
-                <Text style={styles.input_label}>Cuisine Type</Text>
-                <View style={styles.selection_container}>
+                <Text style={[dynamic_styles.input_label, { color: colors.text }]}>Cuisine Type</Text>
+                <View style={dynamic_styles.selection_container}>
                     {CUISINE_TYPES.map(type => (
-                        <Pressable key={type} style={[styles.selection_button, cuisine === type && styles.selection_button_active]} onPress={() => set_cuisine(type)}>
-                            <Text style={cuisine === type ? styles.selection_button_text_active : styles.selection_button_text}>{type}</Text>
+                        <Pressable key={type} style={[dynamic_styles.selection_button, cuisine === type && dynamic_styles.selection_button_active]} onPress={() => set_cuisine(type)}>
+                            <Text style={cuisine === type ? dynamic_styles.selection_button_text_active : dynamic_styles.selection_button_text}>{type}</Text>
                         </Pressable>
                     ))}
                 </View>
 
                 <AppInput placeholder="Address" value={address} onChangeText={set_address} />
                 
-                <Text style={styles.input_label}>Phone Number</Text>
-                <View style={styles.phone_row}>
+                <Text style={[dynamic_styles.input_label, { color: colors.text }]}>Phone Number</Text>
+                <View style={dynamic_styles.phone_row}>
                     <Pressable 
-                        style={[styles.prefix_button, { padding: 10, borderWidth: 1, borderColor: '#ccc', borderRadius: 5 }]} 
+                        style={[dynamic_styles.prefix_button, { padding: 10, borderWidth: 1, borderColor: colors.border, borderRadius: 5, backgroundColor: colors.surface }]} 
                         onPress={() => set_is_prefix_modal_open(true)}
                         hitSlop={{top: 10, bottom: 10, left: 10, right: 10}}
                     >
-                        <Text style={styles.prefix_option_text}>{phonePrefix} ▼</Text>
+                        <Text style={[dynamic_styles.prefix_option_text, { color: colors.text }]}>{phonePrefix} ▼</Text>
                     </Pressable>
                     <View style={{flex: 1}}><AppInput placeholder="XXXXXXX" value={phoneNumber} onChangeText={(v) => set_phoneNumber(v.replace(/\D/g, "").slice(0, 7))} keyboardType="number-pad" /></View>
                 </View>
 
-                <Text style={styles.input_label}>Opening Hours</Text>
-                <View style={styles.row}>
+                <Text style={[dynamic_styles.input_label, { color: colors.text }]}>Opening Hours</Text>
+                <View style={dynamic_styles.row}>
                     <Pressable 
-                        style={styles.col} 
+                        style={dynamic_styles.col} 
                         onPress={() => set_time_modal({ open: true, field: 'open', tempHour: openTime.split(':')[0], tempMinute: openTime.split(':')[1] })}
                         hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
                     >
@@ -127,7 +131,7 @@ export default function EditRestaurantScreen({ navigation, route }) {
                     </Pressable>
 
                     <Pressable 
-                        style={styles.col} 
+                        style={dynamic_styles.col} 
                         onPress={() => set_time_modal({ open: true, field: 'close', tempHour: closeTime.split(':')[0], tempMinute: closeTime.split(':')[1] })}
                         hitSlop={{top: 20, bottom: 20, left: 20, right: 20}}
                     >
@@ -135,47 +139,47 @@ export default function EditRestaurantScreen({ navigation, route }) {
                     </Pressable>
                 </View>
 
-                <Text style={styles.input_label}>Dietary Options</Text>
-                <View style={styles.selection_container}>
+                <Text style={[dynamic_styles.input_label, { color: colors.text }]}>Dietary Options</Text>
+                <View style={dynamic_styles.selection_container}>
                     {DIETARY_OPTIONS.map(opt => (
                         <Pressable 
                             key={opt} 
                             style={[
-                                styles.selection_button, 
-                                selected_dietary.includes(opt) && styles.dietary_button_active
+                                dynamic_styles.selection_button, 
+                                selected_dietary.includes(opt) && dynamic_styles.dietary_button_active
                             ]} 
                             onPress={() => toggle_dietary(opt)}
                         >
-                            <Text style={selected_dietary.includes(opt) ? styles.dietary_button_text_active : styles.selection_button_text}>
+                            <Text style={selected_dietary.includes(opt) ? dynamic_styles.dietary_button_text_active : dynamic_styles.selection_button_text}>
                                 {opt}
                             </Text>
                         </Pressable>
                     ))}
                 </View>
 
-                <Text style={styles.input_label}>Rating</Text>
+                <Text style={[dynamic_styles.input_label, { color: colors.text }]}>Rating</Text>
                 <View style={{flexDirection:'row', justifyContent:'center', marginVertical:10}}>
-                    {[1,2,3,4,5].map(s => <Text key={s} style={{fontSize: 40, color: s <= rating ? "#FFD700" : "#ccc"}} onPress={() => set_rating(s)}>★</Text>)}
+                    {[1,2,3,4,5].map(s => <Text key={s} style={{fontSize: 40, color: s <= rating ? "#FFD700" : colors.border}} onPress={() => set_rating(s)}>★</Text>)}
                 </View>
 
-                <Text style={styles.input_label}>Geolocation</Text>
-                <View style={styles.location_row}>
-                    <View style={styles.location_box}>
-                        <AppInput style={styles.location_input} placeholder="Lat" value={lat.toString()} onChangeText={(v) => set_lat(parseFloat(v) || 0)} keyboardType="numeric" />
+                <Text style={[dynamic_styles.input_label, { color: colors.text }]}>Geolocation</Text>
+                <View style={dynamic_styles.location_row}>
+                    <View style={dynamic_styles.location_box}>
+                        <AppInput style={dynamic_styles.location_input} placeholder="Lat" value={lat.toString()} onChangeText={(v) => set_lat(parseFloat(v) || 0)} keyboardType="numeric" />
                     </View>
-                    <View style={styles.location_box}>
-                        <AppInput style={styles.location_input} placeholder="Lng" value={lng.toString()} onChangeText={(v) => set_lng(parseFloat(v) || 0)} keyboardType="numeric" />
+                    <View style={dynamic_styles.location_box}>
+                        <AppInput style={dynamic_styles.location_input} placeholder="Lng" value={lng.toString()} onChangeText={(v) => set_lng(parseFloat(v) || 0)} keyboardType="numeric" />
                     </View>
                 </View>
 
-                {error ? <Text style={styles.error}>{error}</Text> : null}
+                {error ? <Text style={[dynamic_styles.error, { color: colors.danger }]}>{error}</Text> : null}
                 <AppButton title="Update Restaurant" onPress={handle_update} />
             </View>
 
             {/* Modals remain the same as in AddRestaurantScreen */}
             <Modal visible={is_prefix_modal_open} transparent animationType="slide">
-                <Pressable style={styles.modal_overlay} onPress={() => set_is_prefix_modal_open(false)}>
-                    <View style={[styles.prefix_modal, { backgroundColor: 'white', padding: 20, borderRadius: 10, width: '80%', maxHeight: '60%' }]}>
+                <Pressable style={dynamic_styles.modal_overlay} onPress={() => set_is_prefix_modal_open(false)}>
+                    <View style={[dynamic_styles.prefix_modal, { backgroundColor: colors.surface, padding: 20, borderRadius: 10, width: '80%', maxHeight: '60%' }]}>
                         <ScrollView>
                             {PHONE_PREFIXES.map(p => (
                                 <Pressable 
@@ -184,9 +188,9 @@ export default function EditRestaurantScreen({ navigation, route }) {
                                         set_phonePrefix(p); 
                                         set_is_prefix_modal_open(false);
                                     }}
-                                    style={{ paddingVertical: 15, borderBottomWidth: 1, borderBottomColor: '#eee' }}
+                                    style={{ paddingVertical: 15, borderBottomWidth: 1, borderBottomColor: colors.border }}
                                 >
-                                    <Text style={{ fontSize: 18, textAlign: 'center' }}>{p}</Text>
+                                    <Text style={{ fontSize: 18, textAlign: 'center', color: colors.text }}>{p}</Text>
                                 </Pressable>
                             ))}
                         </ScrollView>
@@ -195,12 +199,12 @@ export default function EditRestaurantScreen({ navigation, route }) {
             </Modal>
 
             <Modal visible={time_modal.open} transparent animationType="fade">
-                <Pressable style={styles.modal_overlay} onPress={() => set_time_modal({ open: false, field: null })}>
-                    <View style={styles.time_modal}>
+                <Pressable style={dynamic_styles.modal_overlay} onPress={() => set_time_modal({ open: false, field: null })}>
+                    <View style={[dynamic_styles.time_modal, { backgroundColor: colors.surface }]}>
                     <ScrollView>
                         {HOURS.map(h => (
                             <Pressable key={h} onPress={() => set_time_modal(prev => ({...prev, tempHour: h}))}>
-                                <Text style={{padding:10, fontWeight: time_modal.tempHour === h ? 'bold' : 'normal'}}>{h}</Text>
+                                <Text style={{padding:10, fontWeight: time_modal.tempHour === h ? 'bold' : 'normal', color: colors.text}}>{h}</Text>
                             </Pressable>
                         ))}
                     </ScrollView>
@@ -211,7 +215,7 @@ export default function EditRestaurantScreen({ navigation, route }) {
                                 time_modal.field === 'open' ? set_openTime(newTime) : set_closeTime(newTime);
                                 set_time_modal({open: false, field: null});
                             }}>
-                                <Text style={{padding:10}}>{m}</Text>
+                                <Text style={{padding:10, color: colors.text}}>{m}</Text>
                             </Pressable>
                         ))}
                     </ScrollView>
